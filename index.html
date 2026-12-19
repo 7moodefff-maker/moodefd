@@ -599,7 +599,7 @@ button, a, select, input{ touch-action:manipulation; }
 #categories .categories{position:relative;isolation:isolate}
 #categories .category{position:relative;z-index:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
 #categories .category{pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-select:none}
-#categories .category img,#categories .category span,#categories .category strong{pointer-events:none}
+#categories .category img,#categories .category span,#categories .category strong{pointer-events:auto;cursor:pointer}
 .modal{z-index:9999; -webkit-overflow-scrolling:touch}
 .modal-box{max-height:calc(100dvh - 30px);overscroll-behavior:contain}
 @media(max-width:700px){
@@ -978,6 +978,166 @@ body.site-editor-active a,body.site-editor-active button{cursor:crosshair!import
 .listing-condition-field select{width:100%;min-height:46px}
 @media(max-width:700px){.listing-price-category-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}.listing-price-category-row .form-group label{font-size:12px}.listing-condition-field select{min-height:46px}}
 </style>
+
+<style id="moodef-account-stories">
+.account-menu .account-item{border-color:rgba(0,210,255,.4)}
+body.category-page-active #storiesSection{display:none!important}
+.stories-section{padding:6px 0 4px}
+.stories-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.stories-head strong{font-size:18px;color:#9dbaff}
+.stories-head small{color:var(--muted);font-size:11px}
+.stories-bar{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.stories-bar::-webkit-scrollbar{display:none}
+.story-item{flex:0 0 auto;width:74px;text-align:center;background:none;border:0;color:#dfe9ff;cursor:pointer;padding:0}
+.story-ring{width:70px;height:70px;border-radius:50%;padding:3px;margin:0 auto 6px;background:conic-gradient(#35baff,#6a5cff,#35baff);display:flex}
+.story-ring.seen{background:#3b4a6e}
+.story-ring.add{background:none;border:2px dashed #4384ff;padding:0;align-items:center;justify-content:center;font-size:30px;color:#6fa2ff}
+.story-ring img,.story-ring .story-initial{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #03051a;background:#0b1c48;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.story-item span{display:block;font-size:11px;line-height:1.4;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-inline-start:0}
+.acct-avatar{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#2857ed,#35baff);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;flex:0 0 62px}
+.acct-who h2{margin:0 0 3px!important;font-size:20px}
+.acct-who span{color:#9fb3d9;font-size:12px;overflow-wrap:anywhere}
+.acct-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.acct-stat{text-align:center;padding:12px 6px;border:1px solid rgba(70,126,255,.32);border-radius:13px;background:linear-gradient(145deg,rgba(16,42,102,.55),rgba(5,12,39,.94))}
+.acct-stat strong{display:block;font-family:'Orbitron';font-size:22px;color:#6fb4ff}
+.acct-stat span{font-size:11px;color:var(--muted)}
+.acct-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.acct-list-title{font-size:15px;margin-bottom:9px;color:#9dbaff}
+.acct-ads{display:grid;gap:8px}
+.acct-ad{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid rgba(70,126,255,.25);border-radius:11px;background:rgba(4,10,34,.9);cursor:pointer;color:inherit;text-align:start;width:100%}
+.acct-ad img,.acct-ad .acct-ad-ph{width:54px;height:54px;border-radius:9px;object-fit:cover;flex:0 0 54px;background:#0b1c48;display:flex;align-items:center;justify-content:center;font-size:24px}
+.acct-ad b{display:block;font-size:13px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-ad small{color:#45c2ff;font-family:'Orbitron';font-size:12px}
+.acct-ad .sold-tag{color:#48e28a;font-size:11px;margin-inline-start:6px}
+.acct-empty{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+.story-preview{margin-top:12px;height:220px;border-radius:12px;overflow:hidden;border:1px solid #4384ff;background:#071332}
+.story-preview img{width:100%;height:100%;object-fit:contain}
+.story-viewer{position:fixed;inset:0;z-index:10050;background:rgba(2,4,16,.97);display:flex;align-items:center;justify-content:center}
+.story-viewer[hidden]{display:none}
+.story-frame{position:relative;width:min(440px,100vw);height:min(100dvh,820px);background:#050d29;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.story-frame>img{width:100%;height:100%;object-fit:contain}
+.story-progress{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+.story-progress i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.story-progress i b{display:block;height:100%;width:0;background:#fff}
+.story-progress i.done b{width:100%}
+.story-progress i.run b{animation:storyfill 6s linear forwards}
+@keyframes storyfill{to{width:100%}}
+.story-top{position:absolute;top:22px;left:0;right:0;padding:0 12px;display:flex;justify-content:space-between;align-items:center;z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);padding-bottom:18px}
+.story-owner{display:flex;align-items:center;gap:9px}
+.story-owner b{display:block;font-size:14px}
+.story-owner small{color:#b9c8e8;font-size:11px}
+.story-owner-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2857ed,#35baff);display:flex;align-items:center;justify-content:center;font-weight:800}
+.story-top-actions{display:flex;gap:8px}
+.story-icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,20,50,.8);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.story-icon-btn[hidden]{display:none}
+.story-caption{position:absolute;bottom:70px;left:14px;right:14px;z-index:3;padding:11px 14px;border-radius:12px;background:rgba(5,13,41,.82);border:1px solid rgba(70,126,255,.4);font-size:15px;line-height:1.8;text-align:center;overflow-wrap:anywhere}
+.story-nav{position:absolute;top:80px;bottom:120px;width:32%;z-index:2;background:none;border:0;color:transparent;cursor:pointer}
+.story-prev{left:0}.story-next{right:0}
+.story-wa{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:4;padding:11px 26px;border-radius:12px;background:linear-gradient(145deg,#20c96b,#0b9850);color:#fff;font-weight:800;border:1px solid rgba(88,232,153,.65)}
+.story-wa[hidden],.story-caption[hidden]{display:none}
+@media(max-width:700px){.story-ring{width:62px;height:62px}.story-item{width:66px}.acct-actions{grid-template-columns:1fr}}
+</style>
+
+<style id="moodef-account-stories-v2">
+.story-reply{position:absolute;left:12px;right:12px;bottom:14px;z-index:5;display:flex;align-items:center;gap:8px}
+.story-reply[hidden]{display:none}
+.story-reply input{flex:1;min-width:0;height:46px;border-radius:24px;border:1.5px solid rgba(255,255,255,.55);background:rgba(5,10,30,.55);backdrop-filter:blur(6px);color:#fff;padding:0 18px;font-size:16px;outline:none}
+.story-reply input::placeholder{color:rgba(255,255,255,.75)}
+.story-reply input:focus{border-color:#fff;background:rgba(5,10,30,.78)}
+.story-reply-send,.story-reply-icon{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,20,50,.7);color:#fff;font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.story-reply-send{background:linear-gradient(135deg,#2857ed,#167fca)}
+.story-wa{bottom:72px!important}
+.story-caption{bottom:124px!important}
+.story-nav{bottom:150px!important}
+.story-owner-avatar,.acct-avatar{overflow:hidden}
+.story-owner-avatar img,.acct-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-avatar-wrap{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.profile-avatar{width:82px;height:82px;flex:0 0 82px;font-size:34px}
+.profile-avatar-btns{display:grid;gap:7px;flex:1;min-width:140px}
+.profile-avatar-btns .outline-btn{padding:8px 12px;font-size:13px}
+.acct-delete-btn{width:100%;margin-top:24px;padding:12px;border-radius:10px;border:1px solid rgba(255,100,125,.5);background:rgba(120,15,35,.25);color:#ff8d9b;font-weight:700;cursor:pointer}
+.acct-delete-btn:hover{background:rgba(160,20,45,.4);color:#fff}
+.acct-thread{position:relative}
+.acct-thread .thread-badge{margin-inline-start:auto;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#e53a5a;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.acct-thread .thread-ic{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2857ed,#35baff);flex:0 0 44px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.acct-thread small.prev{display:block;color:#9fb3d9;font-family:inherit;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+
+<style id="moodef-account-stories-v3">
+/* Story background = the dark-blue arcade brick wall */
+.story-owner{cursor:pointer}
+.story-owner:hover b{text-decoration:underline}
+.story-like{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:4px;min-width:46px;height:46px;padding:0 11px;border-radius:23px;border:1.5px solid rgba(255,255,255,.55);background:rgba(5,10,30,.55);backdrop-filter:blur(6px);color:#fff;cursor:pointer;font-size:13px;font-weight:800;font-family:'Orbitron',sans-serif}
+.story-like .heart{font-size:24px;line-height:1;transition:transform .15s;font-family:'Changa',sans-serif}
+.story-own-likes{position:absolute;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));z-index:5;padding:9px 20px;border-radius:24px;background:rgba(8,16,48,.78);border:1px solid rgba(255,60,110,.5);color:#ff7d9d;font-weight:800;font-size:15px}
+.story-own-likes[hidden]{display:none}
+.story-reply{bottom:max(14px,env(safe-area-inset-bottom))!important}
+.story-like.liked .heart{color:#ff3c6e;text-shadow:0 0 12px rgba(255,60,110,.7)}
+.story-like.pop .heart{animation:heartpop .35s}
+.story-like.own{cursor:default}
+@keyframes heartpop{40%{transform:scale(1.55)}100%{transform:scale(1)}}
+.story-caption{bottom:124px!important}
+/* ad like button */
+.fav.has-count{width:auto!important;min-width:34px;padding:0 10px!important;border-radius:17px!important;display:flex;align-items:center;justify-content:center;gap:5px;font-size:15px}
+.fav .like-n{font-size:12px;font-weight:800;font-family:'Orbitron',sans-serif}
+.fav.active{color:#ff3c6e!important}
+.detail-like{display:inline-flex;align-items:center;gap:8px;margin:2px 0 10px;padding:8px 16px;border-radius:22px;border:1px solid rgba(255,255,255,.2);background:rgba(8,16,48,.8);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.detail-like .heart{font-size:20px;line-height:1}
+.detail-like.liked{border-color:rgba(255,60,110,.7);color:#ff7d9d}
+.detail-like.liked .heart{color:#ff3c6e}
+.seller-link{display:inline-flex;align-items:center;gap:6px;margin-inline-start:8px;color:#6fb4ff;cursor:pointer;font-size:13px;background:none;border:0;text-decoration:underline}
+</style>
+
+<style id="moodef-account-stories-v4">
+.modal-back{position:absolute;right:14px;top:12px;z-index:3;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;border-radius:12px;border:1px solid rgba(94,145,255,.4);background:#10234f;color:#fff;font-size:15px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.modal-back:active{background:#1b438f}
+.modal-back span:first-child{font-size:20px;line-height:1}
+.modal-box.has-back{padding-top:66px!important}
+.modal .close{width:42px;height:42px;border-radius:12px}
+.chat-messages{height:min(46dvh,360px)}
+.chat-compose input{font-size:16px}
+@media(max-width:700px){
+ .modal-back{top:14px;min-height:44px}
+ .modal .close{top:14px;width:44px;height:44px}
+ .modal-box.has-back{padding-top:70px!important}
+ .modal-box.has-back h2{padding-left:0!important}
+ .chat-messages{height:min(44dvh,340px);min-height:160px}
+ .chat-modal-box{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+</style>
+
+<style id="moodef-account-stories-v5">
+.avatar-ring{display:inline-flex;flex:0 0 auto;padding:4px;border-radius:50%;background:transparent}
+.avatar-ring.on{background:conic-gradient(from 20deg,#35baff,#7a5cff,#00e5ff,#2857ed,#35baff);cursor:pointer;animation:ringglow 2.4s ease-in-out infinite}
+.avatar-ring.on .acct-avatar{border:3px solid #050d29}
+@keyframes ringglow{0%,100%{box-shadow:0 0 10px rgba(53,186,255,.5),0 0 22px rgba(106,92,255,.25)}50%{box-shadow:0 0 18px rgba(53,186,255,.85),0 0 34px rgba(106,92,255,.5)}}
+.avatar-ring.sm{padding:3px}
+.acct-avatar.sm{width:40px;height:40px;flex:0 0 40px;font-size:18px}
+.acct-who{flex:1;min-width:0}
+.acct-name-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:3px}
+.acct-name-row h2{margin:0!important}
+.acct-edit-chip{padding:6px 12px;min-height:34px;font-size:12px;font-weight:700;border-radius:9px;border:1px solid rgba(94,145,255,.45);background:#10234f;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.acct-edit-chip:hover{background:#1b438f}
+.detail-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 12px}
+.detail-meta-row .detail-like{margin:0}
+.seller-card{display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 6px;border-radius:32px;border:1px solid rgba(70,126,255,.45);background:linear-gradient(145deg,rgba(16,42,102,.75),rgba(5,12,39,.96));color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent;text-align:start}
+.seller-card:hover{border-color:#4384ff}
+.seller-text b{display:block;font-size:14px;line-height:1.4}
+.seller-text small{display:block;font-size:11px;color:#6fb4ff}
+.detail-like.liked{background:linear-gradient(135deg,#ff3c6e,#c4163f)!important;border-color:#ff8aa6!important;color:#fff!important;box-shadow:0 0 16px rgba(255,60,110,.5)}
+.detail-like.liked .heart{color:#fff!important}
+.fav.active{background:linear-gradient(135deg,#ff3c6e,#c4163f)!important;color:#fff!important;box-shadow:0 0 10px rgba(255,60,110,.5)}
+@media(max-width:700px){.acct-edit-chip{min-height:40px}.seller-card{max-width:100%}}
+</style>
+<style id="moodef-seller-inline">
+.seller-inline{display:inline-flex;align-items:center;gap:6px;margin-inline-start:14px;vertical-align:middle;cursor:pointer;color:#cfe0ff;font-size:13px;font-weight:700;-webkit-tap-highlight-color:transparent}
+.seller-inline:hover{color:#fff}
+.avatar-ring.xs{padding:2px}
+.acct-avatar.xs{width:24px;height:24px;flex:0 0 24px;font-size:12px}
+.avatar-ring.on.xs .acct-avatar{border-width:2px}
+.detail-meta-row{margin:6px 0 8px}
+</style>
 </head>
 
 <body class="" style="background-image: url('category-image-01.webp'); background-size: auto; background-repeat: repeat; background-position: top left; background-attachment: scroll;">
@@ -1010,7 +1170,7 @@ body.site-editor-active a,body.site-editor-active button{cursor:crosshair!import
     <button type="button" class="login-item" id="accountLogin" data-menu-close hidden>تسجيل الدخول</button>
     <a href="#home" data-i="home" data-menu-close>الرئيسية</a>
     <a href="#categories" data-i="categories" data-menu-close>الأقسام</a>
-    <a href="#products" data-i="market" data-menu-close>المتجر</a>
+    <button type="button" class="account-item" id="accountOpen" data-i="account" data-menu-close>الحساب</button>
     <button type="button" class="logout-item" id="accountLogout" data-menu-close hidden>تسجيل الخروج</button>
    </div>
   </div>
@@ -1037,6 +1197,11 @@ body.site-editor-active a,body.site-editor-active button{cursor:crosshair!import
   <div class="stat"><strong id="statCategories">7</strong><span data-i="stat1">الأقسام</span></div>
   <div class="stat"><strong id="statNewAds">13</strong><span data-i="stat3">إعلانات جديدة</span></div>
  </div>
+</section>
+
+<section class="container stories-section" id="storiesSection" aria-label="Stories">
+ <div class="stories-head"><strong id="storiesTitle">الستوري</strong><small id="storiesHint">يختفي بعد 24 ساعة</small></div>
+ <div class="stories-bar" id="storiesBar"></div>
 </section>
 
 <section class="section container" id="categories">
@@ -1092,7 +1257,7 @@ body.site-editor-active a,body.site-editor-active button{cursor:crosshair!import
  <div class="pc-category-grid" id="pcCategoryGrid">
    <button class="pc-category-card" type="button" onclick="showPCParts()"><img class="pc-category-image" src="image-007.webp" alt="قطع الكمبيوتر"><strong>قطع الكمبيوتر</strong></button>
    <button class="pc-category-card" type="button" onclick="showPCAccessories()"><img class="pc-category-image" src="image-008.webp" alt="إكسسوارات الكمبيوتر"><strong>إكسسوارات الكمبيوتر</strong></button>
-   <button class="pc-category-card" type="button" onclick="selectPCSubcategory('pc_gaming_system')"><img class="pc-category-image" src="category-pc-gaming-inside.webp" alt="بي سي جيمينج" onerror="this.onerror=null;this.src='image-007.webp'"><strong>بي سي جيمينج</strong></button>
+   <button class="pc-category-card" type="button" onclick="selectPCSubcategory('pc_gaming_system')"><img class="pc-category-image" src="category-pc-gaming-inside.webp" alt="بي سي جيمينج" data-emoji="🖥️" onerror="this.onerror=null;this.src='image-007.webp'"><strong>بي سي جيمينج</strong></button>
    <button class="pc-category-card" type="button" onclick="selectPCSubcategory('pc_desktop')"><img class="pc-category-image" src="category-pc-desktop.webp" alt="كمبيوتر مكتبي" onerror="this.onerror=null;this.src='image-020.webp'"><strong>كمبيوتر مكتبي</strong></button></div>
 </section>
 
@@ -1368,8 +1533,9 @@ body.site-editor-active a,body.site-editor-active button{cursor:crosshair!import
 
 <!-- IN-SITE CHAT (local demo until a shared backend is connected) -->
 <div class="modal" id="chatModal">
- <div class="modal-box chat-modal-box">
+ <div class="modal-box chat-modal-box has-back">
   <button class="close" type="button" onclick="closeModal('chatModal')">×</button>
+  <button class="modal-back" type="button" id="chatBack"><span>→</span><span class="mb-t">رجوع</span></button>
   <h2 id="chatHeading">💬 المحادثة</h2>
   <p id="chatProductLabel" class="chat-product-label"></p>
   <div id="chatLocalNotice" class="chat-local-notice">نسخة تجريبية: المحادثات محفوظة في هذا المتصفح فقط. لتبادل الرسائل بين زوار وأجهزة مختلفة يجب ربط الموقع بخادم وقاعدة بيانات مشتركة.</div>
@@ -1377,6 +1543,127 @@ body.site-editor-active a,body.site-editor-active button{cursor:crosshair!import
   <form id="chatForm" class="chat-compose">
    <input id="chatInput" type="text" maxlength="1000" autocomplete="off" placeholder="اكتب رسالتك..." required="">
    <button class="primary-btn" type="submit">إرسال</button>
+  </form>
+ </div>
+</div>
+
+
+<!-- ACCOUNT -->
+<div class="modal" id="accountModal" style="z-index:10010">
+ <div class="modal-box" style="max-width:520px">
+  <button class="close" type="button" onclick="closeModal('accountModal')">×</button>
+  <div class="acct-head">
+   <div class="avatar-ring" id="acctRing"><div class="acct-avatar" id="acctAvatar">؟</div></div>
+   <div class="acct-who"><div class="acct-name-row"><h2 id="acctName"></h2><button type="button" class="acct-edit-chip" id="acctEdit">✏️ تعديل الملف الشخصي</button></div><span id="acctEmail"></span></div>
+  </div>
+  <div class="acct-stats">
+   <div class="acct-stat"><strong id="acctAds">0</strong><span id="acctAdsLabel">إعلاناتي</span></div>
+   <div class="acct-stat"><strong id="acctSold">0</strong><span id="acctSoldLabel">تم بيعها</span></div>
+   <div class="acct-stat"><strong id="acctStories">0</strong><span id="acctStoriesLabel">ستوري نشط</span></div>
+  </div>
+  <h3 class="acct-list-title" id="acctListTitle">إعلاناتي</h3>
+  <div class="acct-ads" id="acctAdsList"></div>
+  <h3 class="acct-list-title" id="acctInboxTitle" style="margin-top:20px">المحادثات</h3>
+  <div class="acct-ads" id="acctInbox"></div>
+  <button type="button" class="acct-delete-btn" id="acctDelete">🗑️ حذف الحساب</button>
+ </div>
+</div>
+
+<!-- PUBLIC PROFILE (someone else's account) -->
+<div class="modal" id="publicProfileModal" style="z-index:10012">
+ <div class="modal-box has-back" style="max-width:520px">
+  <button class="close" type="button" onclick="closeModal('publicProfileModal')">×</button>
+  <button class="modal-back" type="button" id="ppBack"><span>→</span><span class="mb-t">رجوع</span></button>
+  <div class="acct-head">
+   <div class="avatar-ring" id="ppRing"><div class="acct-avatar" id="ppAvatar">؟</div></div>
+   <div class="acct-who"><h2 id="ppName"></h2><span id="ppSub"></span></div>
+  </div>
+  <div class="acct-stats" style="grid-template-columns:repeat(3,1fr)">
+   <div class="acct-stat"><strong id="ppAds">0</strong><span id="ppAdsLabel">إعلانات</span></div>
+   <div class="acct-stat"><strong id="ppStories">0</strong><span id="ppStoriesLabel">ستوري نشط</span></div>
+   <div class="acct-stat"><strong id="ppLikes">0</strong><span id="ppLikesLabel">إعجابات</span></div>
+  </div>
+  <div class="acct-actions">
+   <button type="button" class="primary-btn" id="ppMessage">💬 مراسلة</button>
+   <button type="button" class="primary-btn" id="ppStory" style="background:linear-gradient(145deg,#6a3fd8,#3b2394)">عرض الستوري</button>
+  </div>
+  <h3 class="acct-list-title" id="ppListTitle">الإعلانات</h3>
+  <div class="acct-ads" id="ppAdsList"></div>
+ </div>
+</div>
+
+<!-- EDIT PROFILE -->
+<div class="modal" id="profileModal" style="z-index:10015">
+ <div class="modal-box has-back" style="max-width:440px">
+  <button class="close" type="button" onclick="closeModal('profileModal')">×</button>
+  <button class="modal-back" type="button" id="profileBack"><span>→</span><span class="mb-t">رجوع</span></button>
+  <h2 id="profileHeading">✏️ تعديل الملف الشخصي</h2>
+  <form id="profileForm">
+   <div class="profile-avatar-wrap">
+    <div class="acct-avatar profile-avatar" id="profileAvatar">؟</div>
+    <div class="profile-avatar-btns">
+     <button type="button" class="outline-btn" id="profilePick">تغيير الصورة</button>
+     <button type="button" class="outline-btn" id="profileRemove">إزالة الصورة</button>
+    </div>
+    <input type="file" id="profileFile" accept="image/jpeg,image/png,image/webp" style="display:none">
+   </div>
+   <div class="form-group">
+    <label id="profileNameLabel">الاسم</label>
+    <input id="profileName" maxlength="40" required>
+   </div>
+   <div class="form-group">
+    <label id="profileEmailLabel">البريد الإلكتروني</label>
+    <input id="profileEmail" disabled style="opacity:.6">
+   </div>
+   <button class="primary-btn" type="submit" style="width:100%" id="profileSave">حفظ التعديلات</button>
+  </form>
+ </div>
+</div>
+
+<!-- ADD STORY -->
+<div class="modal" id="storyAddModal" style="z-index:10025">
+ <div class="modal-box" style="max-width:480px">
+  <button class="close" type="button" onclick="closeModal('storyAddModal')">×</button>
+  <h2 id="storyAddHeading">📸 أضف ستوري</h2>
+  <form id="storyForm">
+   <div class="form-group">
+    <label class="upload-area" for="storyImage" id="storyUploadBox">
+     <span class="upload-icon">📸</span>
+     <strong id="storyUploadText">اضغط هنا لاختيار صورة الستوري</strong>
+     <small>JPG / PNG / WEBP • 8MB</small>
+    </label>
+    <input type="file" id="storyImage" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none">
+    <div class="story-preview" id="storyPreview" hidden></div>
+   </div>
+   <div class="form-group">
+    <label id="storyTextLabel">النص (اختياري)</label>
+    <input id="storyText" maxlength="140" placeholder="مثال: بلايستيشن 5 للبيع 90 د.ك">
+   </div>
+   <button class="primary-btn" style="width:100%" type="submit" id="storySubmit">نشر الستوري</button>
+  </form>
+ </div>
+</div>
+
+<!-- STORY VIEWER -->
+<div class="story-viewer" id="storyViewer" hidden>
+ <div class="story-frame">
+  <div class="story-progress" id="storyProgress"></div>
+  <div class="story-top">
+   <div class="story-owner" id="storyOwner" role="button" tabindex="0"><span class="story-owner-avatar" id="storyOwnerAvatar"></span><div><b id="storyOwnerName"></b><small id="storyTime"></small></div></div>
+   <div class="story-top-actions">
+    <button type="button" id="storyDelete" class="story-icon-btn" hidden title="حذف">🗑️</button>
+    <button type="button" class="story-icon-btn" onclick="closeStoryViewer()" aria-label="Close">×</button>
+   </div>
+  </div>
+  <img id="storyViewImg" alt="">
+  <div class="story-caption" id="storyCaption" hidden></div>
+  <button type="button" class="story-nav story-prev" onclick="storyStep(-1)" aria-label="Previous">‹</button>
+  <button type="button" class="story-nav story-next" onclick="storyStep(1)" aria-label="Next">›</button>
+  <div class="story-own-likes" id="storyOwnLikes" hidden></div>
+  <form class="story-reply" id="storyReply" autocomplete="off">
+   <input id="storyReplyInput" maxlength="500" placeholder="أرسل رسالة...">
+   <button type="button" class="story-like" id="storyLike" aria-label="Like"><span class="heart">♡</span><span id="storyLikeCount"></span></button>
+   <button type="submit" class="story-reply-send" aria-label="Send">➤</button>
   </form>
  </div>
 </div>
@@ -1400,7 +1687,7 @@ body.site-editor-active a,body.site-editor-active button{cursor:crosshair!import
 const translations={
  ar:{
   top:"🎮 عالم الألعاب في مكان واحد",
-  home:"الرئيسية",categories:"الأقسام",market:"المتجر",
+  home:"الرئيسية",account:"الحساب",categories:"الأقسام",market:"المتجر",
   contact:"تواصل معنا",sell:"+ أضف إعلان",
   hero1:"كل ما يخص الألعاب",hero2:"",
   heroDesc:"بيع واشترِ واعرض إعلانك ببلاش",
@@ -1453,7 +1740,7 @@ const translations={
  },
  en:{
   top:"🎮 All your gaming world in one place",
-  home:"Home",categories:"Categories",market:"Marketplace",
+  home:"Home",account:"Account",categories:"Categories",market:"Marketplace",
   contact:"Contact",sell:"+ Add Listing",
   hero1:"Everything Gaming",hero2:"",
   heroDesc:"Buy, sell and post your ad for free",
@@ -2110,7 +2397,7 @@ function renderPCGamingPage(){
   updatePcQuickbar();
   return;
  }
- grid.innerHTML=pcPartCategories.map(item=>`<button class="pc-category-card" type="button" onclick="selectPCSubcategory('${item.key}')"><img class="pc-category-image" src="${pcCategoryImages[item.image]||pcCategoryImages.misc}" alt="${t(item.label)}"><strong>${t(item.label)}</strong></button>`).join("");
+ grid.innerHTML=pcPartCategories.map(item=>`<button class="pc-category-card" type="button" onclick="selectPCSubcategory('${item.key}')"><img class="pc-category-image" src="${pcCategoryImages[item.image]||pcCategoryImages.misc}" data-emoji="${item.icon||"🧩"}" alt="${t(item.label)}"><strong>${t(item.label)}</strong></button>`).join("");
  updatePcQuickbar();
 }
 function updatePcQuickbar(){
@@ -2636,12 +2923,27 @@ const CHAT_STORAGE_KEY="moodef_local_chat_threads_v1";
 function readChatThreads(){try{return JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY)||"{}")}catch(e){return {}}}
 function writeChatThreads(data){try{localStorage.setItem(CHAT_STORAGE_KEY,JSON.stringify(data));return true}catch(e){showToast(lang==="ar"?"تعذر حفظ المحادثة في المتصفح":"Could not save chat in this browser");return false}}
 function chatThreadKey(product,account){const owner=product.ownerEmail||("listing-owner-"+product.id);return [String(product.id),String(account.email||"").toLowerCase(),String(owner).toLowerCase()].join("::")}
+function setChatPeer(email,fallbackName, fallbackAvatar){
+ const nameFallback=fallbackName||((email||"").split("@")[0])|| (lang==="ar"?"صاحب الإعلان":"Listing owner");
+ let profile={name:nameFallback,avatar:fallbackAvatar||null};
+ try{
+  const directory=JSON.parse(localStorage.getItem("moodef_profiles")||"{}");
+  const found=email?directory[String(email).toLowerCase()]:null;
+  if(found)profile={name:found.name||nameFallback,avatar:found.avatar||fallbackAvatar||null};
+ }catch(e){}
+ const nameEl=document.getElementById("chatPeerName"),avatarEl=document.getElementById("chatPeerAvatar");
+ if(nameEl)nameEl.textContent=profile.name;
+ if(avatarEl){avatarEl.innerHTML="";if(profile.avatar){const img=document.createElement("img");img.src=profile.avatar;img.alt="";img.onerror=()=>{avatarEl.textContent=(profile.name||"؟").trim().charAt(0)||"؟"};avatarEl.appendChild(img);}else avatarEl.textContent=(profile.name||"؟").trim().charAt(0)||"؟";}
+}
 function startChat(id){
  const product=products.find(x=>x.id===id);if(!product)return;
  const account=getSignedInAccount();
  if(!account){pendingChatProductId=id;resetAuthChoice();document.getElementById("authHeading").textContent=lang==="ar"?"🔐 سجّل الدخول للمحادثة":"🔐 Sign in to chat";document.getElementById("authDescription").textContent=lang==="ar"?"سجّل الدخول حتى تتمكن من مراسلة صاحب الإعلان.":"Sign in to message the listing owner.";openModal("authModal");return;}
  if(product.ownerEmail&&String(product.ownerEmail).toLowerCase()===String(account.email).toLowerCase()){showToast(lang==="ar"?"هذا إعلانك؛ لا يمكنك مراسلة نفسك":"This is your listing; you cannot message yourself");return;}
- activeChatContext={productId:id,key:chatThreadKey(product,account),accountEmail:account.email};
+ activeChatContext={productId:id,key:chatThreadKey(product,account),accountEmail:account.email,peerEmail:product.ownerEmail||""};
+ // Always show the actual advertiser's account nickname and profile photo.
+ // Directory data is checked first; listing snapshot is the fallback for older/offline listings.
+ setChatPeer(product.ownerEmail, product.ownerName||product.sellerName||"", product.ownerAvatar||null);
  document.getElementById("chatHeading").textContent=lang==="ar"?"💬 محادثة مع صاحب الإعلان":"💬 Chat with seller";
  document.getElementById("chatProductLabel").textContent=productName(product);
  document.getElementById("chatInput").placeholder=lang==="ar"?"اكتب رسالتك...":"Write a message...";
@@ -2936,6 +3238,10 @@ async function publishListing(event){
   phone:phone,
   emoji:existing?.emoji||"🎮",
   ownerEmail:currentAccount.email,
+  // Snapshot the advertiser's public nickname and avatar onto each listing.
+  // The live profile directory remains the preferred, up-to-date source.
+  ownerName:currentAccount.name||currentAccount.email.split("@")[0],
+  ownerAvatar:currentAccount.avatar||null,
   images:existing?(editingExistingImages.concat(selectedImages).slice(0,10)):selectedImages.slice(),
   videos:existing?(editingExistingVideos.concat(selectedVideos).slice(0,1)):selectedVideos.slice(0,1)
  };
@@ -3512,6 +3818,596 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
 </style>
 
 
+
+<script id="moodef-account-stories-js">
+(function(){
+ const L=(ar,en)=>lang==="ar"?ar:en;
+ const STORY_DB="MOODEF_STORIES_DB",STORE_S="stories",TTL=24*60*60*1000,SLIDE_MS=6000;
+ let sdb=null,stories=[],viewer={list:[],i:0,timer:null},storyFile=null,previewUrl=null;
+ const urlCache=new Map();
+ const $=id=>document.getElementById(id);
+ const initial=n=>(String(n||"?").trim()[0]||"?").toUpperCase();
+ const urlFor=s=>{if(!urlCache.has(s.id))urlCache.set(s.id,URL.createObjectURL(s.image));return urlCache.get(s.id);};
+ const seenKey="moodef_seen_stories";
+ const seen=()=>{try{return JSON.parse(localStorage.getItem(seenKey)||"[]")}catch(e){return[]}};
+ const markSeen=id=>{try{const a=seen();if(!a.includes(id)){a.push(id);localStorage.setItem(seenKey,JSON.stringify(a.slice(-300)));}}catch(e){}};
+
+ /* ---------- storage ---------- */
+ function openSdb(){return new Promise((res,rej)=>{const r=indexedDB.open(STORY_DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE_S))r.result.createObjectStore(STORE_S,{keyPath:"id"});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+ const sAll=()=>new Promise((res,rej)=>{const q=sdb.transaction(STORE_S,"readonly").objectStore(STORE_S).getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});
+ const sPut=o=>new Promise((res,rej)=>{const tx=sdb.transaction(STORE_S,"readwrite");tx.objectStore(STORE_S).put(o);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});
+ const sDel=id=>new Promise((res,rej)=>{const tx=sdb.transaction(STORE_S,"readwrite");tx.objectStore(STORE_S).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});
+ async function loadStories(){
+  try{
+   if(!sdb)sdb=await openSdb();
+   const all=await sAll(),now=Date.now();
+   for(const s of all){if(now-s.createdAt>TTL){await sDel(s.id);urlCache.delete(s.id);}}
+   stories=all.filter(s=>now-s.createdAt<=TTL).sort((a,b)=>b.createdAt-a.createdAt);
+  }catch(e){console.error(e);stories=[];}
+  renderStoriesBar();
+ }
+
+ /* ---------- bar ---------- */
+ function renderStoriesBar(){
+  const bar=$("storiesBar");if(!bar)return;
+  $("storiesTitle").textContent=L("الستوري","Stories");
+  $("storiesHint").textContent=L("يختفي بعد 24 ساعة","Disappears after 24 hours");
+  const groups=new Map();
+  stories.forEach(s=>{if(!groups.has(s.ownerEmail))groups.set(s.ownerEmail,[]);groups.get(s.ownerEmail).push(s);});
+  const sn=seen();
+  let html=`<button type="button" class="story-item" data-add-story><div class="story-ring add">+</div><span>${L("ستوريك","Your story")}</span></button>`;
+  groups.forEach((list,email)=>{
+   const ordered=list.slice().sort((a,b)=>a.createdAt-b.createdAt);
+   const latest=ordered[ordered.length-1];
+   const allSeen=ordered.every(s=>sn.includes(s.id));
+   html+=`<button type="button" class="story-item" data-owner="${escapeHTML(email)}"><div class="story-ring ${allSeen?"seen":""}"><img src="${urlFor(latest)}" alt=""></div><span>${escapeHTML(latest.ownerName||email.split("@")[0])}</span></button>`;
+  });
+  bar.innerHTML=html;
+ }
+ document.addEventListener("click",e=>{
+  const add=e.target.closest("[data-add-story]");
+  if(add){openStoryAdd();return;}
+  const own=e.target.closest(".story-item[data-owner]");
+  if(own){openViewer(own.dataset.owner);}
+ });
+
+ /* ---------- add story ---------- */
+ function requireLogin(after){
+  if(getSignedInAccount())return true;
+  window.__afterLogin=after;
+  resetAuthChoice();
+  $("authHeading").textContent=L("🔐 سجّل الدخول أولاً","🔐 Sign in first");
+  $("authDescription").textContent=after==="dm"?L("حتى تراسل هذا الحساب، سجّل دخولك أو أنشئ حساباً جديداً.","To message this account, sign in or create an account."):after==="storyreply"?L("حتى تراسل صاحب الستوري، سجّل دخولك أو أنشئ حساباً جديداً.","To message the story owner, sign in or create an account."):L("حتى تضيف ستوري، سجّل دخولك أو أنشئ حساباً جديداً.","To post a story, sign in or create an account.");
+  openModal("authModal");
+  return false;
+ }
+ function openStoryAdd(){
+  if(!requireLogin("story"))return;
+  storyFile=null;if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
+  $("storyForm").reset();$("storyPreview").hidden=true;$("storyPreview").innerHTML="";$("storyUploadBox").style.display="";
+  $("storyAddHeading").textContent=L("📸 أضف ستوري","📸 Add a story");
+  $("storyUploadText").textContent=L("اضغط هنا لاختيار صورة الستوري","Click to choose a story image");
+  $("storyTextLabel").textContent=L("النص (اختياري)","Text (optional)");
+  $("storySubmit").textContent=L("نشر الستوري","Post story");
+  openModal("storyAddModal");
+ }
+ window.openStoryAdd=openStoryAdd;
+ $("storyImage").addEventListener("change",function(){
+  const f=this.files&&this.files[0];this.value="";if(!f)return;
+  if(!f.type.startsWith("image/")){showToast(L("نوع الصورة غير مدعوم","Unsupported image type"));return;}
+  if(f.size>8*1024*1024){showToast(L("حجم الصورة يجب ألا يتجاوز 8MB","Image must be under 8MB"));return;}
+  storyFile=f;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(f);
+  $("storyPreview").innerHTML=`<img src="${previewUrl}" alt="">`;$("storyPreview").hidden=false;$("storyUploadBox").style.display="none";
+ });
+ $("storyPreview").addEventListener("click",()=>$("storyImage").click());
+ $("storyForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const acc=getSignedInAccount();if(!acc){showToast(L("سجّل الدخول أولاً","Please sign in first"));return;}
+  if(!storyFile){showToast(L("اختر صورة للستوري","Choose a story image"));return;}
+  const btn=$("storySubmit");btn.disabled=true;
+  try{
+   if(!sdb)sdb=await openSdb();
+   await sPut({id:Date.now(),ownerEmail:acc.email,ownerName:acc.name||acc.email.split("@")[0],ownerAvatar:acc.avatar||null,image:storyFile,text:$("storyText").value.trim(),likes:[],createdAt:Date.now()});
+   closeModal("storyAddModal");await loadStories();refreshAccount();
+   showToast(L("تم نشر الستوري","Story posted"));
+  }catch(err){console.error(err);showToast(L("تعذر نشر الستوري","Could not post the story"));}
+  finally{btn.disabled=false;}
+ });
+
+ /* ---------- viewer ---------- */
+ function openViewer(email,startId){
+  const list=stories.filter(s=>lc(s.ownerEmail)===lc(email)).sort((a,b)=>a.createdAt-b.createdAt);
+  if(!list.length)return;
+  viewer.list=list;viewer.i=Math.max(0,list.findIndex(s=>!seen().includes(s.id)));
+  if(startId!=null){const k=list.findIndex(s=>s.id===startId);if(k>=0)viewer.i=k;}
+  $("storyViewer").hidden=false;showSlide();
+ }
+ function showSlide(){
+  clearTimeout(viewer.timer);
+  const s=viewer.list[viewer.i];if(!s){closeStoryViewer();return;}
+  markSeen(s.id);
+  $("storyViewImg").src=urlFor(s);
+  const name=s.ownerName||s.ownerEmail.split("@")[0];
+  $("storyOwnerName").textContent=name;setAvatar($("storyOwnerAvatar"),name,s.ownerAvatar);
+  const mins=Math.max(1,Math.round((Date.now()-s.createdAt)/60000));
+  $("storyTime").textContent=mins<60?L(`قبل ${mins} دقيقة`,`${mins}m ago`):L(`قبل ${Math.floor(mins/60)} ساعة`,`${Math.floor(mins/60)}h ago`);
+  const cap=$("storyCaption");cap.hidden=!s.text;cap.textContent=s.text||"";
+  updateLikeUI(s);
+  const acc=getSignedInAccount();
+  const mineStory=!!(acc&&acc.email.toLowerCase()===String(s.ownerEmail).toLowerCase());
+  $("storyDelete").hidden=!mineStory;
+  $("storyReply").hidden=mineStory;
+  $("storyReplyInput").value="";
+  $("storyReplyInput").placeholder=L("أرسل رسالة...","Send a message...");
+  $("storyProgress").innerHTML=viewer.list.map((_,k)=>`<i class="${k<viewer.i?"done":k===viewer.i?"run":""}"><b></b></i>`).join("");
+  viewer.timer=setTimeout(()=>storyStep(1),SLIDE_MS);
+ }
+ window.storyStep=function(d){
+  viewer.i+=d;
+  if(viewer.i<0)viewer.i=0;
+  if(viewer.i>=viewer.list.length){closeStoryViewer();return;}
+  showSlide();
+ };
+ window.closeStoryViewer=function(){clearTimeout(viewer.timer);$("storyViewer").hidden=true;renderStoriesBar();};
+ $("storyDelete").addEventListener("click",async()=>{
+  const s=viewer.list[viewer.i];if(!s)return;
+  clearTimeout(viewer.timer);
+  const cm=$("actionConfirmModal");cm.style.zIndex=10060;
+  const okDel=await showActionConfirmation(L("هل تريد حذف هذا الستوري؟","Delete this story?"),L("نعم، احذف","Yes, delete"),true);
+  cm.style.zIndex=10020;
+  if(!okDel){showSlide();return;}
+  try{await sDel(s.id);urlCache.delete(s.id);stories=stories.filter(x=>x.id!==s.id);viewer.list.splice(viewer.i,1);refreshAccount();
+   if(!viewer.list.length){closeStoryViewer();}else{if(viewer.i>=viewer.list.length)viewer.i=viewer.list.length-1;showSlide();}
+   showToast(L("تم حذف الستوري","Story deleted"));}catch(e){console.error(e);}
+ });
+ document.addEventListener("keydown",e=>{
+  if($("storyViewer").hidden)return;
+  if(e.key==="Escape")closeStoryViewer();
+  if(e.key==="ArrowRight"&&e.target.tagName!=="INPUT")storyStep(-1);
+  if(e.key==="ArrowLeft"&&e.target.tagName!=="INPUT")storyStep(1);
+ });
+
+ /* ---------- account ---------- */
+ function myAds(acc){return products.filter(p=>p.ownerEmail&&String(p.ownerEmail).toLowerCase()===acc.email.toLowerCase()).sort((a,b)=>b.id-a.id);}
+ function refreshAccount(){
+  if($("accountModal").classList.contains("show"))renderAccount();
+ }
+ function renderAccount(){
+  const acc=getSignedInAccount();if(!acc)return;
+  const name=acc.name||acc.email.split("@")[0],ads=myAds(acc);
+  setAvatar($("acctAvatar"),name,acc.avatar);
+  $("acctRing").classList.toggle("on",hasStory(acc.email));$("acctRing").dataset.email=acc.email;$("acctName").textContent=name;$("acctEmail").textContent=acc.email;
+  $("acctAds").textContent=ads.length;$("acctSold").textContent=ads.filter(a=>a.sold).length;
+  $("acctStories").textContent=stories.filter(s=>String(s.ownerEmail).toLowerCase()===acc.email.toLowerCase()).length;
+  $("acctAdsLabel").textContent=L("إعلاناتي","My ads");$("acctSoldLabel").textContent=L("تم بيعها","Sold");$("acctStoriesLabel").textContent=L("ستوري نشط","Active stories");
+  $("acctListTitle").textContent=L("إعلاناتي","My listings");
+  $("acctEdit").textContent=L("✏️ تعديل الملف الشخصي","✏️ Edit profile");
+  $("acctDelete").textContent=L("🗑️ حذف الحساب","🗑️ Delete account");
+  $("acctInboxTitle").textContent=L("المحادثات","Conversations");
+  renderInbox(acc);
+  const list=$("acctAdsList");
+  if(!ads.length){list.innerHTML=`<div class="acct-empty">${L("ما عندك إعلانات للحين.","You have no listings yet.")}</div>`;return;}
+  list.innerHTML=ads.map(p=>{
+   const imgs=getImages(p),src=imgs.length?imageSource(imgs[0]):null;
+   return `<button type="button" class="acct-ad" data-ad="${p.id}">${src?`<img src="${src}" alt="">`:`<span class="acct-ad-ph">${escapeHTML(p.emoji||"🎮")}</span>`}<div class="acct-ad-copy"><b>${escapeHTML(productName(p))}</b>${p.description?`<span class="acct-ad-description">${escapeHTML(p.description)}</span>`:""}<small>${money(p.price)}</small>${p.sold?`<span class="sold-tag">✓ ${L("تم البيع","Sold")}</span>`:""}</div></button>`;
+  }).join("");
+ }
+ function openAccount(){
+  if(!getSignedInAccount()){
+   window.__afterLogin="account";
+   resetAuthChoice();showAuthForm("login");openModal("authModal");return;
+  }
+  renderAccount();openModal("accountModal");
+ }
+ window.openAccountModal=openAccount;
+ $("accountOpen").addEventListener("click",openAccount);
+ $("acctAdsList").addEventListener("click",e=>{const b=e.target.closest("[data-ad]");if(!b)return;closeModal("accountModal");window.__detailReturnPending=()=>openAccount();showDetails(Number(b.dataset.ad));});
+
+
+ /* ---------- avatar helper ---------- */
+ function setAvatar(el,name,avatar){
+  if(avatar){el.innerHTML="";const im=document.createElement("img");im.src=avatar;im.alt="";el.appendChild(im);}
+  else el.textContent=initial(name);
+ }
+
+ /* ---------- chat storage (shared with the product chat) ---------- */
+ const META_KEY="moodef_story_chat_meta";
+ const readMeta=()=>{try{return JSON.parse(localStorage.getItem(META_KEY)||"{}")}catch(e){return{}}};
+ const writeMeta=m=>{try{localStorage.setItem(META_KEY,JSON.stringify(m))}catch(e){}};
+ const lc=v=>String(v||"").toLowerCase();
+ const storyKey=(s,viewerEmail)=>["story",s.id,lc(viewerEmail),lc(s.ownerEmail)].join("::");
+
+ let chatReturn=null;
+ function openChatByKey(key,title,ret){
+  chatReturn=ret||null;
+  const acc=getSignedInAccount();if(!acc)return;
+  // mark the other side's messages as read
+  const threads=readChatThreads(),msgs=threads[key]||[];let changed=false;
+  msgs.forEach(m=>{if(lc(m.sender)!==lc(acc.email)&&!m.readAt){m.readAt=Date.now();changed=true;}});
+  if(changed){threads[key]=msgs;writeChatThreads(threads);}
+  const peerMeta=readMeta()[key]||{};
+  const keyParts=String(key).split("::");
+  const peerEmail=peerMeta.ownerEmail&&lc(peerMeta.ownerEmail)!==lc(acc.email)?peerMeta.ownerEmail:(peerMeta.viewerEmail&&lc(peerMeta.viewerEmail)!==lc(acc.email)?peerMeta.viewerEmail:(keyParts.length>=3?(lc(keyParts[1])===lc(acc.email)?keyParts[2]:(lc(keyParts[2])===lc(acc.email)?keyParts[1]:"")):""));
+  activeChatContext={productId:null,key:key,accountEmail:acc.email,peerEmail:peerEmail};
+  setChatPeer(peerEmail,title||peerMeta.ownerName||"");
+  $("chatHeading").textContent=L("💬 المحادثة","💬 Conversation");
+  $("chatProductLabel").textContent=title||"";
+  $("chatInput").placeholder=L("اكتب رسالتك...","Write a message...");
+  document.querySelector("#chatForm button").textContent=L("إرسال","Send");
+  $("chatLocalNotice").textContent=L("تنبيه: هذه نسخة تجريبية محلية؛ الرسائل محفوظة في هذا المتصفح فقط ولا تصل لجهاز آخر قبل ربط الموقع بقاعدة بيانات وخادم مشترك.","Demo notice: messages are stored only in this browser and are not delivered to other devices until a shared backend is connected.");
+  renderChatMessages();openModal("chatModal");
+ }
+
+ /* ---------- reply to a story (Instagram-style) ---------- */
+ const replyInput=$("storyReplyInput");
+ replyInput.addEventListener("focus",()=>clearTimeout(viewer.timer));
+ replyInput.addEventListener("blur",()=>{
+  if(!$("storyViewer").hidden&&!replyInput.value.trim()){clearTimeout(viewer.timer);viewer.timer=setTimeout(()=>storyStep(1),SLIDE_MS);
+   const cur=document.querySelector("#storyProgress i.run b");if(cur){cur.style.animation="none";cur.offsetWidth;cur.style.animation="";}}
+ });
+ $("storyReply").addEventListener("submit",e=>{
+  e.preventDefault();
+  const s=viewer.list[viewer.i];if(!s)return;
+  const text=replyInput.value.trim();if(!text)return;
+  const acc=getSignedInAccount();
+  if(!acc){window.__pendingStoryOwner=s.ownerEmail;closeStoryViewer();requireLogin("storyreply");return;}
+  if(lc(acc.email)===lc(s.ownerEmail))return;
+  const key=storyKey(s,acc.email),threads=readChatThreads();
+  threads[key]=threads[key]||[];
+  threads[key].push({sender:acc.email,text:text,time:Date.now(),status:"sent",readAt:null});
+  if(!writeChatThreads(threads))return;
+  const meta=readMeta();
+  meta[key]={storyId:s.id,ownerEmail:s.ownerEmail,ownerName:s.ownerName||"",viewerEmail:acc.email,viewerName:acc.name||acc.email.split("@")[0],caption:s.text||""};
+  writeMeta(meta);
+  replyInput.value="";replyInput.blur();
+  showToast(L("تم إرسال رسالتك","Message sent"));
+ });
+
+ /* ---------- inbox in the account page ---------- */
+ function renderInbox(acc){
+  const box=$("acctInbox");if(!box)return;
+  const me=lc(acc.email),threads=readChatThreads(),meta=readMeta(),rows=[];
+  Object.keys(threads).forEach(key=>{
+   const msgs=threads[key]||[];if(!msgs.length)return;
+   const parts=key.split("::");let title="",mine=false;
+   if(parts[0]==="story"){
+    if(parts[2]!==me&&parts[3]!==me)return;
+    const m=meta[key]||{};
+    const iAmOwner=parts[3]===me;
+    const other=iAmOwner?(m.viewerName||parts[2]):(m.ownerName||parts[3]);
+    title=other+" • "+L("ستوري","Story")+(m.caption?" — "+m.caption:"");
+   }else if(parts[0]==="dm"){
+    if(parts[1]!==me&&parts[2]!==me)return;
+    const m=meta[key]||{};
+    title=parts[2]===me?(m.viewerName||parts[1]):(m.ownerName||parts[2]);
+   }else{
+    if(parts.length<3||(parts[1]!==me&&parts[2]!==me))return;
+    const prod=products.find(x=>String(x.id)===parts[0]);
+    title=prod?productName(prod):L("إعلان","Listing");
+   }
+   const last=msgs[msgs.length-1];
+   const unread=msgs.filter(m=>lc(m.sender)!==me&&!m.readAt).length;
+   rows.push({key,title,last,unread});
+  });
+  rows.sort((a,b)=>(b.last.time||0)-(a.last.time||0));
+  if(!rows.length){box.innerHTML=`<div class="acct-empty">${L("ما عندك محادثات للحين.","No conversations yet.")}</div>`;return;}
+  box.innerHTML=rows.slice(0,20).map(r=>`<button type="button" class="acct-ad acct-thread" data-thread="${escapeHTML(r.key)}" data-title="${escapeHTML(r.title)}"><span class="thread-ic">💬</span><div style="min-width:0;flex:1"><b>${escapeHTML(r.title)}</b><small class="prev">${escapeHTML(r.last.text||"")}</small></div>${r.unread?`<span class="thread-badge">${r.unread}</span>`:""}</button>`).join("");
+ }
+ $("acctInbox").addEventListener("click",e=>{
+  const b=e.target.closest("[data-thread]");if(!b)return;
+  closeModal("accountModal");openChatByKey(b.dataset.thread,b.dataset.title,()=>openAccount());
+ });
+ // refresh the inbox/badges after a chat window closes
+ const chatEl=$("chatModal");
+ new MutationObserver(()=>{if(!chatEl.classList.contains("show")){try{refreshAccount();}catch(e){}}}).observe(chatEl,{attributes:true,attributeFilter:["class"]});
+
+ /* ---------- edit profile ---------- */
+ let tmpAvatar=null;
+ function openProfile(){
+  const acc=getSignedInAccount();if(!acc)return;
+  tmpAvatar=acc.avatar||null;
+  $("profileHeading").textContent=L("✏️ تعديل الملف الشخصي","✏️ Edit profile");
+  $("profileNameLabel").textContent=L("الاسم","Name");$("profileEmailLabel").textContent=L("البريد الإلكتروني","Email");
+  $("profilePick").textContent=L("تغيير الصورة","Change photo");$("profileRemove").textContent=L("إزالة الصورة","Remove photo");
+  $("profileSave").textContent=L("حفظ التعديلات","Save changes");
+  $("profileName").value=acc.name||"";$("profileEmail").value=acc.email;
+  setAvatar($("profileAvatar"),acc.name||acc.email,tmpAvatar);
+  openModal("profileModal");
+ }
+ $("acctEdit").addEventListener("click",()=>{closeModal("accountModal");openProfile();});
+ $("profilePick").addEventListener("click",()=>$("profileFile").click());
+ $("profileRemove").addEventListener("click",()=>{tmpAvatar=null;setAvatar($("profileAvatar"),$("profileName").value||"?",null);});
+ $("profileName").addEventListener("input",()=>{if(!tmpAvatar)setAvatar($("profileAvatar"),$("profileName").value||"?",null);});
+ $("profileFile").addEventListener("change",function(){
+  const f=this.files&&this.files[0];this.value="";if(!f)return;
+  if(!f.type.startsWith("image/")){showToast(L("نوع الصورة غير مدعوم","Unsupported image type"));return;}
+  if(f.size>8*1024*1024){showToast(L("حجم الصورة يجب ألا يتجاوز 8MB","Image must be under 8MB"));return;}
+  const url=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{
+   const size=256,c=document.createElement("canvas");c.width=c.height=size;
+   const side=Math.min(img.width,img.height),sx=(img.width-side)/2,sy=(img.height-side)/2;
+   c.getContext("2d").drawImage(img,sx,sy,side,side,0,0,size,size);
+   tmpAvatar=c.toDataURL("image/jpeg",0.85);URL.revokeObjectURL(url);
+   setAvatar($("profileAvatar"),"",tmpAvatar);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);showToast(L("تعذر قراءة الصورة","Could not read the image"));};
+  img.src=url;
+ });
+ $("profileForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const acc=getSignedInAccount();if(!acc)return;
+  const name=$("profileName").value.trim();
+  if(!name){showToast(L("اكتب الاسم","Enter a name"));return;}
+  try{
+   const updated={...getLocalAccount(),name:name,avatar:tmpAvatar||null};
+   localStorage.setItem("pixel_local_account",JSON.stringify(updated));syncProfileDir();
+   // Keep every existing listing's advertiser identity in sync with the account profile.
+   for(const pr of products){
+    if(lc(pr.ownerEmail)===lc(acc.email)){
+     pr.ownerName=name;pr.ownerAvatar=updated.avatar||null;
+     try{await saveToDB(pr);}catch(ignore){}
+    }
+   }
+   // keep the person's existing stories in sync with the new name/photo
+   if(!sdb)sdb=await openSdb();
+   for(const st of stories){
+    if(lc(st.ownerEmail)===lc(acc.email)){st.ownerName=name;st.ownerAvatar=updated.avatar;await sPut(st);}
+   }
+   closeModal("profileModal");renderStoriesBar();renderAccount();openModal("accountModal");
+   showToast(L("تم حفظ الملف الشخصي","Profile saved"));
+  }catch(err){console.error(err);showToast(L("تعذر حفظ التعديلات","Could not save changes"));}
+ });
+
+ /* ---------- delete account ---------- */
+ $("acctDelete").addEventListener("click",async()=>{
+  const acc=getSignedInAccount();if(!acc)return;
+  const ok=await showActionConfirmation(
+   L("هل أنت متأكد أنك تريد حذف حسابك؟ سيتم حذف حسابك وجميع إعلاناتك وستوريك نهائياً ولا يمكن التراجع عن ذلك.","Are you sure you want to delete your account? Your account, all your listings and your stories will be permanently deleted. This cannot be undone."),
+   L("نعم، احذف حسابي","Yes, delete my account"),true);
+  if(!ok)return;
+  try{
+   const me=lc(acc.email);
+   for(const pr of products.filter(x=>lc(x.ownerEmail)===me))await deleteFromDB(pr.id);
+   products=products.filter(x=>lc(x.ownerEmail)!==me);
+   if(!sdb)sdb=await openSdb();
+   for(const st of stories.filter(x=>lc(x.ownerEmail)===me)){await sDel(st.id);urlCache.delete(st.id);}
+   stories=stories.filter(x=>lc(x.ownerEmail)!==me);
+   // remove this person's conversations
+   const threads=readChatThreads(),meta=readMeta();
+   Object.keys(threads).forEach(k=>{const parts=k.split("::");if(parts.includes(me)){delete threads[k];delete meta[k];}});
+   writeChatThreads(threads);writeMeta(meta);
+   localStorage.removeItem("pixel_local_account");
+   try{sessionStorage.removeItem("pixel_local_signed_in");}catch(e){}
+   closeModal("accountModal");
+   renderProducts();renderStoriesBar();
+   window.dispatchEvent(new Event("pageshow")); // refreshes login/logout items in the menu
+   showToast(L("تم حذف حسابك","Your account has been deleted"));
+  }catch(err){console.error(err);showToast(L("تعذر حذف الحساب","Could not delete the account"));}
+ });
+
+
+ /* ---------- likes on stories ---------- */
+ function updateLikeUI(s){
+  const acc=getSignedInAccount(),likes=Array.isArray(s.likes)?s.likes:[];
+  const btn=$("storyLike"),liked=!!(acc&&likes.map(lc).includes(lc(acc.email)));
+  const own=!!(acc&&lc(acc.email)===lc(s.ownerEmail));
+  btn.classList.toggle("liked",liked);btn.classList.toggle("own",own);
+  btn.querySelector(".heart").textContent=liked?"♥":"♡";
+  $("storyLikeCount").textContent=likes.length?likes.length:"";
+  const chip=$("storyOwnLikes");chip.hidden=!own;chip.textContent="♥ "+likes.length+" "+L("إعجاب","likes");
+ }
+ $("storyLike").addEventListener("click",async()=>{
+  const s=viewer.list[viewer.i];if(!s)return;
+  const acc=getSignedInAccount();
+  if(!acc){window.__pendingStoryOwner=s.ownerEmail;closeStoryViewer();requireLogin("storyreply");return;}
+  if(lc(acc.email)===lc(s.ownerEmail))return;
+  s.likes=Array.isArray(s.likes)?s.likes:[];
+  const i=s.likes.map(lc).indexOf(lc(acc.email));
+  if(i>=0)s.likes.splice(i,1);else s.likes.push(acc.email);
+  updateLikeUI(s);
+  const b=$("storyLike");b.classList.remove("pop");void b.offsetWidth;if(i<0)b.classList.add("pop");
+  try{if(!sdb)sdb=await openSdb();await sPut(s);}catch(e){console.error(e);}
+ });
+
+ /* ---------- direct message + public profile ---------- */
+ const DIR_KEY="moodef_profiles";
+ const readDir=()=>{try{return JSON.parse(localStorage.getItem(DIR_KEY)||"{}")}catch(e){return{}}};
+ function syncProfileDir(){
+  try{const a=getLocalAccount();if(!a||!a.email)return;const d=readDir();d[lc(a.email)]={name:a.name||a.email.split("@")[0],avatar:a.avatar||null};localStorage.setItem(DIR_KEY,JSON.stringify(d));}catch(e){}
+ }
+ syncProfileDir();
+ const hasStory=email=>stories.some(x=>lc(x.ownerEmail)===lc(email));
+ function nameFor(email){
+  const dirEntry=readDir()[lc(email)];
+  if(dirEntry)return {name:dirEntry.name||email.split("@")[0],avatar:dirEntry.avatar||null};
+  const acc=getSignedInAccount();if(acc&&lc(acc.email)===lc(email))return {name:acc.name||email.split("@")[0],avatar:acc.avatar||null};
+  const st=stories.filter(x=>lc(x.ownerEmail)===lc(email)).sort((a,b)=>b.createdAt-a.createdAt)[0];
+  if(st)return {name:st.ownerName||email.split("@")[0],avatar:st.ownerAvatar||null};
+  return {name:email.split("@")[0],avatar:null};
+ }
+ function openDm(email,name){
+  const acc=getSignedInAccount();
+  if(!acc){window.__afterLogin="dm";window.__pendingDm={email,name};closeModal("publicProfileModal");requireLogin("dm");return;}
+  if(lc(acc.email)===lc(email)){showToast(L("هذا حسابك","This is your account"));return;}
+  const key=["dm",lc(acc.email),lc(email)].join("::"),meta=readMeta();
+  meta[key]={ownerEmail:email,ownerName:name,viewerEmail:acc.email,viewerName:acc.name||acc.email.split("@")[0]};
+  writeMeta(meta);
+  closeModal("publicProfileModal");openChatByKey(key,name,()=>openPublicProfile(email,window.__ppFrom));
+ }
+ function adLikes(id){try{return (JSON.parse(localStorage.getItem("moodef_ad_likes")||"{}")[id])||[];}catch(e){return[];}}
+ function openPublicProfile(email,from){
+  if(!email)return;
+  window.__ppFrom=from||null;
+  const acc=getSignedInAccount(),isMe=!!(acc&&lc(acc.email)===lc(email));
+  if(isMe){closeStoryViewer();openAccount();return;}
+  const info=nameFor(email),ads=products.filter(p=>lc(p.ownerEmail)===lc(email)).sort((a,b)=>b.id-a.id);
+  const userStories=stories.filter(x=>lc(x.ownerEmail)===lc(email));
+  setAvatar($("ppAvatar"),info.name,info.avatar);
+  $("ppRing").classList.toggle("on",userStories.length>0);$("ppRing").dataset.email=email;
+  $("ppName").textContent=info.name;$("ppSub").textContent=L("عضو في Moodef Marrket","Moodef Marrket member");
+  $("ppAds").textContent=ads.length;$("ppStories").textContent=userStories.length;
+  $("ppLikes").textContent=ads.reduce((n,p)=>n+adLikes(p.id).length,0);
+  $("ppAdsLabel").textContent=L("إعلانات","Listings");$("ppStoriesLabel").textContent=L("ستوري نشط","Active stories");$("ppLikesLabel").textContent=L("إعجابات","Likes");
+  $("ppMessage").textContent=L("💬 مراسلة","💬 Message");$("ppStory").textContent=L("عرض الستوري","View story");
+  $("ppStory").style.display=userStories.length?"":"none";
+  $("ppListTitle").textContent=L("الإعلانات","Listings");
+  const list=$("ppAdsList");
+  list.innerHTML=ads.length?ads.map(p=>{
+   const imgs=getImages(p),src=imgs.length?imageSource(imgs[0]):null;
+   return `<button type="button" class="acct-ad" data-ad="${p.id}">${src?`<img src="${src}" alt="">`:`<span class="acct-ad-ph">${escapeHTML(p.emoji||"🎮")}</span>`}<div class="acct-ad-copy"><b>${escapeHTML(productName(p))}</b>${p.description?`<span class="acct-ad-description">${escapeHTML(p.description)}</span>`:""}<small>${money(p.price)}</small>${p.sold?`<span class="sold-tag">✓ ${L("تم البيع","Sold")}</span>`:""}</div></button>`;
+  }).join(""):`<div class="acct-empty">${L("ما عنده إعلانات.","No listings.")}</div>`;
+  window.__ppEmail=email;window.__ppName=info.name;
+  closeStoryViewer();
+  openModal("publicProfileModal");
+ }
+ window.openPublicProfile=openPublicProfile;
+ $("storyOwner").addEventListener("click",()=>{const s=viewer.list[viewer.i];if(s)openPublicProfile(s.ownerEmail,{type:"story",id:s.id});});
+ $("ppMessage").addEventListener("click",()=>openDm(window.__ppEmail,window.__ppName));
+ $("ppStory").addEventListener("click",()=>{closeModal("publicProfileModal");openViewer(window.__ppEmail);});
+ $("ppAdsList").addEventListener("click",e=>{const b=e.target.closest("[data-ad]");if(!b)return;closeModal("publicProfileModal");const em=window.__ppEmail,from=window.__ppFrom;window.__detailReturnPending=()=>openPublicProfile(em,from);showDetails(Number(b.dataset.ad));});
+
+ /* ---------- likes on ads ---------- */
+ const LIKES_KEY="moodef_ad_likes";
+ const readLikes=()=>{try{return JSON.parse(localStorage.getItem(LIKES_KEY)||"{}")}catch(e){return{}}};
+ const writeLikes=o=>{try{localStorage.setItem(LIKES_KEY,JSON.stringify(o))}catch(e){}};
+ const isLiked=(id,acc)=>!!acc&&(readLikes()[id]||[]).map(lc).includes(lc(acc.email));
+ window.toggleFavorite=function(id){
+  const acc=getSignedInAccount();
+  if(!acc){window.__afterLogin="adlike";window.__pendingAdLike=id;resetAuthChoice();
+   $("authHeading").textContent=L("🔐 سجّل الدخول للإعجاب","🔐 Sign in to like");
+   $("authDescription").textContent=L("سجّل دخولك حتى تقدر تحط لايك على الإعلانات.","Sign in to like listings.");
+   openModal("authModal");return;}
+  const all=readLikes(),list=all[id]||[],i=list.map(lc).indexOf(lc(acc.email));
+  if(i>=0)list.splice(i,1);else list.push(acc.email);
+  all[id]=list;writeLikes(all);
+  // a liked listing is also kept in the person's favourites
+  const has=favorites.includes(id);
+  if(i<0&&!has)favorites=[...favorites,id];
+  if(i>=0&&has)favorites=favorites.filter(x=>x!==id);
+  saveFavorites();
+  renderProducts();
+  const d=$("detailLikeBtn");if(d&&!$("detailModal").hidden&&Number(d.dataset.id)===id)decorateDetail(id);
+ };
+ function decorateCards(){
+  const acc=getSignedInAccount(),all=readLikes();
+  document.querySelectorAll("#productGrid .fav").forEach(btn=>{
+   const m=(btn.getAttribute("onclick")||"").match(/toggleFavorite\((\d+)\)/);if(!m)return;
+   const id=Number(m[1]),n=(all[id]||[]).length,liked=isLiked(id,acc);
+   btn.classList.toggle("active",liked);btn.classList.toggle("has-count",n>0);
+   btn.innerHTML=`♥${n>0?`<span class="like-n">${n}</span>`:""}`;
+   btn.title=L("إعجاب","Like");
+  });
+ }
+
+ function decorateDetail(id){
+  const box=$("detailContent");if(!box)return;
+  const p=products.find(x=>x.id===id);if(!p)return;
+  const acc=getSignedInAccount(),n=(readLikes()[id]||[]).length,liked=isLiked(id,acc);
+  let row=$("detailMetaRow");
+  if(!row){
+   row=document.createElement("div");row.id="detailMetaRow";row.className="detail-meta-row";
+   const price=box.querySelector(".detail-price");
+   if(price)price.insertAdjacentElement("afterend",row);else box.appendChild(row);
+  }
+  row.innerHTML="";
+  const oldSeller=box.querySelector(".seller-inline");if(oldSeller)oldSeller.remove();
+  if(p.ownerEmail){
+   const info=nameFor(p.ownerEmail),line=box.querySelector(".cond-badge");
+   const host=line?line.parentElement:row;
+   const el=document.createElement("span");el.className="seller-inline";el.setAttribute("role","button");el.tabIndex=0;
+   const ring=document.createElement("span");ring.className="avatar-ring xs"+(hasStory(p.ownerEmail)?" on":"");ring.dataset.email=p.ownerEmail;
+   const av=document.createElement("span");av.className="acct-avatar xs";setAvatar(av,info.name,info.avatar);ring.appendChild(av);
+   const nm=document.createElement("span");nm.textContent=info.name;
+   el.append(ring,nm);
+   const go=()=>{closeModal("detailModal");openPublicProfile(p.ownerEmail,{type:"ad",id:p.id});};
+   el.addEventListener("click",go);
+   el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+   host.appendChild(el);
+  }
+  const btn=document.createElement("button");btn.type="button";btn.id="detailLikeBtn";btn.dataset.id=id;
+  btn.className="detail-like"+(liked?" liked":"");
+  btn.innerHTML=`<span class="heart">${liked?"♥":"♡"}</span><span>${L("إعجاب","Like")}${n?` (${n})`:""}</span>`;
+  btn.addEventListener("click",()=>window.toggleFavorite(id));
+  row.appendChild(btn);
+  // back button (when the ad was opened from an account page)
+  const old=$("detailBack");if(old)old.remove();
+  const ret=window.__detailReturn;
+  box.classList.toggle("has-back",!!ret);
+  if(ret){
+   const back=document.createElement("button");back.type="button";back.id="detailBack";back.className="modal-back";
+   back.innerHTML='<span>→</span><span class="mb-t">'+L("رجوع","Back")+'</span>';
+   back.addEventListener("click",()=>{closeModal("detailModal");const r=window.__detailReturn;window.__detailReturn=null;if(r)r();});
+   box.insertBefore(back,box.firstChild);
+  }
+ }
+ const origShow=window.showDetails;
+ window.showDetails=function(id){window.__detailReturn=window.__detailReturnPending||null;window.__detailReturnPending=null;const r=origShow.apply(this,arguments);try{decorateDetail(id);}catch(e){console.error(e);}return r;};
+ const origRender2=window.renderProducts;
+ window.renderProducts=function(){const r=origRender2.apply(this,arguments);try{decorateCards();}catch(e){}return r;};
+ try{decorateCards();}catch(e){}
+
+
+
+ /* ---------- tap a ringed avatar to watch the story ---------- */
+ document.addEventListener("click",e=>{
+  const r=e.target.closest(".avatar-ring.on");if(!r||!r.dataset.email)return;
+  e.preventDefault();e.stopPropagation();
+  ["accountModal","publicProfileModal","detailModal"].forEach(closeModal);
+  openViewer(r.dataset.email);
+ },true);
+ /* ---------- back buttons ---------- */
+ $("chatBack").addEventListener("click",()=>{closeModal("chatModal");const r=chatReturn;chatReturn=null;if(r)r();});
+ $("profileBack").addEventListener("click",()=>{closeModal("profileModal");openAccount();});
+ $("ppBack").addEventListener("click",()=>{
+  closeModal("publicProfileModal");
+  const f=window.__ppFrom,email=window.__ppEmail;
+  if(f&&f.type==="story")openViewer(email,f.id);
+  else if(f&&f.type==="ad")showDetails(f.id);
+ });
+ /* continue what the user wanted after signing in */
+ $("authForm").addEventListener("submit",()=>{
+  const go=()=>{
+   if(getSignedInAccount())syncProfileDir();
+   if(!getSignedInAccount()||!window.__afterLogin)return;
+   syncProfileDir();
+   const a=window.__afterLogin;window.__afterLogin=null;
+   if(a==="story")openStoryAdd();
+   else if(a==="account")openAccount();
+   else if(a==="dm"&&window.__pendingDm){const d=window.__pendingDm;window.__pendingDm=null;openDm(d.email,d.name);}
+   else if(a==="adlike"&&window.__pendingAdLike){const id=window.__pendingAdLike;window.__pendingAdLike=null;window.toggleFavorite(id);}
+   else if(a==="storyreply"&&window.__pendingStoryOwner){const o=window.__pendingStoryOwner;window.__pendingStoryOwner=null;openViewer(o);}
+   refreshAccount();
+  };
+  setTimeout(go,450);setTimeout(go,1200);
+ });
+ /* keep numbers fresh when listings change */
+ const origRender=window.renderProducts;
+ window.renderProducts=function(){const r=origRender.apply(this,arguments);try{refreshAccount();}catch(e){}return r;};
+ const origToggle=window.toggleLanguage;
+ window.toggleLanguage=function(){const r=origToggle.apply(this,arguments);try{renderStoriesBar();refreshAccount();document.querySelectorAll(".modal-back .mb-t").forEach(x=>x.textContent=lang==="ar"?"رجوع":"Back");}catch(e){}return r;};
+
+ loadStories();
+})();
+</script>
+
+
+<script id="moodef-missing-category-images">
+/* If a category picture file is not in the site folder yet, show an emoji instead of a broken image.
+   As soon as you add a file with the exact name, it shows automatically. */
+document.addEventListener("error",function(e){
+ const img=e.target;
+ if(!img||img.tagName!=="IMG"||img.dataset.fallbackDone)return;
+ if(!img.matches(".pc-category-image,.category-product-image,.console-category-image"))return;
+ if(img.getAttribute("onerror"))return;
+ img.dataset.fallbackDone="1";
+ const span=document.createElement("span");
+ span.className="emoji";
+ span.textContent=img.dataset.emoji||"🖼️";
+ span.style.cssText="display:flex;align-items:center;justify-content:center;height:96px;font-size:56px;line-height:1";
+ img.replaceWith(span);
+},true);
+</script>
+
 <script id="moodef-deployed-page-images">(function(){
       const items=[];
       function homeVisible(){return (typeof activeCategory==='undefined'||activeCategory==='all') && !(typeof favoritesOnly!=='undefined'&&favoritesOnly);}
@@ -3532,4 +4428,25 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
       const style=document.createElement('style');style.textContent='.moodef-deployed-image[hidden]{display:none!important}';document.head.appendChild(style);
       update();new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:['class']});
       setInterval(update,500);
-    })();</script></body></html>
+    })();</script>
+<style id="moodef-profile-long-text-and-chat-brand-fix">
+/* Profile listing cards: long names/descriptions wrap cleanly on narrow iPhone screens. */
+.acct-ad{align-items:flex-start;min-width:0;overflow:hidden}
+.acct-ad-copy{display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;max-width:100%}
+.acct-ad-copy b{display:block;width:100%;min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;word-break:break-word;line-height:1.55;max-height:3.1em;overflow:hidden!important}
+.acct-ad-copy .acct-ad-description{display:-webkit-box;width:100%;min-width:0;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;white-space:normal;color:#aebedb;font-size:11px;line-height:1.6}
+.acct-ad-copy small{display:block;white-space:nowrap;margin-top:2px}
+.acct-ad-copy .sold-tag{display:inline-block;white-space:normal}
+.acct-ad img,.acct-ad .acct-ad-ph{flex:0 0 54px;align-self:flex-start}
+@media(max-width:700px){
+ .acct-ad{gap:9px;padding:8px;align-items:flex-start}
+ .acct-ad-copy b{font-size:12px;line-height:1.55;max-height:3.1em}
+ .acct-ad-copy .acct-ad-description{font-size:10px;line-height:1.55;-webkit-line-clamp:3}
+ .acct-ad img,.acct-ad .acct-ad-ph{width:54px;height:54px;flex-basis:54px}
+}
+</style>
+
+
+
+
+</body></html>
