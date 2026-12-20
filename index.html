@@ -419,8 +419,8 @@ footer a:hover{color:var(--cyan)}
  color:white;width:38px;height:38px;border-radius:50%;
  font-size:22px;z-index:2;
 }
-.gallery-prev{right:10px}
-.gallery-next{left:10px}
+.gallery-prev{left:10px;right:auto}
+.gallery-next{right:10px;left:auto}
 .gallery-counter{
  position:absolute;bottom:10px;left:50%;
  transform:translateX(-50%);
@@ -434,6 +434,12 @@ footer a:hover{color:var(--cyan)}
  cursor:pointer;flex-shrink:0;
 }
 .gallery-thumbs img.active{border-color:var(--cyan)}
+.gallery-thumb{width:65px;height:55px;flex:0 0 65px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0;border:2px solid transparent;border-radius:8px;background:#080808;color:#fff;cursor:pointer;overflow:hidden}
+.gallery-thumb.active{border-color:var(--cyan)}
+.gallery-thumbs .gallery-thumb img{width:100%;height:100%;display:block;object-fit:cover;border:0;border-radius:6px;cursor:pointer}
+.gallery-thumb-video{flex-direction:column;gap:2px;font-size:20px;line-height:1}
+.gallery-thumb-video small{font-size:10px;line-height:1.1}
+.gallery-main[hidden]{display:none!important}
 .detail-price{font-family:'Orbitron';font-size:24px;color:var(--cyan);margin:12px 0}
 
 .toast{
@@ -458,6 +464,9 @@ footer a:hover{color:var(--cyan)}
  display:block;max-width:min(92vw,1100px);max-height:84vh;width:auto;height:auto;
  object-fit:contain;border:0;border-radius:10px;background:transparent;
 }
+.lightbox img[hidden]{display:none!important}
+.lightbox video{display:block;max-width:min(92vw,1100px);max-height:84vh;width:auto;height:auto;object-fit:contain;border:0;border-radius:10px;background:#000}
+.lightbox video[hidden]{display:none!important}
 .lightbox-close,.lightbox-arrow{
  position:absolute;display:flex;align-items:center;justify-content:center;z-index:2;
  width:42px;height:42px;border:1px solid rgba(255,255,255,.22);border-radius:12px;
@@ -1188,7 +1197,7 @@ body.category-page-active #storiesSection{display:none!important}
    <h1 style="width:100%;text-align:center"><img src="hero-title.webp" alt="كل ما يخص الألعاب" style="max-width:100%;height:auto;display:block;margin:0 auto"></h1>
    <div class="hero-buttons">
     <a href="#products" class="primary-btn" data-i="browse" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'});return false;">تصفح المنتجات</a>
-    <button class="outline-btn" data-action="open-add" data-i="startSell">ابدأ البيع</button>
+    <button class="outline-btn" type="button" data-action="share-app" data-i="shareApp">شارك التطبيق</button>
    </div>
   </div>
 </div>
@@ -1250,14 +1259,14 @@ body.category-page-active #storiesSection{display:none!important}
 <section class="section container pc-gaming-page" id="pcGamingPage" hidden="">
  <div class="section-head pc-page-head">
   <div class="categories-heading-box section-heading-box">
-   <h2 class="section-title" id="pcPageTitle">بي سي</h2>
+   <h2 class="section-title" id="pcPageTitle">البي سي وملحقاته</h2>
    <p class="section-sub" id="pcPageSubtitle">اختر القسم الذي تريده</p>
   </div>
  </div>
  <div class="pc-category-grid" id="pcCategoryGrid">
+   <button class="pc-category-card" type="button" onclick="selectPCSubcategory('pc_gaming_system')"><img class="pc-category-image" src="category-pc-gaming-inside.webp" alt="بي سي جيمينج" data-emoji="🖥️" onerror="this.onerror=null;this.src='image-007.webp'"><strong>بي سي جيمينج</strong></button>
    <button class="pc-category-card" type="button" onclick="showPCParts()"><img class="pc-category-image" src="image-007.webp" alt="قطع الكمبيوتر"><strong>قطع الكمبيوتر</strong></button>
    <button class="pc-category-card" type="button" onclick="showPCAccessories()"><img class="pc-category-image" src="image-008.webp" alt="إكسسوارات الكمبيوتر"><strong>إكسسوارات الكمبيوتر</strong></button>
-   <button class="pc-category-card" type="button" onclick="selectPCSubcategory('pc_gaming_system')"><img class="pc-category-image" src="category-pc-gaming-inside.webp" alt="بي سي جيمينج" data-emoji="🖥️" onerror="this.onerror=null;this.src='image-007.webp'"><strong>بي سي جيمينج</strong></button>
    <button class="pc-category-card" type="button" onclick="selectPCSubcategory('pc_desktop')"><img class="pc-category-image" src="category-pc-desktop.webp" alt="كمبيوتر مكتبي" onerror="this.onerror=null;this.src='image-020.webp'"><strong>كمبيوتر مكتبي</strong></button></div>
 </section>
 
@@ -1657,15 +1666,15 @@ body.category-page-active #storiesSection{display:none!important}
    <div class="form-group">
     <label class="upload-area" for="storyImage" id="storyUploadBox">
      <span class="upload-icon">📸</span>
-     <strong id="storyUploadText">اضغط هنا لاختيار صورة الستوري</strong>
-     <small>JPG / PNG / WEBP • 8MB</small>
+     <strong id="storyUploadText">اضغط هنا لاختيار صورة أو فيديو للستوري</strong>
+    <small id="storyUploadHint">صورة حتى 8MB • فيديو حتى 50MB</small>
     </label>
-    <input type="file" id="storyImage" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none">
+    <input type="file" id="storyImage" accept="image/*,video/*" style="display:none">
     <div class="story-preview" id="storyPreview" hidden></div>
    </div>
    <div class="form-group">
     <label id="storyTextLabel">النص (اختياري)</label>
-    <input id="storyText" maxlength="140" placeholder="مثال: بلايستيشن 5 للبيع 90 د.ك">
+    <input id="storyText" maxlength="140">
    </div>
    <button class="primary-btn" style="width:100%" type="submit" id="storySubmit">نشر الستوري</button>
   </form>
@@ -1684,22 +1693,24 @@ body.category-page-active #storiesSection{display:none!important}
    </div>
   </div>
   <img id="storyViewImg" alt="">
+  <video id="storyViewVideo" playsinline preload="metadata" hidden></video>
   <div class="story-caption" id="storyCaption" hidden></div>
   <button type="button" class="story-nav story-prev" onclick="storyStep(-1)" aria-label="Previous">‹</button>
   <button type="button" class="story-nav story-next" onclick="storyStep(1)" aria-label="Next">›</button>
-  <div class="story-own-likes" id="storyOwnLikes" hidden></div>
   <form class="story-reply" id="storyReply" autocomplete="off">
    <input id="storyReplyInput" maxlength="500" placeholder="أرسل رسالة...">
    <button type="button" class="story-like" id="storyLike" aria-label="Like"><span class="heart">♡</span><span id="storyLikeCount"></span></button>
-   <button type="submit" class="story-reply-send" aria-label="Send">➤</button>
+   <button type="submit" class="story-reply-send" id="storyReplySend" aria-label="Send" hidden>➤</button>
+   <div class="story-own-likes" id="storyOwnLikes" hidden></div>
   </form>
  </div>
 </div>
 
 <div class="lightbox" id="imageLightbox" onclick="if(event.target===this)closeLightbox()">
- <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
+<button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
  <button class="lightbox-arrow lightbox-prev" onclick="lightboxMove(-1)" aria-label="Previous image">→</button>
  <img id="lightboxImage" src="" alt="" decoding="async">
+ <video id="lightboxVideo" controls playsinline preload="metadata" hidden></video>
  <button class="lightbox-arrow lightbox-next" onclick="lightboxMove(1)" aria-label="Next image">←</button>
  <span class="lightbox-count" id="lightboxCounter"></span>
 </div>
@@ -1719,13 +1730,13 @@ const translations={
   contact:"تواصل معنا",sell:"+ أضف إعلان",
   hero1:"كل ما يخص الألعاب",hero2:"",
   heroDesc:"بيع واشترِ واعرض إعلانك ببلاش",
-  browse:"تصفح المنتجات",startSell:"ابدأ البيع",
+  browse:"تصفح المنتجات",startSell:"ابدأ البيع",shareApp:"شارك التطبيق",
   stat1:"الأقسام",stat3:"إعلانات جديدة",
   catTitle:"استكشف الأقسام",
   all:"الكل",games:"ألعاب",consoles:"العاب الفيديو",
   accessories:"إكسسوارات",cards:"بطاقات شحن",
-  pcgaming:"بي سي",pcGamingSys:"بي سي جيمينج",laptop:"لابتوب",rogally:"أجهزة الألعاب المحمولة",tablet:"التليفونات والتابلت",services:"الخدمات",entertainment:"الترفيه والمقتنيات",designs:"تصاميم وأفكار",
-  pcParts:"قطع الكمبيوتر",pcAccessories:"إكسسوارات الكمبيوتر",pcDesktop:"كمبيوتر مكتبي",pcMouse:"الماوسات",pcHeadphones:"السماعات",pcKeyboards:"الكيبوردات",pcPrinters:"الطابعات",pcFurniture:"الكراسي والطاولات",pcBack:"رجوع إلى بي سي جيمينج",
+  pcgaming:"البي سي وملحقاته",pcGamingSys:"بي سي جيمينج",laptop:"لابتوب",rogally:"أجهزة الألعاب المحمولة",tablet:"التليفونات والتابلت",services:"الخدمات",entertainment:"الترفيه والمقتنيات",designs:"تصاميم وأفكار",
+  pcParts:"قطع الكمبيوتر",pcAccessories:"إكسسوارات الكمبيوتر",pcDesktop:"كمبيوتر مكتبي",pcMouse:"الماوسات",pcHeadphones:"السماعات",pcKeyboards:"الكيبوردات",pcPrinters:"الطابعات",pcFurniture:"الكراسي والطاولات",pcBack:"رجوع إلى البي سي وملحقاته",
   devicesBack:"رجوع إلى العاب الفيديو",deviceAccounts:"الحسابات وبطائق الدفع",devicePlaystation:"بلايستيشن",deviceXbox:"أكس بوكس",deviceNintendo:"نينتندو سويتش",deviceClassic:"أجهزة كلاسيك",deviceAccessories:"إكسسوارات",deviceGames:"أشرطة ألعاب",
   pcGpu:"كرت الشاشة",pcCpu:"معالجات CPU",pcRam:"ذاكرة RAM",pcOtherParts:"قطع وأجزاء أخرى",
   pcStorage:"أقراص صلبة",pcCases:"صناديق كمبيوتر",pcScreen:"شاشة",pcFans:"مراوح تبريد",pcMotherboards:"لوحات أم",
@@ -1772,13 +1783,13 @@ const translations={
   contact:"Contact",sell:"+ Add Listing",
   hero1:"Everything Gaming",hero2:"",
   heroDesc:"Buy, sell and post your ad for free",
-  browse:"Browse Products",startSell:"Start Selling",
+  browse:"Browse Products",startSell:"Start Selling",shareApp:"Share App",
   stat1:"Categories",stat2:"Gaming Community",stat3:"New Listings",
   catTitle:"Explore Categories",
   all:"All",games:"Games",consoles:"Video Games",
   accessories:"Accessories",cards:"Gift Cards",
-  pcgaming:"PC",pcGamingSys:"Gaming PC",laptop:"Laptop",rogally:"Handheld Gaming Devices",tablet:"Phones & Tablets",services:"Services",entertainment:"Entertainment & Collectibles",designs:"Designs & Ideas",
-  pcParts:"PC Components",pcAccessories:"PC Accessories",pcDesktop:"Desktop Computer",pcMouse:"Mice",pcHeadphones:"Headphones",pcKeyboards:"Keyboards",pcPrinters:"Printers",pcFurniture:"Chairs & Desks",pcBack:"Back to PC Gaming",
+  pcgaming:"PC & Accessories",pcGamingSys:"Gaming PC",laptop:"Laptop",rogally:"Handheld Gaming Devices",tablet:"Phones & Tablets",services:"Services",entertainment:"Entertainment & Collectibles",designs:"Designs & Ideas",
+  pcParts:"PC Components",pcAccessories:"PC Accessories",pcDesktop:"Desktop Computer",pcMouse:"Mice",pcHeadphones:"Headphones",pcKeyboards:"Keyboards",pcPrinters:"Printers",pcFurniture:"Chairs & Desks",pcBack:"Back to PC & Accessories",
   devicesBack:"Back to Video Games",deviceAccounts:"Accounts & Payment Cards",devicePlaystation:"PlayStation",deviceXbox:"Xbox",deviceNintendo:"Nintendo Switch",deviceClassic:"Classic Consoles",deviceAccessories:"Accessories",deviceGames:"Game Discs",
   pcGpu:"Graphics Cards",pcCpu:"CPU Processors",pcRam:"RAM Memory",pcOtherParts:"Other Components",
   pcStorage:"Storage Drives",pcCases:"PC Cases",pcScreen:"Monitor",pcFans:"Cooling Fans",pcMotherboards:"Motherboards",
@@ -2032,13 +2043,13 @@ const videoPreview=document.getElementById("videoPreview");
 function renderVideoPreview(){
  videoPreview.innerHTML="";
  const all=editingExistingVideos.concat(selectedVideos);
- all.forEach((file,index)=>{
-  const url=typeof file==="string"?file:URL.createObjectURL(file);
-  const item=document.createElement("div");item.className="preview-item";
-  const video=document.createElement("video");video.src=url;video.controls=true;video.muted=true;video.preload="metadata";video.style.width="100%";video.style.height="100%";video.style.objectFit="cover";
-  const remove=document.createElement("button");remove.className="remove-preview";remove.type="button";remove.textContent="×";remove.title="إزالة الفيديو";
-  remove.onclick=()=>{if(index<editingExistingVideos.length)editingExistingVideos.splice(index,1);else selectedVideos.splice(index-editingExistingVideos.length,1);renderVideoPreview();};
-  item.append(video,remove);videoPreview.appendChild(item);
+	 all.forEach((file,index)=>{
+	  const url=typeof file==="string"?file:URL.createObjectURL(file);
+	  const item=document.createElement("div");item.className="preview-item";
+	  const video=document.createElement("video");video.src=url;video.controls=true;video.muted=true;video.preload="metadata";video.style.width="100%";video.style.height="100%";video.style.objectFit="contain";
+	  const remove=document.createElement("button");remove.className="remove-preview";remove.type="button";remove.textContent="×";remove.title="إزالة الفيديو";
+	  remove.onclick=()=>{if(index<editingExistingVideos.length)editingExistingVideos.splice(index,1);else selectedVideos.splice(index-editingExistingVideos.length,1);renderVideoPreview();};
+	  item.append(video,remove);videoPreview.appendChild(item);
  });
 }
 videoInput.addEventListener("change",function(){
@@ -2413,9 +2424,9 @@ function renderPCGamingPage(){
  const grid=document.getElementById("pcCategoryGrid");
  if(pcView==="root"){
   grid.innerHTML=`
+   <button class="pc-category-card" type="button" onclick="selectPCSubcategory('pc_gaming_system')"><img class="pc-category-image" src="category-pc-gaming-inside.webp" alt="${t("pcGamingSys")}" onerror="this.onerror=null;this.src='${pcCategoryImages.parts_bundle}'"><strong>${t("pcGamingSys")}</strong></button>
    <button class="pc-category-card" type="button" onclick="showPCParts()"><img class="pc-category-image" src="${pcCategoryImages.parts_bundle}" alt="${t("pcParts")}"><strong>${t("pcParts")}</strong></button>
    <button class="pc-category-card" type="button" onclick="showPCAccessories()"><img class="pc-category-image" src="${pcCategoryImages.accessories_bundle}" alt="${t("pcAccessories")}"><strong>${t("pcAccessories")}</strong></button>
-   <button class="pc-category-card" type="button" onclick="selectPCSubcategory('pc_gaming_system')"><img class="pc-category-image" src="category-pc-gaming-inside.webp" alt="${t("pcGamingSys")}" onerror="this.onerror=null;this.src='${pcCategoryImages.parts_bundle}'"><strong>${t("pcGamingSys")}</strong></button>
    <button class="pc-category-card" type="button" onclick="selectPCSubcategory('pc_desktop')"><img class="pc-category-image" src="category-pc-desktop.webp" alt="${t("pcDesktop")}" onerror="this.onerror=null;this.src='${pcCategoryImages.pc_tower}'"><strong>${t("pcDesktop")}</strong></button>`;
   updatePcQuickbar();
   return;
@@ -2444,7 +2455,7 @@ function updatePcQuickbar(){
  if(inPc){
   backAction='showPCGamingRoot()';
   if(pcView==='root'){
-   pageOptions=`<button type="button" class="category-quick-link" onclick="showPCParts()">${t('pcParts')}</button><button type="button" class="category-quick-link" onclick="showPCAccessories()">${t('pcAccessories')}</button><button type="button" class="category-quick-link" onclick="selectPCSubcategory('pc_gaming_system')">${t('pcGamingSys')}</button><button type="button" class="category-quick-link" onclick="selectPCSubcategory('pc_desktop')">${t('pcDesktop')}</button>`;
+   pageOptions=`<button type="button" class="category-quick-link" onclick="selectPCSubcategory('pc_gaming_system')">${t('pcGamingSys')}</button><button type="button" class="category-quick-link" onclick="showPCParts()">${t('pcParts')}</button><button type="button" class="category-quick-link" onclick="showPCAccessories()">${t('pcAccessories')}</button><button type="button" class="category-quick-link" onclick="selectPCSubcategory('pc_desktop')">${t('pcDesktop')}</button>`;
   }else if(pcView==='accessories'){
    pageOptions=pcAccessoryCategories.map(item=>`<button type="button" class="category-quick-link" onclick="selectPCSubcategory('${item.key}')">${t(item.label)}</button>`).join('');
   }else if(pcView==='parts'){
@@ -2802,32 +2813,31 @@ function showDetails(id){
  currentDetailId=id;
  currentGalleryIndex=0;
 
- const imgs=getImages(p);
+ const media=getGalleryMedia(p);
  const content=document.getElementById("detailContent");
 
  let gallery="";
 
- if(imgs.length){
-  const src=imageSource(imgs[0]);
-
+ if(media.length){
+  const first=media[0],src=escapeHTML(first.src);
   gallery=`
    <div class="gallery">
-    <img id="galleryMain" class="gallery-main" src="${src}" alt="Product image"
+    <img id="galleryMain" class="gallery-main" src="${first.type==="image"?src:""}" alt="Product image" ${first.type==="image"?"":"hidden"}
       onclick="openLightbox(currentGalleryIndex)">
-    ${imgs.length>1?`
-     <button class="gallery-arrow gallery-prev" aria-label="Previous image" onclick="changeGallery(-1)">→</button>
-     <button class="gallery-arrow gallery-next" aria-label="Next image" onclick="changeGallery(1)">←</button>
-     <span class="gallery-counter" id="galleryCounter">1 / ${imgs.length}</span>
+    <video id="galleryMainVideo" class="gallery-main" controls playsinline preload="metadata" ${first.type==="video"?`src="${src}"`:""} ${first.type==="video"?"":"hidden"}></video>
+    ${media.length>1?`
+     <button class="gallery-arrow gallery-prev" aria-label="Previous image" onclick="changeGallery(-1)">←</button>
+     <button class="gallery-arrow gallery-next" aria-label="Next image" onclick="changeGallery(1)">→</button>
+     <span class="gallery-counter" id="galleryCounter">1 / ${media.length}</span>
     `:""}
    </div>
 
-   ${imgs.length>1?`
+   ${media.length>1?`
     <div class="gallery-thumbs" id="galleryThumbs">
-     ${imgs.map((img,i)=>`
-      <img src="${imageSource(img)}"
-       class="${i===0?"active":""}"
-       onclick="selectGalleryImage(${i})"
-       alt="Image ${i+1}">
+     ${media.map((item,i)=>`
+      <button type="button" class="gallery-thumb ${i===0?"active":""} ${item.type==="video"?"gallery-thumb-video":""}" onclick="selectGalleryMedia(${i})" aria-label="${item.type==="video"?(lang==="ar"?"فيديو الإعلان":"Listing video"):(lang==="ar"?`الصورة ${i+1}`:`Image ${i+1}`)}">
+       ${item.type==="video"?`<span aria-hidden="true">▶</span><small>${lang==="ar"?"فيديو":"Video"}</small>`:`<img src="${escapeHTML(item.src)}" alt="Image ${i+1}">`}
+      </button>
      `).join("")}
     </div>
    `:""}
@@ -2839,12 +2849,9 @@ function showDetails(id){
    </div>`;
  }
 
- const videos=Array.isArray(p.videos)?p.videos:[];
- const videoMarkup=videos.map((video,i)=>`<video controls playsinline preload="metadata" style="width:100%;max-height:360px;border-radius:12px;margin:10px 0;background:#000" src="${typeof video==="string"?video:URL.createObjectURL(video)}"></video>`).join("");
  content.innerHTML=`
   <button class="close" onclick="closeModal('detailModal')">×</button>
   ${gallery}
-  ${videoMarkup}
 
   <div class="platform">${escapeHTML(platformLabel(p.platform))}</div>
   <h2>${escapeHTML(productName(p))}</h2>
@@ -2880,43 +2887,55 @@ function showDetails(id){
  openModal("detailModal");
 }
 
-function selectGalleryImage(index){
+const galleryMediaObjectUrls=new WeakMap();
+function galleryMediaSource(value){
+ if(typeof value==="string")return value;
+ if(value instanceof Blob){let url=galleryMediaObjectUrls.get(value);if(!url){url=URL.createObjectURL(value);galleryMediaObjectUrls.set(value,url);}return url;}
+ return "";
+}
+function getGalleryMedia(p){
+ const images=getImages(p).map(value=>({type:"image",src:galleryMediaSource(value)}));
+ const videos=(Array.isArray(p.videos)?p.videos:[]).map(value=>({type:"video",src:galleryMediaSource(value)}));
+ return images.concat(videos).filter(item=>item.src);
+}
+
+function selectGalleryMedia(index){
  const p=products.find(x=>x.id===currentDetailId);
  if(!p)return;
-
- const imgs=getImages(p);
- if(!imgs[index])return;
-
+ const media=getGalleryMedia(p),item=media[index];
+ if(!item)return;
  currentGalleryIndex=index;
-
- document.getElementById("galleryMain").src=imageSource(imgs[index]);
- document.getElementById("galleryCounter").textContent=
-  (index+1)+" / "+imgs.length;
-
- document.querySelectorAll("#galleryThumbs img").forEach((img,i)=>{
-  img.classList.toggle("active",i===index);
+ const image=document.getElementById("galleryMain"),video=document.getElementById("galleryMainVideo");
+ if(!image||!video)return;
+ if(item.type==="image"){
+  video.pause();video.hidden=true;image.src=item.src;image.hidden=false;
+ }else{
+  image.hidden=true;video.pause();video.src=item.src;video.hidden=false;video.load();
+ }
+ const counter=document.getElementById("galleryCounter");
+ if(counter)counter.textContent=(index+1)+" / "+media.length;
+ document.querySelectorAll("#galleryThumbs .gallery-thumb").forEach((thumb,i)=>{
+  thumb.classList.toggle("active",i===index);
  });
 }
+
+function selectGalleryImage(index){selectGalleryMedia(index);}
 
 function changeGallery(direction){
  const p=products.find(x=>x.id===currentDetailId);
  if(!p)return;
-
- const imgs=getImages(p);
- if(imgs.length<2)return;
-
- currentGalleryIndex=
-  (currentGalleryIndex+direction+imgs.length)%imgs.length;
-
- selectGalleryImage(currentGalleryIndex);
+ const media=getGalleryMedia(p);
+ if(media.length<2)return;
+ currentGalleryIndex=(currentGalleryIndex+direction+media.length)%media.length;
+ selectGalleryMedia(currentGalleryIndex);
 }
 
 function openLightbox(index=currentGalleryIndex){
  const p=products.find(x=>x.id===currentDetailId);
  if(!p)return;
- const imgs=getImages(p);
- if(!imgs.length)return;
- currentGalleryIndex=Math.max(0,Math.min(index,imgs.length-1));
+ const media=getGalleryMedia(p);
+ if(!media.length)return;
+ currentGalleryIndex=Math.max(0,Math.min(index,media.length-1));
  updateLightbox();
  document.getElementById("imageLightbox").classList.add("show");
 }
@@ -2924,28 +2943,35 @@ function openLightbox(index=currentGalleryIndex){
 function updateLightbox(){
  const p=products.find(x=>x.id===currentDetailId);
  if(!p)return;
- const imgs=getImages(p);
- if(!imgs.length)return;
- document.getElementById("lightboxImage").src=imageSource(imgs[currentGalleryIndex]);
- document.getElementById("lightboxCounter").textContent=(currentGalleryIndex+1)+" / "+imgs.length;
+ const media=getGalleryMedia(p),item=media[currentGalleryIndex];
+ if(!item)return;
+ const image=document.getElementById("lightboxImage"),video=document.getElementById("lightboxVideo");
+ if(item.type==="image"){
+  video.pause();video.removeAttribute("src");video.load();video.hidden=true;image.src=item.src;image.hidden=false;
+ }else{
+  image.hidden=true;video.pause();video.src=item.src;video.hidden=false;video.load();
+ }
+ document.getElementById("lightboxCounter").textContent=(currentGalleryIndex+1)+" / "+media.length;
  const arrows=document.querySelectorAll("#imageLightbox .lightbox-arrow");
- arrows.forEach(btn=>btn.style.display=imgs.length>1?"block":"none");
+ arrows.forEach(btn=>btn.style.display=media.length>1?"block":"none");
 }
 
 function lightboxMove(direction){
  if(document.getElementById("imageLightbox").dataset.chat==="1")return;
  const p=products.find(x=>x.id===currentDetailId);
  if(!p)return;
- const imgs=getImages(p);
- if(imgs.length<2)return;
- currentGalleryIndex=(currentGalleryIndex+direction+imgs.length)%imgs.length;
- selectGalleryImage(currentGalleryIndex);
+ const media=getGalleryMedia(p);
+ if(media.length<2)return;
+ currentGalleryIndex=(currentGalleryIndex+direction+media.length)%media.length;
+ selectGalleryMedia(currentGalleryIndex);
  updateLightbox();
 }
 
 function closeLightbox(){
- document.getElementById("imageLightbox").dataset.chat="0";
- document.getElementById("imageLightbox").classList.remove("show");
+ const lb=document.getElementById("imageLightbox"),video=document.getElementById("lightboxVideo");
+ if(video){video.pause();video.removeAttribute("src");video.load();video.hidden=true;}
+ const image=document.getElementById("lightboxImage");if(image)image.hidden=false;
+ lb.dataset.chat="0";lb.style.zIndex="";lb.classList.remove("show");
 }
 
 /* =========================
@@ -3223,7 +3249,8 @@ function callChatPeer(){
 }
 function openChatImage(url){
  const lb=chatEl("imageLightbox");
- chatEl("lightboxImage").src=url;chatEl("lightboxCounter").textContent="";
+ const video=chatEl("lightboxVideo");video.pause();video.removeAttribute("src");video.load();video.hidden=true;
+ const image=chatEl("lightboxImage");image.src=url;image.hidden=false;chatEl("lightboxCounter").textContent="";
  lb.querySelectorAll(".lightbox-arrow").forEach(b=>b.style.display="none");
  lb.dataset.chat="1";lb.style.zIndex=10100;lb.classList.add("show");
 }
@@ -3462,9 +3489,9 @@ function refreshListingCategoryFlow(){
   platform.value="PC Gaming";
   category.value="pc_gaming_system"; // Main category alone is a valid listing.
   setGroup([
+   {value:"pc_gaming_system",label:lang==="ar"?"بي سي جيمينج":"Gaming PC"},
    {value:"parts",label:lang==="ar"?"قطع الكمبيوتر":"PC Components"},
    {value:"accessories",label:lang==="ar"?"إكسسوارات الكمبيوتر":"PC Accessories"},
-   {value:"pc_gaming_system",label:lang==="ar"?"بي سي جيمينج":"Gaming PC"},
    {value:"pc_desktop",label:lang==="ar"?"كمبيوتر مكتبي":"Desktop Computer"}
   ],lang==="ar"?"اختر القسم الفرعي (اختياري)":"Choose a subcategory (optional)");
   if(group.value==="pc_gaming_system"||group.value==="pc_desktop")category.value=group.value;
@@ -3675,6 +3702,28 @@ function showToast(message){
  },2700);
 }
 
+/* Share the public app link using the device's native share sheet (WhatsApp and other apps). */
+async function shareApplication(){
+ const canonical=document.querySelector('link[rel="canonical"]');
+ const url=(canonical&&canonical.href)||window.location.href.split("#")[0];
+ if(!/^https?:\/\//i.test(url)){
+  showToast(lang==="ar"?"شارك التطبيق بعد نشره على رابط الموقع":"Publish the app to a public URL before sharing it");
+  return;
+ }
+ const title="Moodef Market";
+ const text=lang==="ar"?"حمّل تطبيق Moodef Market وتصفّح الإعلانات وشاركها مع أصدقائك":"Discover and share listings on Moodef Market";
+ if(navigator.share){
+  try{await navigator.share({title,text,url});return;}
+  catch(err){if(err&&err.name==="AbortError")return;}
+ }
+ const whatsapp="https://wa.me/?text="+encodeURIComponent(text+" "+url);
+ const win=window.open(whatsapp,"_blank","noopener,noreferrer");
+ if(!win){
+  try{await navigator.clipboard.writeText(url);showToast(lang==="ar"?"تم نسخ رابط التطبيق":"App link copied");}
+  catch(e){window.prompt(lang==="ar"?"انسخ رابط التطبيق وشاركه":"Copy and share the app link",url);}
+ }
+}
+
 /* =========================
    RELIABLE MOBILE INTERACTIONS
 ========================= */
@@ -3693,6 +3742,9 @@ document.addEventListener("click",function(event){
  }else if(action.dataset.action==="toggle-language"){
   event.preventDefault();
   toggleLanguage();
+ }else if(action.dataset.action==="share-app"){
+  event.preventDefault();
+  shareApplication();
  }
 },true);
 
@@ -4130,9 +4182,51 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
  const STORY_DB="MOODEF_STORIES_DB",STORE_S="stories",TTL=24*60*60*1000,SLIDE_MS=6000;
  let sdb=null,stories=[],viewer={list:[],i:0,timer:null},storyFile=null,previewUrl=null;
  const urlCache=new Map();
+ const posterUrlCache=new Map(),posterPending=new Set(),posterFailed=new Set();
  const $=id=>document.getElementById(id);
+ const isVideoStory=s=>s&&((s.mediaType==="video")||(s.image&&String(s.image.type||"").startsWith("video/")));
  const initial=n=>(String(n||"?").trim()[0]||"?").toUpperCase();
  const urlFor=s=>{if(!urlCache.has(s.id))urlCache.set(s.id,URL.createObjectURL(s.image));return urlCache.get(s.id);};
+ function posterFor(s){
+  if(typeof s.thumbnail==="string")return s.thumbnail;
+  if(s.thumbnail instanceof Blob){if(!posterUrlCache.has(s.id))posterUrlCache.set(s.id,URL.createObjectURL(s.thumbnail));return posterUrlCache.get(s.id);}
+  return posterUrlCache.get(s.id)||null;
+ }
+ function captureVideoPoster(file){
+  return new Promise(resolve=>{
+   let settled=false,objectUrl="";
+   const video=document.createElement("video");video.muted=true;video.playsInline=true;video.preload="auto";
+   const finish=blob=>{if(settled)return;settled=true;clearTimeout(timer);video.pause();video.removeAttribute("src");video.load();if(objectUrl)URL.revokeObjectURL(objectUrl);resolve(blob||null);};
+   const timer=setTimeout(()=>finish(null),9000);
+   const capture=()=>{
+    if(settled||video.readyState<2||!video.videoWidth||!video.videoHeight)return;
+    try{
+     const scale=Math.min(1,480/Math.max(video.videoWidth,video.videoHeight));
+     const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(video.videoWidth*scale));canvas.height=Math.max(1,Math.round(video.videoHeight*scale));
+     const ctx=canvas.getContext("2d");if(!ctx){finish(null);return;}
+     ctx.drawImage(video,0,0,canvas.width,canvas.height);
+     if(canvas.toBlob)canvas.toBlob(blob=>finish(blob),"image/jpeg",.84);else finish(null);
+    }catch(e){finish(null);}
+   };
+   video.addEventListener("loadedmetadata",()=>{
+    const duration=video.duration,target=Number.isFinite(duration)&&duration>0?Math.min(.25,duration*.1):0;
+    if(target>.02){video.addEventListener("seeked",capture,{once:true});try{video.currentTime=target;}catch(e){capture();}}
+    else capture();
+   },{once:true});
+   video.addEventListener("loadeddata",()=>{if(!video.seeking)capture();},{once:true});
+   video.addEventListener("error",()=>finish(null),{once:true});
+   try{objectUrl=URL.createObjectURL(file);video.src=objectUrl;video.load();}catch(e){finish(null);}
+  });
+ }
+ function ensureVideoPoster(s){
+  if(!isVideoStory(s)||posterFor(s)||posterPending.has(s.id)||posterFailed.has(s.id))return;
+  posterPending.add(s.id);
+  captureVideoPoster(s.image).then(async blob=>{
+   if(!blob){posterFailed.add(s.id);return;}
+   s.thumbnail=blob;posterUrlCache.set(s.id,URL.createObjectURL(blob));
+   try{if(sdb)await sPut(s);}catch(e){console.warn("Could not save story preview",e);}
+  }).catch(()=>posterFailed.add(s.id)).finally(()=>{posterPending.delete(s.id);renderStoriesBar();});
+ }
  const seenKey="moodef_seen_stories";
  const seen=()=>{try{return JSON.parse(localStorage.getItem(seenKey)||"[]")}catch(e){return[]}};
  const markSeen=id=>{try{const a=seen();if(!a.includes(id)){a.push(id);localStorage.setItem(seenKey,JSON.stringify(a.slice(-300)));}}catch(e){}};
@@ -4165,7 +4259,13 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
    const ordered=list.slice().sort((a,b)=>a.createdAt-b.createdAt);
    const latest=ordered[ordered.length-1];
    const allSeen=ordered.every(s=>sn.includes(s.id));
-   html+=`<button type="button" class="story-item" data-owner="${escapeHTML(email)}"><div class="story-ring ${allSeen?"seen":""}"><img src="${urlFor(latest)}" alt=""></div><span>${escapeHTML(latest.ownerName||email.split("@")[0])}</span></button>`;
+   const profile=nameFor(email),ownerName=profile.name||latest.ownerName||email.split("@")[0],isVideo=isVideoStory(latest);
+   const source=isVideo?posterFor(latest):urlFor(latest);
+   if(isVideo&&!source)ensureVideoPoster(latest);
+   const thumb=source
+    ?`<span class="story-content-thumb"><img src="${escapeHTML(source)}" alt="${escapeHTML(ownerName)} story"></span>`
+    :`<span class="story-content-thumb story-video-fallback"><video src="${escapeHTML(urlFor(latest))}" muted playsinline preload="metadata" aria-hidden="true"></video></span>`;
+   html+=`<button type="button" class="story-item" data-owner="${escapeHTML(email)}"><div class="story-ring ${allSeen?"seen":""}">${thumb}</div><span>${escapeHTML(ownerName)}</span></button>`;
   });
   bar.innerHTML=html;
  }
@@ -4191,7 +4291,8 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
   storyFile=null;if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
   $("storyForm").reset();$("storyPreview").hidden=true;$("storyPreview").innerHTML="";$("storyUploadBox").style.display="";
   $("storyAddHeading").textContent=L("📸 أضف ستوري","📸 Add a story");
-  $("storyUploadText").textContent=L("اضغط هنا لاختيار صورة الستوري","Click to choose a story image");
+  $("storyUploadText").textContent=L("اضغط هنا لاختيار صورة أو فيديو للستوري","Choose a story photo or video");
+  $("storyUploadHint").textContent=L("صورة حتى 8MB • فيديو حتى 50MB","Photo up to 8MB • video up to 50MB");
   $("storyTextLabel").textContent=L("النص (اختياري)","Text (optional)");
   $("storySubmit").textContent=L("نشر الستوري","Post story");
   openModal("storyAddModal");
@@ -4199,24 +4300,30 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
  window.openStoryAdd=openStoryAdd;
  $("storyImage").addEventListener("change",function(){
   const f=this.files&&this.files[0];this.value="";if(!f)return;
-  if(!f.type.startsWith("image/")){showToast(L("نوع الصورة غير مدعوم","Unsupported image type"));return;}
-  if(f.size>8*1024*1024){showToast(L("حجم الصورة يجب ألا يتجاوز 8MB","Image must be under 8MB"));return;}
+  const isVideo=f.type.startsWith("video/");
+  if(!isVideo&&!f.type.startsWith("image/")){showToast(L("نوع الملف غير مدعوم","Unsupported file type"));return;}
+  const maxSize=(isVideo?50:8)*1024*1024;
+  if(f.size>maxSize){showToast(isVideo?L("حجم الفيديو يجب ألا يتجاوز 50MB","Video must be under 50MB"):L("حجم الصورة يجب ألا يتجاوز 8MB","Image must be under 8MB"));return;}
   storyFile=f;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(f);
-  $("storyPreview").innerHTML=`<img src="${previewUrl}" alt="">`;$("storyPreview").hidden=false;$("storyUploadBox").style.display="none";
+  $("storyPreview").innerHTML=isVideo?`<video src="${previewUrl}" controls muted playsinline preload="metadata"></video>`:`<img src="${previewUrl}" alt="">`;
+  $("storyPreview").hidden=false;$("storyUploadBox").style.display="none";
  });
- $("storyPreview").addEventListener("click",()=>$("storyImage").click());
+ $("storyPreview").addEventListener("click",e=>{if(e.target.closest("video"))return;$("storyImage").click();});
  $("storyForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const acc=getSignedInAccount();if(!acc){showToast(L("سجّل الدخول أولاً","Please sign in first"));return;}
-  if(!storyFile){showToast(L("اختر صورة للستوري","Choose a story image"));return;}
-  const btn=$("storySubmit");btn.disabled=true;
+  if(!storyFile){showToast(L("اختر صورة أو فيديو للستوري","Choose a story photo or video"));return;}
+  const btn=$("storySubmit"),oldText=btn.textContent;btn.disabled=true;
   try{
    if(!sdb)sdb=await openSdb();
-   await sPut({id:Date.now(),ownerEmail:acc.email,ownerName:acc.name||acc.email.split("@")[0],ownerAvatar:acc.avatar||null,image:storyFile,text:$("storyText").value.trim(),likes:[],createdAt:Date.now()});
+   const isVideo=storyFile.type.startsWith("video/");
+   let thumbnail=null;
+   if(isVideo){btn.textContent=L("جاري تجهيز لقطة الفيديو...","Preparing video preview...");thumbnail=await captureVideoPoster(storyFile);}
+   await sPut({id:Date.now(),ownerEmail:acc.email,ownerName:acc.name||acc.email.split("@")[0],ownerAvatar:acc.avatar||null,image:storyFile,thumbnail,mediaType:isVideo?"video":"image",text:$("storyText").value.trim(),likes:[],createdAt:Date.now()});
    closeModal("storyAddModal");await loadStories();refreshAccount();
    showToast(L("تم نشر الستوري","Story posted"));
   }catch(err){console.error(err);showToast(L("تعذر نشر الستوري","Could not post the story"));}
-  finally{btn.disabled=false;}
+  finally{btn.disabled=false;btn.textContent=oldText;}
  });
 
  /* ---------- viewer ---------- */
@@ -4231,7 +4338,22 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
   clearTimeout(viewer.timer);
   const s=viewer.list[viewer.i];if(!s){closeStoryViewer();return;}
   markSeen(s.id);
-  $("storyViewImg").src=urlFor(s);
+  const viewImg=$("storyViewImg"),viewVideo=$("storyViewVideo");
+  if(viewVideo){viewVideo.pause();viewVideo.onended=null;viewVideo.onloadedmetadata=null;}
+  if(isVideoStory(s)&&viewVideo){
+   viewImg.hidden=true;viewVideo.hidden=false;viewVideo.src=urlFor(s);viewVideo.load();
+   viewVideo.onended=()=>storyStep(1);
+   viewVideo.onloadedmetadata=()=>{
+    const seconds=Number.isFinite(viewVideo.duration)?viewVideo.duration:SLIDE_MS/1000;
+    const run=$("storyProgress").querySelector("i.run b");if(run)run.style.animationDuration=`${Math.max(SLIDE_MS/1000,seconds)}s`;
+    clearTimeout(viewer.timer);viewer.timer=setTimeout(()=>storyStep(1),Math.max(SLIDE_MS,seconds*1000+900));
+   };
+   viewer.timer=setTimeout(()=>storyStep(1),SLIDE_MS);
+   const attempt=viewVideo.play();if(attempt&&attempt.catch)attempt.catch(()=>{});
+  }else{
+   if(viewVideo){viewVideo.removeAttribute("src");viewVideo.load();viewVideo.hidden=true;}
+   viewImg.hidden=false;viewImg.src=urlFor(s);
+  }
   const name=s.ownerName||s.ownerEmail.split("@")[0];
   $("storyOwnerName").textContent=name;setAvatar($("storyOwnerAvatar"),name,s.ownerAvatar);
   const mins=Math.max(1,Math.round((Date.now()-s.createdAt)/60000));
@@ -4241,11 +4363,14 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
   const acc=getSignedInAccount();
   const mineStory=!!(acc&&acc.email.toLowerCase()===String(s.ownerEmail).toLowerCase());
   $("storyDelete").hidden=!mineStory;
-  $("storyReply").hidden=mineStory;
+  $("storyReply").hidden=false;
+  $("storyReplyInput").hidden=mineStory;
+  $("storyLike").hidden=mineStory;
+  $("storyReplySend").hidden=true;
   $("storyReplyInput").value="";
-  $("storyReplyInput").placeholder=L("أرسل رسالة...","Send a message...");
+  $("storyReplyInput").placeholder=L(`رد على ${name}...`,`Reply to ${name}...`);
   $("storyProgress").innerHTML=viewer.list.map((_,k)=>`<i class="${k<viewer.i?"done":k===viewer.i?"run":""}"><b></b></i>`).join("");
-  viewer.timer=setTimeout(()=>storyStep(1),SLIDE_MS);
+  if(!isVideoStory(s))viewer.timer=setTimeout(()=>storyStep(1),SLIDE_MS);
  }
  window.storyStep=function(d){
   viewer.i+=d;
@@ -4253,7 +4378,7 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
   if(viewer.i>=viewer.list.length){closeStoryViewer();return;}
   showSlide();
  };
- window.closeStoryViewer=function(){clearTimeout(viewer.timer);$("storyViewer").hidden=true;renderStoriesBar();};
+ window.closeStoryViewer=function(){clearTimeout(viewer.timer);const v=$("storyViewVideo");if(v){v.pause();v.removeAttribute("src");v.load();v.hidden=true;}$("storyViewImg").hidden=false;$("storyViewer").hidden=true;renderStoriesBar();};
  $("storyDelete").addEventListener("click",async()=>{
   const s=viewer.list[viewer.i];if(!s)return;
   clearTimeout(viewer.timer);
@@ -4343,10 +4468,32 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
 
  /* ---------- reply to a story (Instagram-style) ---------- */
  const replyInput=$("storyReplyInput");
- replyInput.addEventListener("focus",()=>clearTimeout(viewer.timer));
+ const syncStoryReplySend=()=>{$("storyReplySend").hidden=replyInput.hidden||!replyInput.value.trim();};
+ const currentStoryDuration=()=>{
+  const story=viewer.list[viewer.i];
+  if(isVideoStory(story)){
+   const v=$("storyViewVideo"),remaining=v&&Number.isFinite(v.duration)?Math.max(0,v.duration-v.currentTime):SLIDE_MS/1000;
+   return Math.max(SLIDE_MS,remaining*1000+900);
+  }
+  return SLIDE_MS;
+ };
+ replyInput.addEventListener("input",syncStoryReplySend);
+ replyInput.addEventListener("focus",()=>{
+  clearTimeout(viewer.timer);
+  const story=viewer.list[viewer.i],v=$("storyViewVideo");
+  if(isVideoStory(story)&&v&&!v.paused)v.pause();
+  const cur=document.querySelector("#storyProgress i.run b");if(cur)cur.style.animationPlayState="paused";
+ });
  replyInput.addEventListener("blur",()=>{
-  if(!$("storyViewer").hidden&&!replyInput.value.trim()){clearTimeout(viewer.timer);viewer.timer=setTimeout(()=>storyStep(1),SLIDE_MS);
-   const cur=document.querySelector("#storyProgress i.run b");if(cur){cur.style.animation="none";cur.offsetWidth;cur.style.animation="";}}
+  if($("storyViewer").hidden)return;
+  const story=viewer.list[viewer.i],v=$("storyViewVideo");
+  if(isVideoStory(story)&&v&&v.paused){const attempt=v.play();if(attempt&&attempt.catch)attempt.catch(()=>{});}
+  clearTimeout(viewer.timer);viewer.timer=setTimeout(()=>storyStep(1),currentStoryDuration());
+  const cur=document.querySelector("#storyProgress i.run b");if(cur)cur.style.animationPlayState="running";
+ });
+ $("storyViewVideo").addEventListener("click",e=>{
+  e.stopPropagation();const v=$("storyViewVideo");
+  if(v.paused){const attempt=v.play();if(attempt&&attempt.catch)attempt.catch(()=>{});}else v.pause();
  });
  $("storyReply").addEventListener("submit",e=>{
   e.preventDefault();
@@ -4362,7 +4509,7 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
   const meta=readMeta();
   meta[key]={storyId:s.id,ownerEmail:s.ownerEmail,ownerName:s.ownerName||"",viewerEmail:acc.email,viewerName:acc.name||acc.email.split("@")[0],caption:s.text||""};
   writeMeta(meta);
-  replyInput.value="";replyInput.blur();
+  replyInput.value="";syncStoryReplySend();replyInput.blur();
   showToast(L("تم إرسال رسالتك","Message sent"));
  });
 
@@ -4608,19 +4755,24 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
   const p=products.find(x=>x.id===id);if(!p)return;
   const acc=getSignedInAccount(),liked=isLiked(id,acc);
   const staleRow=$("detailMetaRow");if(staleRow)staleRow.remove();
+  const oldSellerCard=box.querySelector(".detail-seller-card");if(oldSellerCard)oldSellerCard.remove();
   const oldSeller=box.querySelector(".seller-inline");if(oldSeller)oldSeller.remove();
   if(p.ownerEmail){
-   const info=nameFor(p.ownerEmail),line=box.querySelector(".cond-badge");
+   const info=nameFor(p.ownerEmail),emailName=String(p.ownerEmail).split("@")[0];
+   const sellerName=info.name&&info.name!==emailName?info.name:(p.ownerName||info.name||emailName);
+   const sellerAvatar=info.avatar||p.ownerAvatar||null,line=box.querySelector(".cond-badge");
    const host=line?line.parentElement:box;
+   if(line)host.classList.remove("detail-condition-seller-row");
    const el=document.createElement("span");el.className="seller-inline";el.setAttribute("role","button");el.tabIndex=0;
    const ring=document.createElement("span");ring.className="avatar-ring xs"+(hasStory(p.ownerEmail)?" on":"");ring.dataset.email=p.ownerEmail;
-   const av=document.createElement("span");av.className="acct-avatar xs";setAvatar(av,info.name,info.avatar);ring.appendChild(av);
-   const nm=document.createElement("span");nm.textContent=info.name;
+   const av=document.createElement("span");av.className="acct-avatar xs";setAvatar(av,sellerName,sellerAvatar);ring.appendChild(av);
+   const nm=document.createElement("span");nm.textContent=sellerName;
    el.append(ring,nm);
    const go=()=>{closeModal("detailModal");openPublicProfile(p.ownerEmail,{type:"ad",id:p.id});};
    el.addEventListener("click",go);
    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
-   host.appendChild(el);
+   const card=document.createElement("div");card.className="detail-seller-card";card.appendChild(el);
+   if(line)host.insertAdjacentElement("afterend",card);else box.appendChild(card);
   }
   // heart only (no box, no label) right beside the price
   const oldBtn=$("detailLikeBtn");if(oldBtn)oldBtn.remove();
@@ -4958,4 +5110,104 @@ document.addEventListener("error",function(e){
  });
 })();
 </script>
+
+<style id="moodef-requested-chat-and-ad-background-fix">
+/* Keep only the listing details card aligned with the site's brick-wall background. */
+#detailModal #detailContent {
+  background-color: #03051a !important;
+  background-image: linear-gradient(rgba(2,4,22,.70),rgba(2,4,22,.78)), url("site-wall-texture.webp") !important;
+  background-repeat: repeat !important;
+  background-size: auto, 170px 268px !important;
+  background-attachment: scroll !important;
+}
+/* Make the message field roomier on iPhone while keeping the composer controls usable. */
+@media (max-width: 700px) {
+  #chatModal .chat-compose { gap: 4px; padding-inline: 8px; }
+  #chatModal .chat-compose .chat-tool { width: 38px; height: 44px; flex: 0 0 38px; }
+  #chatModal .chat-compose input { min-width: 0; height: 54px; padding-inline: 14px; font-size: 16px; }
+}
+@media (max-width: 380px) {
+  #chatModal .chat-compose { gap: 2px; padding-inline: 6px; }
+  #chatModal .chat-compose .chat-tool { width: 34px; height: 42px; flex-basis: 34px; }
+  #chatModal .chat-compose input { height: 52px; padding-inline: 11px; }
+  #chatModal .chat-compose .chat-tool svg { width: 21px; height: 21px; }
+}
+</style>
+
+
+<style id="moodef-requested-story-media-name-polish">
+#storyPreview img,#storyPreview video{width:100%;height:100%;object-fit:contain;display:block}
+.story-frame>#storyViewImg,.story-frame>#storyViewVideo{width:100%;height:100%;object-fit:contain;background:#050d29}
+.story-frame>#storyViewVideo{position:absolute;inset:0;z-index:1}
+.story-thumb-video{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(145deg,#102e65,#07132e);color:#fff;font-size:22px}
+.story-ring .story-thumb-video{max-width:none;overflow:visible;text-overflow:clip;white-space:normal;font-size:22px}
+.story-item{width:82px}
+.story-item span{font-size:12px;font-weight:600;max-width:82px}
+.story-owner b{font-size:15px}
+@media(max-width:700px){.story-item{width:72px}.story-item span{max-width:72px;font-size:12px}}
+</style>
+
+
+<style id="moodef-story-avatar-like-row-and-detail-seller">
+.story-ring .story-avatar-wrap{display:block;width:100%;height:100%;overflow:hidden;border-radius:50%;background:#0b1c48}
+.story-ring .story-avatar-wrap>img{width:100%;height:100%;display:block;object-fit:cover;border:2px solid #03051a;border-radius:50%;background:#0b1c48}
+.story-ring .story-avatar-wrap>[hidden]{display:none!important}
+.story-ring .story-avatar-wrap>.story-initial{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:2px solid #03051a;border-radius:50%;background:linear-gradient(135deg,#2857ed,#35baff);color:#fff;font-size:22px;font-weight:800}
+.story-reply [hidden]{display:none!important}
+#storyOwnLikes.story-own-likes{position:static;left:auto;bottom:auto;z-index:auto;transform:none;margin:0 auto;min-height:44px;max-width:100%;padding:0 18px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap;line-height:1.2;flex:0 1 auto}
+#detailContent .detail-condition-seller-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:10px 0;line-height:1.6}
+#detailContent .seller-inline{gap:8px;margin-inline-start:3px;font-size:15px;line-height:1.3;max-width:100%;}
+#detailContent .seller-inline .acct-avatar.xs{width:34px;height:34px;flex:0 0 34px;font-size:15px}
+#detailContent .seller-inline>span:last-child{max-width:calc(100vw - 190px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+
+
+<style id="moodef-instagram-style-story-viewer">
+.story-viewer{background:#000!important;backdrop-filter:none!important}
+.story-frame{width:min(460px,100vw)!important;height:min(100dvh,900px)!important;max-height:100dvh!important;background:#111!important;border:0!important;border-radius:14px!important;isolation:isolate}
+.story-frame>#storyViewImg,.story-frame>#storyViewVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111;z-index:0}
+.story-frame>#storyViewVideo{z-index:0}
+.story-progress{top:calc(env(safe-area-inset-top) + 8px)!important;left:9px!important;right:9px!important;gap:3px!important;z-index:8!important}
+.story-progress i{height:2px!important;border-radius:3px;background:rgba(255,255,255,.38)!important}
+.story-progress i b{background:#fff!important}
+.story-top{top:calc(env(safe-area-inset-top) + 18px)!important;left:0!important;right:0!important;z-index:7!important;align-items:center!important;padding:8px 12px 18px!important;background:linear-gradient(180deg,rgba(0,0,0,.58),transparent)!important}
+.story-owner{gap:9px!important;color:#fff!important}
+.story-owner-avatar{width:34px!important;height:34px!important;flex:0 0 34px!important;border:1.5px solid rgba(255,255,255,.9)!important;background:#333!important}
+.story-owner b{font-family:Arial,sans-serif!important;font-size:14px!important;font-weight:650!important;color:#fff!important;text-shadow:0 1px 3px #000}
+.story-owner small{font-family:Arial,sans-serif!important;font-size:12px!important;color:rgba(255,255,255,.72)!important}
+.story-top-actions{gap:8px!important}
+.story-icon-btn{width:36px!important;height:36px!important;border:0!important;background:transparent!important;color:#fff!important;font-family:Arial,sans-serif!important;font-size:24px!important;text-shadow:0 1px 4px #000}
+.story-caption{left:14px!important;right:14px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;z-index:5!important;padding:8px 10px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#fff!important;font-family:Arial,sans-serif!important;font-size:16px!important;font-weight:500!important;line-height:1.45!important;text-align:center!important;text-shadow:0 1px 4px rgba(0,0,0,.9)!important;overflow-wrap:anywhere}
+.story-nav{top:72px!important;bottom:88px!important;width:28%!important;z-index:2!important}
+.story-reply{left:12px!important;right:12px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;z-index:8!important;gap:8px!important;align-items:center!important;padding:0!important}
+.story-reply input{height:44px!important;min-height:44px!important;flex:1 1 auto!important;min-width:0!important;padding:0 16px!important;border:1px solid rgba(255,255,255,.62)!important;border-radius:24px!important;background:rgba(0,0,0,.18)!important;backdrop-filter:blur(8px)!important;color:#fff!important;font-family:Arial,sans-serif!important;font-size:14px!important}
+.story-reply input::placeholder{color:rgba(255,255,255,.86)!important}
+.story-reply input:focus{background:rgba(0,0,0,.34)!important;border-color:#fff!important}
+.story-reply .story-like{width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;flex:0 0 42px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#fff!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.story-reply .story-like .heart{font-family:Arial,sans-serif!important;font-size:29px!important;font-weight:400!important;line-height:1!important;color:#fff!important}
+.story-reply .story-like.liked .heart{color:#ff3040!important}
+.story-reply .story-like #storyLikeCount{font-family:Arial,sans-serif!important;font-size:10px!important;font-weight:700!important;color:#fff!important}
+.story-reply-send{width:40px!important;height:40px!important;min-width:40px!important;flex:0 0 40px!important;border:0!important;background:transparent!important;color:#fff!important;font-size:23px!important}
+.story-reply-send[hidden]{display:none!important}
+#storyOwnLikes.story-own-likes{height:44px!important;min-height:44px!important;padding:0 16px!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:24px!important;background:rgba(0,0,0,.22)!important;backdrop-filter:blur(8px)!important;color:#fff!important;font-family:Arial,sans-serif!important;font-size:14px!important}
+#imagePreview .preview-item img,#videoPreview .preview-item video{object-fit:contain!important;object-position:center!important;background:#000!important}
+.story-frame{background:#000!important}
+.story-frame>#storyViewImg,.story-frame>#storyViewVideo{object-fit:contain!important;object-position:center center!important;background:#000!important}
+#chatModal .chat-compose{gap:4px!important;padding-inline:10px!important}
+#chatModal .chat-compose .chat-tool{width:40px!important;min-width:40px!important;height:44px!important;flex:0 0 40px!important}
+#chatModal .chat-compose .chat-tool svg{width:22px!important;height:22px!important}
+#chatModal .chat-compose input{flex:1 1 auto!important;width:0!important;min-width:0!important;height:54px!important;padding-inline:14px!important;font-size:16px!important;box-sizing:border-box!important}
+.story-ring .story-content-thumb{position:relative;display:block;width:100%;height:100%;overflow:hidden;border:2px solid #03051a;border-radius:50%;background:#0b1c48;box-sizing:border-box}
+.story-ring .story-content-thumb>img,.story-ring .story-content-thumb>video{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:50%;background:#0b1c48}
+.story-video-fallback>video{object-position:center center}
+#imageLightbox .lightbox-prev,#imageLightbox .lightbox-next{transform:translateY(-50%) scaleX(-1)!important}
+#detailContent .detail-seller-card{display:flex;align-items:center;justify-content:center;width:max-content;max-width:calc(100% - 20px);box-sizing:border-box;margin:13px auto 17px;padding:10px 16px;border:1px solid rgba(72,160,255,.55);border-radius:16px;background:linear-gradient(145deg,rgba(13,38,88,.96),rgba(5,13,37,.98));box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07)}
+#detailContent .seller-inline{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;max-width:100%;font-size:15px;line-height:1.35}
+#detailContent .seller-inline .acct-avatar.xs{width:42px;height:42px;flex:0 0 42px;font-size:17px}
+#detailContent .seller-inline>span:last-child{min-width:0;max-width:min(68vw,280px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:380px){#chatModal .chat-compose{gap:3px!important;padding-inline:8px!important}#chatModal .chat-compose .chat-tool{width:36px!important;min-width:36px!important;flex-basis:36px!important}#chatModal .chat-compose input{height:52px!important;padding-inline:10px!important}}
+@media(max-width:700px){.story-frame{width:100vw!important;height:100dvh!important;max-height:none!important;border-radius:0!important}.story-reply{left:12px!important;right:12px!important}.story-caption{bottom:calc(72px + env(safe-area-inset-bottom))!important}}
+@media(min-width:701px){.story-frame{box-shadow:0 18px 70px rgba(0,0,0,.55)}}
+</style>
+
 </body></html>
