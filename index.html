@@ -1169,7 +1169,7 @@ body.category-page-active #storiesSection{display:none!important}
    <div class="account-menu" id="accountMenu">
     <button type="button" class="login-item" id="accountLogin" data-menu-close hidden>تسجيل الدخول</button>
     <a href="#home" data-i="home" data-menu-close>الرئيسية</a>
-    <a href="#categories" data-i="categories" data-menu-close>الأقسام</a>
+    <button type="button" class="account-item" id="accountLikes" data-i="likes" data-menu-close>الإعجابات</button>
     <button type="button" class="account-item" id="accountOpen" data-i="account" data-menu-close>الحساب</button>
     <button type="button" class="logout-item" id="accountLogout" data-menu-close hidden>تسجيل الخروج</button>
    </div>
@@ -1533,17 +1533,44 @@ body.category-page-active #storiesSection{display:none!important}
 
 <!-- IN-SITE CHAT (local demo until a shared backend is connected) -->
 <div class="modal" id="chatModal">
- <div class="modal-box chat-modal-box has-back">
-  <button class="close" type="button" onclick="closeModal('chatModal')">×</button>
-  <button class="modal-back" type="button" id="chatBack"><span>→</span><span class="mb-t">رجوع</span></button>
-  <h2 id="chatHeading">💬 المحادثة</h2>
-  <p id="chatProductLabel" class="chat-product-label"></p>
-  <div id="chatLocalNotice" class="chat-local-notice">نسخة تجريبية: المحادثات محفوظة في هذا المتصفح فقط. لتبادل الرسائل بين زوار وأجهزة مختلفة يجب ربط الموقع بخادم وقاعدة بيانات مشتركة.</div>
-  <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
-  <form id="chatForm" class="chat-compose">
-   <input id="chatInput" type="text" maxlength="1000" autocomplete="off" placeholder="اكتب رسالتك..." required="">
-   <button class="primary-btn" type="submit">إرسال</button>
+ <div class="modal-box chat-modal-box chat-screen" role="dialog" aria-modal="true">
+  <header class="chat-top">
+   <button class="chat-icon-btn chat-back" type="button" id="chatBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+   <button class="chat-peer" type="button" id="chatPeerBtn">
+    <span class="chat-peer-avatar" id="chatPeerAvatar">؟</span>
+    <span class="chat-peer-name"><b id="chatPeerName"></b><i class="chat-online-dot"></i></span>
+   </button>
+   <button class="chat-icon-btn" type="button" id="chatCall" aria-label="اتصال"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+   <button class="chat-icon-btn" type="button" id="chatMore" aria-label="المزيد"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+  </header>
+  <div class="chat-product-bar" id="chatProductBar" hidden>
+   <span class="chat-product-thumb" id="chatProductThumb"></span>
+   <span class="chat-product-title" id="chatProductLabel"></span>
+  </div>
+  <div class="chat-body" id="chatBody">
+   <div class="chat-safety">
+    <div class="chat-safety-head"><span class="chat-safety-ic">!</span><b id="chatSafetyTitle">نصائح عامة</b></div>
+    <ul id="chatSafetyList"></ul>
+   </div>
+   <div id="chatLocalNotice" class="chat-local-notice"></div>
+   <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+  </div>
+  <div class="chat-quick" id="chatQuick"></div>
+  <div class="chat-blocked-bar" id="chatBlockedBar" hidden></div>
+  <form id="chatForm" class="chat-compose" autocomplete="off">
+   <button type="button" class="chat-tool" id="chatMic" aria-label="تسجيل صوتي"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
+   <button type="submit" class="chat-tool chat-send" id="chatSend" aria-label="إرسال" hidden><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+   <button type="button" class="chat-tool" id="chatCamera" aria-label="كاميرا"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+   <input id="chatInput" type="text" maxlength="1000" autocomplete="off" placeholder="نص الرسالة...">
+   <button type="button" class="chat-tool" id="chatAttach" aria-label="إرفاق"><svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
   </form>
+  <input type="file" id="chatPhotoCam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="chatVideoCam" accept="video/*" capture="environment" hidden>
+  <input type="file" id="chatLibrary" accept="image/*,video/*" multiple hidden>
+  <div class="chat-sheet" id="chatSheet" hidden>
+   <div class="chat-sheet-backdrop" data-cancel></div>
+   <div class="chat-sheet-panel" id="chatSheetPanel"></div>
+  </div>
  </div>
 </div>
 
@@ -1554,8 +1581,9 @@ body.category-page-active #storiesSection{display:none!important}
   <button class="close" type="button" onclick="closeModal('accountModal')">×</button>
   <div class="acct-head">
    <div class="avatar-ring" id="acctRing"><div class="acct-avatar" id="acctAvatar">؟</div></div>
-   <div class="acct-who"><div class="acct-name-row"><h2 id="acctName"></h2><button type="button" class="acct-edit-chip" id="acctEdit">✏️ تعديل الملف الشخصي</button></div><span id="acctEmail"></span></div>
+   <div class="acct-who"><div class="acct-name-row"><h2 id="acctName"></h2></div><span id="acctEmail"></span></div>
   </div>
+  <button type="button" class="acct-edit-chip acct-edit-wide" id="acctEdit">✏️ تعديل الملف الشخصي</button>
   <div class="acct-stats">
    <div class="acct-stat"><strong id="acctAds">0</strong><span id="acctAdsLabel">إعلاناتي</span></div>
    <div class="acct-stat"><strong id="acctSold">0</strong><span id="acctSoldLabel">تم بيعها</span></div>
@@ -1687,7 +1715,7 @@ body.category-page-active #storiesSection{display:none!important}
 const translations={
  ar:{
   top:"🎮 عالم الألعاب في مكان واحد",
-  home:"الرئيسية",account:"الحساب",categories:"الأقسام",market:"المتجر",
+  home:"الرئيسية",account:"الحساب",categories:"الأقسام",likes:"الإعجابات",market:"المتجر",
   contact:"تواصل معنا",sell:"+ أضف إعلان",
   hero1:"كل ما يخص الألعاب",hero2:"",
   heroDesc:"بيع واشترِ واعرض إعلانك ببلاش",
@@ -1740,7 +1768,7 @@ const translations={
  },
  en:{
   top:"🎮 All your gaming world in one place",
-  home:"Home",account:"Account",categories:"Categories",market:"Marketplace",
+  home:"Home",account:"Account",categories:"Categories",likes:"Likes",market:"Marketplace",
   contact:"Contact",sell:"+ Add Listing",
   hero1:"Everything Gaming",hero2:"",
   heroDesc:"Buy, sell and post your ad for free",
@@ -2820,11 +2848,16 @@ function showDetails(id){
 
   <div class="platform">${escapeHTML(platformLabel(p.platform))}</div>
   <h2>${escapeHTML(productName(p))}</h2>
-  <div class="detail-price">${money(p.price)}</div>
+  <div class="detail-price-row"><div class="detail-price">${money(p.price)}</div></div>
 
-  <div class="arcade-description-box">
-   <div class="arcade-description-title">${lang==="ar"?"وصف الإعلان":"LISTING DESCRIPTION"}</div>
-   <p>${escapeHTML(p.description||t("descriptionMissing"))}</p>
+  <section class="ad-desc">
+   <div class="ad-desc-head"><span class="ad-desc-ic">📝</span><h3>${lang==="ar"?"وصف الإعلان":"Listing description"}</h3></div>
+   ${p.description?`<p>${escapeHTML(p.description)}</p>`:`<p class="ad-desc-none">${escapeHTML(t("descriptionMissing"))}</p>`}
+  </section>
+
+  <div class="detail-save-share">
+   <button type="button" class="ds-btn" id="detailSaveBtn" onclick="toggleSaveAd(${p.id})"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="ds-label">${lang==="ar"?"حفظ":"Save"}</span></button>
+   <button type="button" class="ds-btn" onclick="shareAd(${p.id})"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span class="ds-label">${lang==="ar"?"شارك":"Share"}</span></button>
   </div>
 
   <hr style="border-color:#ffffff18;margin:17px 0">
@@ -2900,6 +2933,7 @@ function updateLightbox(){
 }
 
 function lightboxMove(direction){
+ if(document.getElementById("imageLightbox").dataset.chat==="1")return;
  const p=products.find(x=>x.id===currentDetailId);
  if(!p)return;
  const imgs=getImages(p);
@@ -2910,6 +2944,7 @@ function lightboxMove(direction){
 }
 
 function closeLightbox(){
+ document.getElementById("imageLightbox").dataset.chat="0";
  document.getElementById("imageLightbox").classList.remove("show");
 }
 
@@ -2935,33 +2970,303 @@ function setChatPeer(email,fallbackName, fallbackAvatar){
  if(nameEl)nameEl.textContent=profile.name;
  if(avatarEl){avatarEl.innerHTML="";if(profile.avatar){const img=document.createElement("img");img.src=profile.avatar;img.alt="";img.onerror=()=>{avatarEl.textContent=(profile.name||"؟").trim().charAt(0)||"؟"};avatarEl.appendChild(img);}else avatarEl.textContent=(profile.name||"؟").trim().charAt(0)||"؟";}
 }
+function cl(ar,en){return lang==="ar"?ar:en}
+function chatEl(id){return document.getElementById(id)}
+function chatLc(v){return String(v||"").toLowerCase()}
+function readJSON(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v==null?fallback:v}catch(e){return fallback}}
+function writeJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+const readBlockedUsers=()=>readJSON("moodef_blocked_users",[]);
+const readFavChats=()=>readJSON("moodef_fav_chats",[]);
+
+/* --- chat media (photos / videos / voice) live in IndexedDB, not localStorage --- */
+const CHAT_MEDIA_DB="MOODEF_CHAT_MEDIA_DB",CHAT_MEDIA_STORE="media";
+let chatMediaDb=null;const chatMediaUrls=new Map();
+function openChatMediaDb(){
+ if(chatMediaDb)return Promise.resolve(chatMediaDb);
+ return new Promise((res,rej)=>{const r=indexedDB.open(CHAT_MEDIA_DB,1);
+  r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(CHAT_MEDIA_STORE))r.result.createObjectStore(CHAT_MEDIA_STORE,{keyPath:"id"});};
+  r.onsuccess=()=>{chatMediaDb=r.result;res(r.result)};r.onerror=()=>rej(r.error);});
+}
+async function putChatMedia(id,blob){const d=await openChatMediaDb();return new Promise((res,rej)=>{const tx=d.transaction(CHAT_MEDIA_STORE,"readwrite");tx.objectStore(CHAT_MEDIA_STORE).put({id,blob});tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
+async function getChatMedia(id){const d=await openChatMediaDb();return new Promise((res,rej)=>{const q=d.transaction(CHAT_MEDIA_STORE,"readonly").objectStore(CHAT_MEDIA_STORE).get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}
+async function deleteChatMedia(id){try{const d=await openChatMediaDb();const tx=d.transaction(CHAT_MEDIA_STORE,"readwrite");tx.objectStore(CHAT_MEDIA_STORE).delete(id);chatMediaUrls.delete(id);}catch(e){}}
+async function chatMediaUrl(id){
+ if(chatMediaUrls.has(id))return chatMediaUrls.get(id);
+ try{const rec=await getChatMedia(id);if(!rec||!rec.blob)return null;const u=URL.createObjectURL(rec.blob);chatMediaUrls.set(id,u);return u;}catch(e){return null;}
+}
+
+/* --- helpers --- */
+function chatPeerId(){const c=activeChatContext;return c?(chatLc(c.peerEmail)||("thread:"+c.key)):""}
+function isChatBlocked(){return !!activeChatContext&&readBlockedUsers().includes(chatPeerId())}
+function chatProduct(){const c=activeChatContext;return c&&c.productId!=null?products.find(x=>x.id===c.productId):null}
+function scrollChatBottom(){const b=chatEl("chatBody");if(b)b.scrollTop=b.scrollHeight}
+function chatConfirm(message,okText,danger){
+ const cm=chatEl("actionConfirmModal");cm.style.zIndex=10060;
+ return showActionConfirmation(message,okText,danger).then(v=>{cm.style.zIndex=10020;return v;});
+}
+
+/* --- open the chat screen (used by product chats, story replies, DMs and the inbox) --- */
 function startChat(id){
  const product=products.find(x=>x.id===id);if(!product)return;
  const account=getSignedInAccount();
  if(!account){pendingChatProductId=id;resetAuthChoice();document.getElementById("authHeading").textContent=lang==="ar"?"🔐 سجّل الدخول للمحادثة":"🔐 Sign in to chat";document.getElementById("authDescription").textContent=lang==="ar"?"سجّل الدخول حتى تتمكن من مراسلة صاحب الإعلان.":"Sign in to message the listing owner.";openModal("authModal");return;}
  if(product.ownerEmail&&String(product.ownerEmail).toLowerCase()===String(account.email).toLowerCase()){showToast(lang==="ar"?"هذا إعلانك؛ لا يمكنك مراسلة نفسك":"This is your listing; you cannot message yourself");return;}
- activeChatContext={productId:id,key:chatThreadKey(product,account),accountEmail:account.email,peerEmail:product.ownerEmail||""};
- // Always show the actual advertiser's account nickname and profile photo.
- // Directory data is checked first; listing snapshot is the fallback for older/offline listings.
- setChatPeer(product.ownerEmail, product.ownerName||product.sellerName||"", product.ownerAvatar||null);
- document.getElementById("chatHeading").textContent=lang==="ar"?"💬 محادثة مع صاحب الإعلان":"💬 Chat with seller";
- document.getElementById("chatProductLabel").textContent=productName(product);
- document.getElementById("chatInput").placeholder=lang==="ar"?"اكتب رسالتك...":"Write a message...";
- document.querySelector("#chatForm button").textContent=lang==="ar"?"إرسال":"Send";
- document.getElementById("chatLocalNotice").textContent=lang==="ar"?"تنبيه: هذه نسخة تجريبية محلية؛ الرسائل لا تصل إلى البائع على جهاز آخر حالياً. يلزم ربط قاعدة بيانات وخادم مشترك لتفعيل المحادثات الحقيقية بين المستخدمين.":"Demo notice: messages are stored only in this browser and are not delivered to a seller on another device. A shared backend/database is required for real user-to-user chat.";
- renderChatMessages();openModal("chatModal");setTimeout(()=>document.getElementById("chatInput").focus(),120);
+ activeChatContext={productId:id,key:chatThreadKey(product,account),accountEmail:account.email,peerEmail:product.ownerEmail||"",peerName:product.ownerName||product.sellerName||"",peerAvatar:product.ownerAvatar||null,title:productName(product)};
+ showChatScreen();
+}
+function showChatScreen(){
+ const c=activeChatContext;if(!c)return;
+ const th=readChatThreads(),ms=th[c.key]||[];let changed=false;
+ ms.forEach(m=>{if(chatLc(m.sender)!==chatLc(c.accountEmail)&&!m.readAt){m.readAt=Date.now();changed=true;}});
+ if(changed){th[c.key]=ms;writeChatThreads(th);}
+ setChatPeer(c.peerEmail,c.peerName,c.peerAvatar);
+ const product=chatProduct(),bar=chatEl("chatProductBar");
+ if(product){
+  const imgs=getImages(product);
+  chatEl("chatProductThumb").innerHTML=imgs.length?`<img src="${imageSource(imgs[0])}" alt="">`:escapeHTML(product.emoji||"🎮");
+  chatEl("chatProductLabel").textContent=productName(product);
+  bar.hidden=false;
+ }else bar.hidden=true;
+ chatEl("chatSafetyTitle").textContent=cl("نصائح عامة","General tips");
+ chatEl("chatSafetyList").innerHTML=[cl("قم بتفقّد المنتج جيداً قبل شرائه","Inspect the item carefully before buying"),cl("لا تقم بإرسال المال مسبقاً","Never send money in advance"),cl("اجتمع في الأماكن العامة فقط","Meet in public places only")].map(x=>`<li>${escapeHTML(x)}</li>`).join("");
+ chatEl("chatLocalNotice").textContent=cl("نسخة تجريبية: الرسائل محفوظة في هذا المتصفح فقط ولا تصل لجهاز آخر قبل ربط الموقع بخادم وقاعدة بيانات مشتركة.","Demo: messages are stored only in this browser and are not delivered to other devices until a shared backend is connected.");
+ chatEl("chatInput").placeholder=cl("نص الرسالة...","Message...");
+ chatEl("chatInput").value="";syncChatSendButton();
+ renderChatMessages();updateChatComposer();openModal("chatModal");
+}
+function syncChatSendButton(){
+ const has=!!chatEl("chatInput").value.trim();
+ chatEl("chatSend").hidden=!has;chatEl("chatMic").hidden=has;
+}
+function updateChatComposer(){
+ const c=activeChatContext;if(!c)return;
+ const blocked=isChatBlocked(),msgs=readChatThreads()[c.key]||[];
+ const iSent=msgs.some(m=>chatLc(m.sender)===chatLc(c.accountEmail));
+ const quick=chatEl("chatQuick");
+ quick.hidden=blocked||iSent;
+ quick.innerHTML=[cl("السلام عليكم","Hello"),cl("مرحبا","Hi"),cl("هلا","Hey")].map(x=>`<button type="button" data-quick="${escapeHTML(x)}">${escapeHTML(x)}</button>`).join("");
+ const bar=chatEl("chatBlockedBar");bar.hidden=!blocked;
+ bar.innerHTML=blocked?`<span>${cl("لقد حظرت هذا المستخدم","You blocked this user")}</span><button type="button" data-unblock>${cl("إلغاء الحظر","Unblock")}</button>`:"";
+ chatEl("chatInput").disabled=blocked;
+ ["chatMic","chatCamera","chatAttach","chatSend"].forEach(id=>chatEl(id).disabled=blocked);
+}
+
+function chatMessageHTML(m,me){
+ const mine=chatLc(m.sender)===chatLc(me);
+ let body="",media=false;
+ if(m.type==="image"&&m.mediaId){media=true;body=`<img class="cm-img" data-media-id="${escapeHTML(m.mediaId)}" alt="">`;}
+ else if(m.type==="video"&&m.mediaId){media=true;body=`<video class="cm-video" controls playsinline preload="metadata" data-media-id="${escapeHTML(m.mediaId)}"></video>`;}
+ else if(m.type==="audio"&&m.mediaId){body=`<audio class="cm-audio" controls preload="metadata" data-media-id="${escapeHTML(m.mediaId)}"></audio>`;}
+ else if(m.type==="location"&&Number.isFinite(Number(m.lat))&&Number.isFinite(Number(m.lng))){
+  const lat=Number(m.lat),lng=Number(m.lng);
+  body=`<a class="cm-loc" href="https://maps.google.com/?q=${lat},${lng}" target="_blank" rel="noopener"><span>📍 ${cl("الموقع","Location")}</span><small>${lat.toFixed(5)}, ${lng.toFixed(5)}</small></a>`;
+ }else if(m.type==="ad"){
+  const p=products.find(x=>x.id===m.adId);
+  if(p){const imgs=getImages(p);body=`<button type="button" class="cm-ad" data-ad="${p.id}"><span class="cm-ad-thumb">${imgs.length?`<img src="${imageSource(imgs[0])}" alt="">`:escapeHTML(p.emoji||"🎮")}</span><span class="cm-ad-copy"><b>${escapeHTML(productName(p))}</b><small>${money(p.price)}</small></span></button>`;}
+  else body=`<div class="cm-text">${cl("الإعلان غير متوفر","Listing unavailable")}</div>`;
+  media=true;
+ }else body=`<div class="cm-text">${escapeHTML(m.text||"")}</div>`;
+ const time=new Date(m.time||Date.now()).toLocaleString(lang==="ar"?"ar-KW":"en-US",{dateStyle:"short",timeStyle:"short"});
+ const status=mine?` <span class="chat-message-status ${m.readAt?"is-read":""}" aria-label="${m.readAt?cl("تمت القراءة","Read"):cl("تم الإرسال","Sent")}">${m.readAt?"✓✓":"✓"}</span>`:"";
+ return `<div class="chat-message ${mine?"mine":"theirs"}${media?" has-media":""}">${body}<time>${time}${status}</time></div>`;
 }
 function renderChatMessages(){
- const box=document.getElementById("chatMessages");if(!box||!activeChatContext)return;
- const threads=readChatThreads(),messages=threads[activeChatContext.key]||[];
- box.innerHTML=messages.length?messages.map(m=>`<div class="chat-message ${m.sender===activeChatContext.accountEmail?"mine":"theirs"}"><div>${escapeHTML(m.text||"")}</div><time>${new Date(m.time||Date.now()).toLocaleString(lang==="ar"?"ar-KW":"en-US",{dateStyle:"short",timeStyle:"short"})}${m.sender===activeChatContext.accountEmail?` <span class="chat-message-status ${m.readAt?"is-read":""}" aria-label="${m.readAt?(lang==="ar"?"تمت القراءة":"Read"):(lang==="ar"?"تم الإرسال":"Sent")}">${m.readAt?"✓✓":"✓"}</span>`:""}</time></div>`).join(""):`<div class="chat-empty">${lang==="ar"?"ابدأ المحادثة بإرسال أول رسالة.":"Start the conversation by sending the first message."}</div>`;
- box.scrollTop=box.scrollHeight;
+ const box=chatEl("chatMessages");if(!box||!activeChatContext)return;
+ const messages=readChatThreads()[activeChatContext.key]||[];
+ box.innerHTML=messages.length?messages.map(m=>chatMessageHTML(m,activeChatContext.accountEmail)).join(""):`<div class="chat-empty">${cl("ابدأ المحادثة بإرسال أول رسالة.","Start the conversation by sending the first message.")}</div>`;
+ box.querySelectorAll("[data-media-id]").forEach(async el=>{
+  const u=await chatMediaUrl(el.dataset.mediaId);
+  if(!u){el.replaceWith(Object.assign(document.createElement("div"),{className:"cm-text",textContent:cl("الملف غير متوفر","File unavailable")}));return;}
+  el.addEventListener("load",scrollChatBottom);el.addEventListener("loadedmetadata",scrollChatBottom);
+  el.src=u;
+ });
+ scrollChatBottom();
 }
-document.getElementById("chatForm").addEventListener("submit",function(e){
- e.preventDefault();if(!activeChatContext)return;const input=document.getElementById("chatInput"),value=input.value.trim();if(!value)return;
- const threads=readChatThreads();threads[activeChatContext.key]=threads[activeChatContext.key]||[];threads[activeChatContext.key].push({sender:activeChatContext.accountEmail,text:value,time:Date.now(),status:"sent",readAt:null});
- if(writeChatThreads(threads)){input.value="";renderChatMessages();}
-});
+function pushChatMessage(msg){
+ const c=activeChatContext;if(!c)return false;
+ if(isChatBlocked()){showToast(cl("لقد حظرت هذا المستخدم","You blocked this user"));return false;}
+ const threads=readChatThreads();threads[c.key]=threads[c.key]||[];
+ threads[c.key].push(Object.assign({sender:c.accountEmail,time:Date.now(),status:"sent",readAt:null},msg));
+ if(!writeChatThreads(threads))return false;
+ renderChatMessages();updateChatComposer();return true;
+}
+async function sendChatMedia(type,blob){
+ if(!activeChatContext)return;
+ if(isChatBlocked()){showToast(cl("لقد حظرت هذا المستخدم","You blocked this user"));return;}
+ const id="cm_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+ try{await putChatMedia(id,blob);}catch(e){console.error(e);showToast(cl("تعذر حفظ الملف","Could not save the file"));return;}
+ const label={image:"📷 "+cl("صورة","Photo"),video:"🎬 "+cl("فيديو","Video"),audio:"🎤 "+cl("رسالة صوتية","Voice message")}[type];
+ pushChatMessage({type,mediaId:id,text:label});
+}
+async function sendChatFiles(list){
+ for(const f of Array.from(list||[])){
+  const isImg=f.type.startsWith("image/"),isVid=f.type.startsWith("video/");
+  if(!isImg&&!isVid){showToast(cl("نوع الملف غير مدعوم","Unsupported file type"));continue;}
+  if(isImg&&f.size>10*1024*1024){showToast(cl("حجم الصورة يجب ألا يتجاوز 10MB","Image must be under 10MB"));continue;}
+  if(isVid&&f.size>60*1024*1024){showToast(cl("حجم الفيديو يجب ألا يتجاوز 60MB","Video must be under 60MB"));continue;}
+  await sendChatMedia(isImg?"image":"video",f);
+ }
+}
+function sendChatLocation(){
+ if(!navigator.geolocation){showToast(cl("الموقع غير مدعوم في هذا المتصفح","Location is not supported in this browser"));return;}
+ showToast(cl("جاري تحديد موقعك...","Getting your location..."));
+ navigator.geolocation.getCurrentPosition(
+  pos=>pushChatMessage({type:"location",lat:pos.coords.latitude,lng:pos.coords.longitude,text:"📍 "+cl("الموقع","Location")}),
+  ()=>showToast(cl("تعذر الحصول على الموقع، تأكد من السماح بالوصول للموقع","Could not get your location. Please allow location access")),
+  {enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+}
+function shareAdInChat(){
+ const c=activeChatContext;if(!c)return;
+ const send=p=>pushChatMessage({type:"ad",adId:p.id,text:"🏷️ "+productName(p)});
+ const prod=chatProduct();
+ if(prod){send(prod);return;}
+ const mine=products.filter(p=>chatLc(p.ownerEmail)===chatLc(c.accountEmail)).sort((a,b)=>b.id-a.id).slice(0,12);
+ if(!mine.length){showToast(cl("ما عندك إعلانات لمشاركتها","You have no listings to share"));return;}
+ openChatSheet(mine.map(p=>({icon:"🏷️",label:productName(p)+" — "+money(p.price),run:()=>send(p)})));
+}
+
+/* --- voice recording (tap to start, tap again to send) --- */
+let chatRec=null;
+async function toggleVoiceRecording(){
+ if(chatRec){chatRec.recorder.stop();return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){showToast(cl("التسجيل الصوتي غير مدعوم في هذا المتصفح","Voice recording is not supported in this browser"));return;}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const chunks=[],recorder=new MediaRecorder(stream),startedAt=Date.now();
+  chatRec={recorder,stream,cancelled:false};
+  chatEl("chatMic").classList.add("recording");
+  chatEl("chatInput").placeholder=cl("جاري التسجيل... اضغط المايك للإرسال","Recording... tap the mic to send");
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  recorder.onstop=async()=>{
+   stream.getTracks().forEach(t=>t.stop());
+   const was=chatRec;chatRec=null;
+   chatEl("chatMic").classList.remove("recording");
+   chatEl("chatInput").placeholder=cl("نص الرسالة...","Message...");
+   if(!was||was.cancelled||Date.now()-startedAt<700||!chunks.length)return;
+   await sendChatMedia("audio",new Blob(chunks,{type:recorder.mimeType||"audio/webm"}));
+  };
+  recorder.start();
+ }catch(e){console.error(e);showToast(cl("اسمح باستخدام المايك لتسجيل رسالة صوتية","Allow microphone access to record a voice message"));}
+}
+
+/* --- bottom action sheet --- */
+let chatSheetItems=[];
+function openChatSheet(items){
+ chatSheetItems=items;
+ chatEl("chatSheetPanel").innerHTML=items.map((it,i)=>`<button type="button" class="cs-item${it.danger?" danger":""}" data-i="${i}"><span class="cs-ic">${it.icon}</span><span>${escapeHTML(it.label)}</span></button>`).join("")+`<button type="button" class="cs-item cancel" data-cancel>${cl("إلغاء","Cancel")}</button>`;
+ chatEl("chatSheet").hidden=false;
+}
+function closeChatSheet(){chatEl("chatSheet").hidden=true}
+function chatCameraMenu(){
+ openChatSheet([
+  {icon:"📷",label:cl("التقط صورة","Take photo"),run:()=>chatEl("chatPhotoCam").click()},
+  {icon:"🎥",label:cl("سجل فيديو","Record video"),run:()=>chatEl("chatVideoCam").click()}
+ ]);
+}
+function chatAttachMenu(){
+ openChatSheet([
+  {icon:"📷",label:cl("التقط صورة","Take photo"),run:()=>chatEl("chatPhotoCam").click()},
+  {icon:"🎥",label:cl("سجل فيديو","Record video"),run:()=>chatEl("chatVideoCam").click()},
+  {icon:"🖼️",label:cl("مكتبة الصور والفيديو","Photo & video library"),run:()=>chatEl("chatLibrary").click()},
+  {icon:"📍",label:cl("المنطقة (الموقع)","Location"),run:sendChatLocation},
+  {icon:"🏷️",label:cl("شارك الإعلان","Share listing"),run:shareAdInChat}
+ ]);
+}
+function chatMoreMenu(){
+ const c=activeChatContext;if(!c)return;
+ const blocked=isChatBlocked(),fav=readFavChats().includes(c.key);
+ openChatSheet([
+  blocked?{icon:"✅",label:cl("إلغاء الحظر","Unblock"),run:unblockChatPeer}:{icon:"🚫",label:cl("حظر وإبلاغ","Block & report"),danger:true,run:blockAndReportPeer},
+  {icon:"🗑️",label:cl("حذف الدردشة","Delete chat"),danger:true,run:deleteActiveChat},
+  {icon:fav?"💔":"⭐",label:fav?cl("إزالة من المفضلة","Remove from favorites"):cl("إضافة إلى المفضلة","Add to favorites"),run:toggleFavChat}
+ ]);
+}
+async function blockAndReportPeer(){
+ const ok=await chatConfirm(cl("هل تريد حظر هذا المستخدم وإبلاغ الإدارة عنه؟ لن تتمكن من مراسلته حتى تلغي الحظر.","Block this user and report them to the admins? You won't be able to message them until you unblock."),cl("نعم، حظر وإبلاغ","Yes, block & report"),true);
+ if(!ok)return;
+ const id=chatPeerId(),list=readBlockedUsers();
+ if(!list.includes(id)){list.push(id);writeJSON("moodef_blocked_users",list);}
+ const reports=readJSON("moodef_reports",[]);
+ reports.push({reporter:activeChatContext.accountEmail,reported:id,thread:activeChatContext.key,time:Date.now()});
+ writeJSON("moodef_reports",reports);
+ updateChatComposer();showToast(cl("تم حظر المستخدم وإرسال البلاغ","User blocked and reported"));
+}
+function unblockChatPeer(){
+ const id=chatPeerId();writeJSON("moodef_blocked_users",readBlockedUsers().filter(x=>x!==id));
+ updateChatComposer();showToast(cl("تم إلغاء الحظر","User unblocked"));
+}
+async function deleteActiveChat(){
+ const c=activeChatContext;if(!c)return;
+ const ok=await chatConfirm(cl("هل تريد حذف هذه الدردشة نهائياً؟","Delete this chat permanently?"),cl("نعم، احذف","Yes, delete"),true);
+ if(!ok)return;
+ const threads=readChatThreads();
+ (threads[c.key]||[]).forEach(m=>{if(m.mediaId)deleteChatMedia(m.mediaId)});
+ delete threads[c.key];writeChatThreads(threads);
+ const meta=readJSON("moodef_story_chat_meta",{});delete meta[c.key];writeJSON("moodef_story_chat_meta",meta);
+ writeJSON("moodef_fav_chats",readFavChats().filter(k=>k!==c.key));
+ closeModal("chatModal");activeChatContext=null;showToast(cl("تم حذف الدردشة","Chat deleted"));
+}
+function toggleFavChat(){
+ const c=activeChatContext;if(!c)return;
+ const list=readFavChats(),i=list.indexOf(c.key);
+ if(i>=0)list.splice(i,1);else list.push(c.key);
+ writeJSON("moodef_fav_chats",list);
+ showToast(i>=0?cl("تمت الإزالة من المفضلة","Removed from favorites"):cl("تمت إضافة الدردشة للمفضلة","Chat added to favorites"));
+}
+function callChatPeer(){
+ const c=activeChatContext;if(!c)return;
+ const prod=chatProduct();let phone=null;
+ if(prod&&prod.phone&&chatLc(prod.ownerEmail)===chatLc(c.peerEmail))phone=prod.phone;
+ if(!phone&&c.peerEmail){const any=products.find(x=>chatLc(x.ownerEmail)===chatLc(c.peerEmail)&&x.phone);if(any)phone=any.phone;}
+ if(!phone){showToast(t("noPhone"));return;}
+ window.location.href="tel:"+String(phone).replace(/[^\d+]/g,"");
+}
+function openChatImage(url){
+ const lb=chatEl("imageLightbox");
+ chatEl("lightboxImage").src=url;chatEl("lightboxCounter").textContent="";
+ lb.querySelectorAll(".lightbox-arrow").forEach(b=>b.style.display="none");
+ lb.dataset.chat="1";lb.style.zIndex=10100;lb.classList.add("show");
+}
+
+(function wireChatScreen(){
+ chatEl("chatForm").addEventListener("submit",e=>{
+  e.preventDefault();const input=chatEl("chatInput"),v=input.value.trim();if(!v)return;
+  if(pushChatMessage({type:"text",text:v})){input.value="";syncChatSendButton();}
+ });
+ chatEl("chatInput").addEventListener("input",syncChatSendButton);
+ chatEl("chatMic").addEventListener("click",toggleVoiceRecording);
+ chatEl("chatCamera").addEventListener("click",chatCameraMenu);
+ chatEl("chatAttach").addEventListener("click",chatAttachMenu);
+ chatEl("chatMore").addEventListener("click",chatMoreMenu);
+ chatEl("chatCall").addEventListener("click",callChatPeer);
+ chatEl("chatPeerBtn").addEventListener("click",()=>{
+  const c=activeChatContext;if(!c||!c.peerEmail||!window.openPublicProfile)return;
+  const from=c.productId!=null?{type:"ad",id:c.productId}:null;
+  closeModal("chatModal");window.openPublicProfile(c.peerEmail,from);
+ });
+ chatEl("chatProductBar").addEventListener("click",()=>{
+  const c=activeChatContext;if(!c||c.productId==null)return;
+  const ctx=Object.assign({},c);closeModal("chatModal");
+  window.__detailReturnPending=()=>{activeChatContext=ctx;showChatScreen();};
+  showDetails(ctx.productId);
+ });
+ chatEl("chatSheet").addEventListener("click",e=>{
+  if(e.target.closest("[data-cancel]")){closeChatSheet();return;}
+  const b=e.target.closest("[data-i]");if(!b)return;
+  const it=chatSheetItems[Number(b.dataset.i)];closeChatSheet();if(it&&it.run)it.run();
+ });
+ chatEl("chatQuick").addEventListener("click",e=>{const b=e.target.closest("[data-quick]");if(b)pushChatMessage({type:"text",text:b.dataset.quick});});
+ chatEl("chatBlockedBar").addEventListener("click",e=>{if(e.target.closest("[data-unblock]"))unblockChatPeer();});
+ chatEl("chatMessages").addEventListener("click",e=>{
+  const ad=e.target.closest("[data-ad]");
+  if(ad){const id=Number(ad.dataset.ad),ctx=Object.assign({},activeChatContext);closeModal("chatModal");window.__detailReturnPending=()=>{activeChatContext=ctx;showChatScreen();};showDetails(id);return;}
+  const img=e.target.closest(".cm-img");if(img&&img.src)openChatImage(img.src);
+ });
+ ["chatPhotoCam","chatVideoCam","chatLibrary"].forEach(id=>chatEl(id).addEventListener("change",function(){const files=Array.from(this.files||[]);this.value="";sendChatFiles(files);}));
+ new MutationObserver(()=>{
+  if(!chatEl("chatModal").classList.contains("show")){closeChatSheet();if(chatRec){chatRec.cancelled=true;try{chatRec.recorder.stop();}catch(e){}}}
+ }).observe(chatEl("chatModal"),{attributes:true,attributeFilter:["class"]});
+})();
 
 function contactSeller(id){
  const p=products.find(x=>x.id===id);
@@ -4021,21 +4326,19 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
  function openChatByKey(key,title,ret){
   chatReturn=ret||null;
   const acc=getSignedInAccount();if(!acc)return;
-  // mark the other side's messages as read
   const threads=readChatThreads(),msgs=threads[key]||[];let changed=false;
   msgs.forEach(m=>{if(lc(m.sender)!==lc(acc.email)&&!m.readAt){m.readAt=Date.now();changed=true;}});
   if(changed){threads[key]=msgs;writeChatThreads(threads);}
   const peerMeta=readMeta()[key]||{};
   const keyParts=String(key).split("::");
   const peerEmail=peerMeta.ownerEmail&&lc(peerMeta.ownerEmail)!==lc(acc.email)?peerMeta.ownerEmail:(peerMeta.viewerEmail&&lc(peerMeta.viewerEmail)!==lc(acc.email)?peerMeta.viewerEmail:(keyParts.length>=3?(lc(keyParts[1])===lc(acc.email)?keyParts[2]:(lc(keyParts[2])===lc(acc.email)?keyParts[1]:"")):""));
-  activeChatContext={productId:null,key:key,accountEmail:acc.email,peerEmail:peerEmail};
-  setChatPeer(peerEmail,title||peerMeta.ownerName||"");
-  $("chatHeading").textContent=L("💬 المحادثة","💬 Conversation");
-  $("chatProductLabel").textContent=title||"";
-  $("chatInput").placeholder=L("اكتب رسالتك...","Write a message...");
-  document.querySelector("#chatForm button").textContent=L("إرسال","Send");
-  $("chatLocalNotice").textContent=L("تنبيه: هذه نسخة تجريبية محلية؛ الرسائل محفوظة في هذا المتصفح فقط ولا تصل لجهاز آخر قبل ربط الموقع بقاعدة بيانات وخادم مشترك.","Demo notice: messages are stored only in this browser and are not delivered to other devices until a shared backend is connected.");
-  renderChatMessages();openModal("chatModal");
+  const prodId=/^\d+$/.test(keyParts[0])?Number(keyParts[0]):null;
+  const prod=prodId!=null?products.find(x=>x.id===prodId):null;
+  let peerName="";
+  if(keyParts[0]==="story"||keyParts[0]==="dm"){peerName=lc(peerMeta.ownerEmail)===lc(acc.email)?(peerMeta.viewerName||""):(peerMeta.ownerName||"");}
+  else if(prod&&lc(prod.ownerEmail)===lc(peerEmail)){peerName=prod.ownerName||"";}
+  activeChatContext={productId:prod?prod.id:null,key:key,accountEmail:acc.email,peerEmail:peerEmail,peerName:peerName,peerAvatar:null,title:title||""};
+  showChatScreen();
  }
 
  /* ---------- reply to a story (Instagram-style) ---------- */
@@ -4087,9 +4390,9 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
    }
    const last=msgs[msgs.length-1];
    const unread=msgs.filter(m=>lc(m.sender)!==me&&!m.readAt).length;
-   rows.push({key,title,last,unread});
+   const favChat=readFavChats().includes(key);rows.push({key,title:(favChat?"⭐ ":"")+title,last,unread,fav:favChat});
   });
-  rows.sort((a,b)=>(b.last.time||0)-(a.last.time||0));
+  rows.sort((a,b)=>(b.fav-a.fav)||((b.last.time||0)-(a.last.time||0)));
   if(!rows.length){box.innerHTML=`<div class="acct-empty">${L("ما عندك محادثات للحين.","No conversations yet.")}</div>`;return;}
   box.innerHTML=rows.slice(0,20).map(r=>`<button type="button" class="acct-ad acct-thread" data-thread="${escapeHTML(r.key)}" data-title="${escapeHTML(r.title)}"><span class="thread-ic">💬</span><div style="min-width:0;flex:1"><b>${escapeHTML(r.title)}</b><small class="prev">${escapeHTML(r.last.text||"")}</small></div>${r.unread?`<span class="thread-badge">${r.unread}</span>`:""}</button>`).join("");
  }
@@ -4299,21 +4602,16 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
   });
  }
 
+ const HEART_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
  function decorateDetail(id){
   const box=$("detailContent");if(!box)return;
   const p=products.find(x=>x.id===id);if(!p)return;
-  const acc=getSignedInAccount(),n=(readLikes()[id]||[]).length,liked=isLiked(id,acc);
-  let row=$("detailMetaRow");
-  if(!row){
-   row=document.createElement("div");row.id="detailMetaRow";row.className="detail-meta-row";
-   const price=box.querySelector(".detail-price");
-   if(price)price.insertAdjacentElement("afterend",row);else box.appendChild(row);
-  }
-  row.innerHTML="";
+  const acc=getSignedInAccount(),liked=isLiked(id,acc);
+  const staleRow=$("detailMetaRow");if(staleRow)staleRow.remove();
   const oldSeller=box.querySelector(".seller-inline");if(oldSeller)oldSeller.remove();
   if(p.ownerEmail){
    const info=nameFor(p.ownerEmail),line=box.querySelector(".cond-badge");
-   const host=line?line.parentElement:row;
+   const host=line?line.parentElement:box;
    const el=document.createElement("span");el.className="seller-inline";el.setAttribute("role","button");el.tabIndex=0;
    const ring=document.createElement("span");ring.className="avatar-ring xs"+(hasStory(p.ownerEmail)?" on":"");ring.dataset.email=p.ownerEmail;
    const av=document.createElement("span");av.className="acct-avatar xs";setAvatar(av,info.name,info.avatar);ring.appendChild(av);
@@ -4324,11 +4622,18 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
    host.appendChild(el);
   }
-  const btn=document.createElement("button");btn.type="button";btn.id="detailLikeBtn";btn.dataset.id=id;
-  btn.className="detail-like"+(liked?" liked":"");
-  btn.innerHTML=`<span class="heart">${liked?"♥":"♡"}</span><span>${L("إعجاب","Like")}${n?` (${n})`:""}</span>`;
-  btn.addEventListener("click",()=>window.toggleFavorite(id));
-  row.appendChild(btn);
+  // heart only (no box, no label) right beside the price
+  const oldBtn=$("detailLikeBtn");if(oldBtn)oldBtn.remove();
+  const priceRow=box.querySelector(".detail-price-row");
+  if(priceRow){
+   const btn=document.createElement("button");btn.type="button";btn.id="detailLikeBtn";btn.dataset.id=id;
+   btn.className="price-heart"+(liked?" liked pop":"");
+   btn.setAttribute("aria-label",L("إعجاب","Like"));btn.setAttribute("aria-pressed",liked?"true":"false");
+   btn.innerHTML=HEART_SVG;
+   btn.addEventListener("click",()=>window.toggleFavorite(id));
+   priceRow.appendChild(btn);
+  }
+  if(window.refreshSaveButton)window.refreshSaveButton(id);
   // back button (when the ad was opened from an account page)
   const old=$("detailBack");if(old)old.remove();
   const ret=window.__detailReturn;
@@ -4373,6 +4678,7 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
    const a=window.__afterLogin;window.__afterLogin=null;
    if(a==="story")openStoryAdd();
    else if(a==="account")openAccount();
+   else if(a==="likes"&&window.openLikesModal)window.openLikesModal("likes");
    else if(a==="dm"&&window.__pendingDm){const d=window.__pendingDm;window.__pendingDm=null;openDm(d.email,d.name);}
    else if(a==="adlike"&&window.__pendingAdLike){const id=window.__pendingAdLike;window.__pendingAdLike=null;window.toggleFavorite(id);}
    else if(a==="storyreply"&&window.__pendingStoryOwner){const o=window.__pendingStoryOwner;window.__pendingStoryOwner=null;openViewer(o);}
@@ -4449,4 +4755,207 @@ document.addEventListener("error",function(e){
 
 
 
+
+<style id="moodef-v6-updates">
+/* ===== listing detail: heart beside price ===== */
+.detail-price-row{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:12px 0}
+.detail-price-row .detail-price{margin:0}
+.price-heart{flex:0 0 auto;width:46px;height:46px;border:0;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#9fb3d9;-webkit-tap-highlight-color:transparent}
+.price-heart svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.price-heart.liked{color:#ff3c6e}
+.price-heart.liked svg{fill:currentColor;filter:drop-shadow(0 0 8px rgba(255,60,110,.55))}
+.price-heart.pop svg{animation:heartpop .35s}
+
+/* ===== listing description card ===== */
+.ad-desc{position:relative;margin:16px 0 14px;padding:18px 18px 20px;border-radius:18px;background:linear-gradient(160deg,rgba(14,42,100,.55),rgba(5,13,40,.96) 62%);border:1px solid rgba(80,150,255,.35);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+.ad-desc::before{content:"";position:absolute;inset-inline-start:0;top:14px;bottom:14px;width:4px;border-radius:4px;background:linear-gradient(180deg,#5aa2ff,#35e0ff)}
+.ad-desc-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(120,170,255,.18)}
+.ad-desc-ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;background:linear-gradient(145deg,#2857ed,#1596d8);box-shadow:0 4px 14px rgba(40,110,255,.45)}
+.ad-desc-head h3{margin:0;font-size:18px;color:#e9f3ff;font-weight:800}
+.ad-desc p{margin:0;color:#dbe8ff;font-size:16px;line-height:2.05;white-space:pre-wrap;overflow-wrap:anywhere}
+.ad-desc p.ad-desc-none{color:#8095bd;font-style:italic}
+
+/* ===== save / share ===== */
+.detail-save-share{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+.ds-btn{min-height:50px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;border:1px solid rgba(80,150,255,.4);background:linear-gradient(145deg,rgba(16,42,102,.8),rgba(5,12,39,.96));color:#eaf3ff;font-size:16px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ds-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ds-btn:active{filter:brightness(1.25)}
+.ds-btn.on{border-color:#35baff;color:#35baff}
+.ds-btn.on svg{fill:currentColor}
+
+/* ===== account: wide edit-profile button above the stat boxes ===== */
+.acct-edit-wide{display:block;width:100%;min-height:46px;margin:0 0 14px;font-size:15px;border-radius:12px}
+
+/* ===== likes / saved modal ===== */
+.likes-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+.likes-tab{min-height:44px;border-radius:12px;border:1px solid rgba(80,150,255,.3);background:rgba(7,14,43,.94);color:#cfe0ff;font-weight:800;font-size:15px;cursor:pointer}
+.likes-tab.active{background:linear-gradient(110deg,#2454d9,#103f79);border-color:rgba(67,139,255,.9);color:#fff}
+.likes-login{text-align:center;padding:22px 10px;color:var(--muted);font-size:14px;line-height:1.9}
+.likes-login .primary-btn{margin-top:12px;width:100%}
+
+/* ===== chat screen ===== */
+#imageLightbox{z-index:10100}
+#chatModal [hidden]{display:none!important}
+#chatModal{padding:0;align-items:stretch;justify-content:center;overflow:hidden;background:#000;backdrop-filter:none}
+#chatModal .modal-box.chat-screen{width:min(620px,100%);height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;border-inline:1px solid #1c1c1e;border-radius:0;background:#000;display:flex;flex-direction:column;gap:0;overflow:hidden;color:#fff}
+.chat-top{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:#000;border-bottom:1px solid #1c1c1e;flex:0 0 auto}
+.chat-icon-btn{width:44px;height:44px;flex:0 0 44px;border:0;background:none;color:#fff;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chat-icon-btn:active{background:#1c1c1e}
+.chat-icon-btn svg,.chat-tool svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chat-peer{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;cursor:pointer;text-align:start;padding:0}
+.chat-peer-avatar{width:44px;height:44px;border-radius:50%;background:#3a3a3c;color:#d1d1d6;flex:0 0 44px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.chat-peer-avatar img{width:100%;height:100%;object-fit:cover}
+.chat-peer-name{display:flex;align-items:center;gap:7px;min-width:0}
+.chat-peer-name b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-online-dot{width:11px;height:11px;border-radius:50%;background:#34c759;flex:0 0 11px}
+.chat-product-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #1c1c1e;background:#000;cursor:pointer;flex:0 0 auto}
+.chat-product-thumb{width:52px;height:52px;flex:0 0 52px;border-radius:10px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:26px}
+.chat-product-thumb img{width:100%;height:100%;object-fit:cover}
+.chat-product-title{flex:1;min-width:0;font-size:16px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.chat-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 12px 8px;display:flex;flex-direction:column;background-color:#050505;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='170'%20height='170'%20viewBox='0%200%20170%20170'%20fill='none'%20stroke='%23262626'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='30'%20cy='32'%20r='14'/%3E%3Ccircle%20cx='30'%20cy='32'%20r='5'/%3E%3Crect%20x='92'%20y='16'%20width='22'%20height='38'%20rx='5'/%3E%3Cline%20x1='99'%20y1='47'%20x2='107'%20y2='47'/%3E%3Cpath%20d='M140%2038l4%209%2010%201-7%207%202%2010-9-5-9%205%202-10-7-7%2010-1z'/%3E%3Cpath%20d='M40%20100c-10-9-20-3-20%206%200%2010%2020%2020%2020%2020s20-10%2020-20c0-9-10-15-20-6z'/%3E%3Cpath%20d='M100%20126l22-18%2022%2018v26h-44z'/%3E%3Crect%20x='113'%20y='136'%20width='10'%20height='16'/%3E%3Cpath%20d='M70%2070l8%208m0-8l-8%208'/%3E%3C/svg%3E");background-size:170px 170px}
+.chat-safety{border:1.5px dashed #e11d2e;border-radius:14px;padding:12px 16px 10px;background:rgba(0,0,0,.6);margin-bottom:8px;flex:0 0 auto}
+.chat-safety-head{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.chat-safety-ic{width:26px;height:26px;border-radius:50%;background:#e11d2e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex:0 0 26px}
+.chat-safety-head b{font-size:19px}
+.chat-safety ul{margin:0;padding-inline-start:26px;list-style:disc;color:#e8e8ea;font-size:16px;line-height:1.8}
+#chatModal .chat-local-notice{flex:0 0 auto;margin:0 0 8px;padding:6px 10px;font-size:11px;line-height:1.6;color:#d8c27a;background:rgba(0,0,0,.55);border:1px solid rgba(255,190,70,.2);border-radius:10px}
+#chatModal .chat-messages{display:flex;flex-direction:column;gap:8px;height:auto;min-height:0;overflow:visible;background:transparent;border:0;padding:0;margin-top:auto}
+#chatModal .chat-empty{margin:18px auto 6px;color:#8e8e93;font-size:13px;text-align:center;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:12px}
+#chatModal .chat-message{max-width:82%;padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.7;overflow-wrap:anywhere;border:0}
+#chatModal .chat-message.mine{align-self:flex-start;background:#0a84ff;color:#fff;border-end-start-radius:5px}
+#chatModal .chat-message.theirs{align-self:flex-end;background:#2c2c2e;color:#fff;border-end-end-radius:5px}
+#chatModal .chat-message.has-media{padding:4px}
+#chatModal .chat-message.has-media time{padding:0 8px 2px}
+#chatModal .chat-message time{display:block;margin-top:3px;font-size:10px;color:rgba(255,255,255,.72);opacity:1}
+#chatModal .chat-message.mine .chat-message-status{color:#d6e8ff}
+#chatModal .chat-message.mine .chat-message-status.is-read{color:#9dffc8;text-shadow:none}
+.cm-img{display:block;max-width:100%;max-height:320px;min-width:150px;min-height:110px;border-radius:12px;object-fit:cover;background:#111;cursor:pointer}
+.cm-video{display:block;max-width:100%;max-height:340px;border-radius:12px;background:#000}
+.cm-audio{width:230px;max-width:100%;height:40px}
+.cm-loc{display:flex;flex-direction:column;gap:2px;padding:8px 10px;color:#fff;text-decoration:none;font-weight:700}
+.cm-loc small{font-weight:400;opacity:.8;direction:ltr;text-align:start}
+.cm-ad{display:flex;align-items:center;gap:10px;width:250px;max-width:100%;padding:6px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.28);color:#fff;text-align:start;cursor:pointer}
+.cm-ad-thumb{width:56px;height:56px;flex:0 0 56px;border-radius:9px;overflow:hidden;background:#0b1c48;display:flex;align-items:center;justify-content:center;font-size:24px}
+.cm-ad-thumb img{width:100%;height:100%;object-fit:cover}
+.cm-ad-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cm-ad-copy b{font-size:14px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cm-ad-copy small{color:#bfe3ff;font-family:'Orbitron',sans-serif;font-size:12px}
+.chat-quick{display:flex;gap:10px;padding:10px 14px 12px;overflow-x:auto;flex:0 0 auto;background:#000;scrollbar-width:none}
+.chat-quick::-webkit-scrollbar{display:none}
+.chat-quick button{flex:0 0 auto;min-height:46px;padding:0 24px;border:0;border-radius:26px;background:#0a84ff;color:#fff;font-size:17px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chat-quick button:active{filter:brightness(1.2)}
+.chat-blocked-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#2a1013;color:#ff9aa6;font-size:14px;flex:0 0 auto}
+.chat-blocked-bar button{border:1px solid #ff9aa6;background:none;color:#ff9aa6;border-radius:10px;padding:7px 14px;font-weight:800;cursor:pointer}
+#chatModal .chat-compose{display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#000;border-top:1px solid #1c1c1e;flex:0 0 auto}
+.chat-tool{width:44px;height:44px;flex:0 0 44px;border:0;background:none;color:#0a84ff;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chat-tool:disabled{opacity:.35}
+.chat-tool.chat-send svg{transform:scaleX(-1)}
+.chat-tool.recording{color:#ff3b30;animation:chatpulse 1s ease-in-out infinite}
+@keyframes chatpulse{50%{transform:scale(1.18)}}
+#chatModal .chat-compose input{flex:1;min-width:0;height:48px;border-radius:26px;border:0;background:#1c1c1e;color:#fff;padding:0 18px;font-size:16px;outline:none}
+#chatModal .chat-compose input::placeholder{color:#8e8e93}
+.chat-sheet{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
+.chat-sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.chat-sheet-panel{position:relative;background:#1c1c1e;border-radius:18px 18px 0 0;padding:8px 10px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;max-height:75%;overflow:auto}
+.cs-item{display:flex;align-items:center;gap:14px;min-height:54px;padding:0 14px;border:0;border-radius:12px;background:none;color:#fff;font-size:17px;font-weight:600;text-align:start;cursor:pointer;width:100%;-webkit-tap-highlight-color:transparent}
+.cs-item:active{background:#2c2c2e}
+.cs-item.danger{color:#ff453a}
+.cs-item.cancel{justify-content:center;margin-top:6px;background:#2c2c2e;color:#0a84ff}
+.cs-ic{font-size:22px;width:28px;text-align:center;flex:0 0 28px}
+</style>
+
+<!-- LIKES & SAVED -->
+<div class="modal" id="likesModal" style="z-index:10010">
+ <div class="modal-box" style="max-width:520px">
+  <button class="close" type="button" onclick="closeModal('likesModal')">×</button>
+  <h2 id="likesHeading">❤️ الإعجابات</h2>
+  <div class="likes-tabs">
+   <button type="button" class="likes-tab active" data-tab="likes" id="likesTabLikes">الإعجابات</button>
+   <button type="button" class="likes-tab" data-tab="saved" id="likesTabSaved">المحفوظة</button>
+  </div>
+  <div class="acct-ads" id="likesList"></div>
+ </div>
+</div>
+
+<script id="moodef-v6-likes-save-share">
+(function(){
+ const $=id=>document.getElementById(id),lc=v=>String(v||"").toLowerCase(),L=(a,e)=>lang==="ar"?a:e;
+ let tab="likes";
+ const savedKey=()=>{const a=getSignedInAccount();return a?lc(a.email):"guest";};
+ window.getSavedAds=()=>{const all=readJSON("moodef_saved_ads",{});return all[savedKey()]||[];};
+ window.isAdSaved=id=>window.getSavedAds().includes(id);
+ window.refreshSaveButton=function(id){
+  const b=$("detailSaveBtn");if(!b)return;
+  const on=window.isAdSaved(id);
+  b.classList.toggle("on",on);
+  b.querySelector(".ds-label").textContent=on?L("محفوظ","Saved"):L("حفظ","Save");
+ };
+ window.toggleSaveAd=function(id){
+  const all=readJSON("moodef_saved_ads",{}),k=savedKey(),list=all[k]||[],i=list.indexOf(id);
+  if(i>=0)list.splice(i,1);else list.unshift(id);
+  all[k]=list;writeJSON("moodef_saved_ads",all);
+  window.refreshSaveButton(id);
+  showToast(i>=0?L("تمت إزالة الإعلان من المحفوظات","Removed from saved"):L("تم حفظ الإعلان","Listing saved"));
+ };
+ window.shareAd=async function(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  const title=productName(p),text=title+" — "+money(p.price),url=location.href.split("#")[0];
+  const data={title:title,text:text,url:url};
+  try{
+   const first=getImages(p)[0];
+   if(first instanceof Blob&&navigator.canShare){
+    const file=new File([first],"moodef-ad."+((first.type.split("/")[1]||"jpg").replace("jpeg","jpg")),{type:first.type||"image/jpeg"});
+    if(navigator.canShare({files:[file]})){data.files=[file];data.text=text+"\n"+url;delete data.url;}
+   }
+  }catch(e){}
+  if(navigator.share){
+   try{await navigator.share(data);}catch(e){/* user dismissed the share sheet */}
+   return;
+  }
+  const fallback=text+"\n"+url;
+  try{await navigator.clipboard.writeText(fallback);showToast(L("تم نسخ رابط الإعلان","Listing link copied"));}
+  catch(e){window.prompt(L("انسخ الرابط","Copy the link"),fallback);}
+ };
+
+ function adsFor(which){
+  if(which==="saved")return window.getSavedAds().map(id=>products.find(p=>p.id===id)).filter(Boolean);
+  const acc=getSignedInAccount();if(!acc)return[];
+  const map=readJSON("moodef_ad_likes",{});
+  return Object.keys(map).filter(k=>(map[k]||[]).map(lc).includes(lc(acc.email))).map(Number).map(id=>products.find(p=>p.id===id)).filter(Boolean).sort((a,b)=>b.id-a.id);
+ }
+ function renderLikes(){
+  $("likesHeading").textContent=tab==="saved"?L("🔖 المحفوظة","🔖 Saved"):L("❤️ الإعجابات","❤️ Likes");
+  $("likesTabLikes").textContent=L("الإعجابات","Likes");$("likesTabSaved").textContent=L("المحفوظة","Saved");
+  $("likesTabLikes").classList.toggle("active",tab==="likes");$("likesTabSaved").classList.toggle("active",tab==="saved");
+  const box=$("likesList");
+  if(tab==="likes"&&!getSignedInAccount()){
+   box.innerHTML=`<div class="likes-login">${L("سجّل دخولك لتشوف الإعلانات اللي سويت لها إعجاب.","Sign in to see the listings you liked.")}<button type="button" class="primary-btn" id="likesLoginBtn">${L("تسجيل الدخول","Sign in")}</button></div>`;
+   return;
+  }
+  const ads=adsFor(tab);
+  if(!ads.length){box.innerHTML=`<div class="acct-empty">${tab==="saved"?L("ما عندك إعلانات محفوظة للحين.","No saved listings yet."):L("ما سويت إعجاب لأي إعلان للحين.","You haven't liked any listing yet.")}</div>`;return;}
+  box.innerHTML=ads.map(p=>{
+   const imgs=getImages(p),src=imgs.length?imageSource(imgs[0]):null;
+   return `<button type="button" class="acct-ad" data-ad="${p.id}">${src?`<img src="${src}" alt="">`:`<span class="acct-ad-ph">${escapeHTML(p.emoji||"🎮")}</span>`}<div class="acct-ad-copy"><b>${escapeHTML(productName(p))}</b>${p.description?`<span class="acct-ad-description">${escapeHTML(p.description)}</span>`:""}<small>${money(p.price)}</small>${p.sold?`<span class="sold-tag">✓ ${L("تم البيع","Sold")}</span>`:""}</div></button>`;
+  }).join("");
+ }
+ window.openLikesModal=function(which){
+  tab=which==="saved"?"saved":"likes";renderLikes();openModal("likesModal");
+ };
+ $("accountLikes").addEventListener("click",()=>window.openLikesModal("likes"));
+ document.querySelector(".likes-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;renderLikes();});
+ $("likesList").addEventListener("click",e=>{
+  if(e.target.closest("#likesLoginBtn")){
+   window.__afterLogin="likes";closeModal("likesModal");resetAuthChoice();
+   $("authHeading").textContent=L("🔐 سجّل الدخول أولاً","🔐 Sign in first");
+   $("authDescription").textContent=L("سجّل دخولك لعرض إعجاباتك.","Sign in to view your likes.");
+   openModal("authModal");return;
+  }
+  const b=e.target.closest("[data-ad]");if(!b)return;
+  const which=tab;closeModal("likesModal");
+  window.__detailReturnPending=()=>window.openLikesModal(which);
+  showDetails(Number(b.dataset.ad));
+ });
+})();
+</script>
 </body></html>
