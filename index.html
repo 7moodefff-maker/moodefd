@@ -35,8 +35,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090812">
+<meta name="description" content="سوق Moodef للألعاب وأجهزة الكمبيوتر وملحقاتها. اكتشف الإعلانات واستكشف أقسام الألعاب والأجهزة والملحقات.">
+<meta property="og:title" content="Moodef Market | سوق الألعاب وأجهزة الكمبيوتر">
+<meta property="og:description" content="سوق عربي للألعاب وأجهزة الكمبيوتر وملحقاتها.">
 <meta name="color-scheme" content="dark">
-<title>Moodef Marrket | كل ما يخص عالم الألعاب</title>
+<title>Moodef Market | سوق الألعاب وأجهزة الكمبيوتر</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;500;600;700;800&amp;family=Orbitron:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
@@ -1147,15 +1150,23 @@ body.category-page-active #storiesSection{display:none!important}
 .avatar-ring.on.xs .acct-avatar{border-width:2px}
 .detail-meta-row{margin:6px 0 8px}
 </style>
+
+<style id="accessibility-enhancements">
+.skip-link{position:fixed;inset-inline-start:1rem;top:1rem;z-index:20000;transform:translateY(-200%);padding:.75rem 1rem;border:2px solid var(--cyan);border-radius:10px;background:#090812;color:var(--text);font-weight:700;transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:3px solid var(--cyan)!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 
 <body class="" style="background-image: url('category-image-01.webp'); background-size: auto; background-repeat: repeat; background-position: top left; background-attachment: scroll;">
+<a class="skip-link" href="#main-content">تجاوز إلى المحتوى الرئيسي</a>
 
 <div class="topbar">
  <div class="container">
   <span data-i="top">🎮 عالم الألعاب في مكان واحد</span>
   <div class="topbar-right-tools">
-   <span>Moodef Marrket • KUWAIT</span>
+   <span>Moodef Market • KUWAIT</span>
   </div>
  </div>
 </div>
@@ -1189,7 +1200,7 @@ body.category-page-active #storiesSection{display:none!important}
  </nav>
 </header>
 
-<main>
+<main id="main-content">
 
 <section class="hero container" id="home">
  <div class="hero-box">
@@ -1208,7 +1219,7 @@ body.category-page-active #storiesSection{display:none!important}
  </div>
 </section>
 
-<section class="container stories-section" id="storiesSection" aria-label="Stories">
+<section class="container stories-section" id="storiesSection" aria-label="قصص الأعضاء">
  <div class="stories-head"><strong id="storiesTitle">الستوري</strong><small id="storiesHint">يختفي بعد 24 ساعة</small></div>
  <div class="stories-bar" id="storiesBar"></div>
 </section>
@@ -4694,7 +4705,7 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
   const userStories=stories.filter(x=>lc(x.ownerEmail)===lc(email));
   setAvatar($("ppAvatar"),info.name,info.avatar);
   $("ppRing").classList.toggle("on",userStories.length>0);$("ppRing").dataset.email=email;
-  $("ppName").textContent=info.name;$("ppSub").textContent=L("عضو في Moodef Marrket","Moodef Marrket member");
+  $("ppName").textContent=info.name;$("ppSub").textContent=L("عضو في Moodef Market","Moodef Market member");
   $("ppAds").textContent=ads.length;$("ppStories").textContent=userStories.length;
   $("ppLikes").textContent=ads.reduce((n,p)=>n+adLikes(p.id).length,0);
   $("ppAdsLabel").textContent=L("إعلانات","Listings");$("ppStoriesLabel").textContent=L("ستوري نشط","Active stories");$("ppLikesLabel").textContent=L("إعجابات","Likes");
