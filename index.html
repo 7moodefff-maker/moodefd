@@ -870,8 +870,8 @@ footer{background:rgba(3,7,27,.96);border-color:rgba(65,119,255,.22)}
  text-shadow:0 0 5px #fff,0 0 12px #08e83d,0 0 25px #00f04c,0 0 38px #14d92b;
 }
 @keyframes moodef-logo-float{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 8px))}}
-.quickbar-back-btn{font-weight:800!important;color:#fff!important;border-color:rgba(0,229,255,.48)!important;background:linear-gradient(110deg,#153e87,#25205c)!important;box-shadow:0 0 12px rgba(0,190,255,.13)}
-.quickbar-back-btn:hover{border-color:#00e5ff!important;box-shadow:0 0 15px rgba(0,229,255,.25)}
+ .quickbar-back-btn{font-weight:800!important;color:#e8f4ff!important;border-color:rgba(74,156,255,.62)!important;background:linear-gradient(145deg,#123d7d,#071a3b 78%)!important;box-shadow:0 4px 13px rgba(0,30,92,.34),inset 0 1px 0 rgba(255,255,255,.12)!important}
+ .quickbar-back-btn:hover{border-color:#60b5ff!important;background:linear-gradient(145deg,#1b56a1,#0a2450 78%)!important;box-shadow:0 0 16px rgba(36,139,255,.3)!important}
 @media(max-width:700px){
  .hero-art.moodef-neon-logo{right:50%;top:4px;width:min(280px,78vw);height:150px;transform:translateX(50%);animation:moodef-logo-float-mobile 4.8s ease-in-out infinite}
  .moodef-neon-logo .neon-logo-cube{font-size:25px;top:0;left:2%}
@@ -1595,7 +1595,7 @@ body.category-page-active #storiesSection{display:none!important}
    <div class="acct-who"><div class="acct-name-row"><h2 id="acctName"></h2></div><button type="button" class="acct-edit-chip" id="acctEdit">✏️ تعديل الملف الشخصي</button><span id="acctEmail"></span></div>
   </div>
   <nav class="acct-dashboard-nav" id="acctDashboardNav" aria-label="أقسام الحساب">
-   <button type="button" class="acct-dashboard-tab is-featured" data-account-view="mine" aria-pressed="true"><span class="acct-dashboard-icon">🎮</span><span data-account-label="mine">إعلاناتي</span><b id="acctMyAdsNavCount">0</b></button>
+   <button type="button" class="acct-dashboard-tab" data-account-view="mine" aria-pressed="false"><span class="acct-dashboard-icon">🎮</span><span data-account-label="mine">إعلاناتي</span><b id="acctMyAdsNavCount">0</b></button>
    <button type="button" class="acct-dashboard-tab" data-account-view="favorites" aria-pressed="false"><span class="acct-dashboard-icon">♥</span><span data-account-label="favorites">المفضلة</span><b id="acctFavoritesNavCount">0</b></button>
    <button type="button" class="acct-dashboard-tab" data-account-view="recent" aria-pressed="false"><span class="acct-dashboard-icon">◷</span><span data-account-label="recent">آخر مشاهدة</span><b id="acctRecentNavCount">0</b></button>
    <button type="button" class="acct-dashboard-tab" data-account-view="sold" aria-pressed="false"><span class="acct-dashboard-icon">✓</span><span data-account-label="sold">تم بيعها</span><b id="acctSoldNavCount">0</b></button>
@@ -2657,9 +2657,9 @@ function renderProducts(){
      onclick="event.stopPropagation();toggleFavorite(${p.id})">♥</button>
    </div>
 
-   <div class="product-info">
-    <div class="platform">${escapeHTML(platformLabel(p.platform))} • <span class="cond-badge ${p.condition==="new"?"cond-new":"cond-used"}">${t(p.condition)}</span></div>
-    <h3>${escapeHTML(productName(p))}</h3>
+	   <div class="product-info">
+	    <div class="platform">${escapeHTML(platformLabel(p.platform))}</div>
+	    <h3>${escapeHTML(productName(p))}</h3>
 
     <div class="product-bottom">
      <div class="price">${money(p.price)}</div>
@@ -2897,7 +2897,7 @@ function showDetails(id){
 
   <hr style="border-color:#ffffff18;margin:17px 0">
 
-  <p>${t("conditionName")}: <span class="cond-badge ${p.condition==="new"?"cond-new":"cond-used"}">${t(p.condition)}</span></p>
+	  <p class="detail-condition-line"><span class="detail-condition-label">${t("conditionName")}:</span><span class="cond-badge ${p.condition==="new"?"cond-new":"cond-used"}">${t(p.condition)}</span></p>
 
   <br>
 
@@ -3675,9 +3675,33 @@ refreshListingCategoryFlow();
    MODALS
 ========================= */
 
+let modalPageScrollLocked=false,modalPageScrollY=0,modalPageSavedStyles=null;
+function lockModalPageScroll(){
+ if(modalPageScrollLocked)return;
+ const body=document.body,root=document.documentElement;
+ modalPageScrollY=window.scrollY||root.scrollTop||0;
+ modalPageSavedStyles={bodyPosition:body.style.position,bodyTop:body.style.top,bodyLeft:body.style.left,bodyRight:body.style.right,bodyWidth:body.style.width,bodyOverflow:body.style.overflow,rootOverflow:root.style.overflow};
+ modalPageScrollLocked=true;
+ body.classList.add("modal-page-scroll-locked");root.classList.add("modal-page-scroll-locked");
+ root.style.overflow="hidden";
+ body.style.position="fixed";body.style.top=`-${modalPageScrollY}px`;body.style.left="0";body.style.right="0";body.style.width="100%";body.style.overflow="hidden";
+}
+function unlockModalPageScroll(){
+ if(!modalPageScrollLocked)return;
+ const body=document.body,root=document.documentElement,saved=modalPageSavedStyles,y=modalPageScrollY;
+ body.classList.remove("modal-page-scroll-locked");root.classList.remove("modal-page-scroll-locked");
+ if(saved){body.style.position=saved.bodyPosition;body.style.top=saved.bodyTop;body.style.left=saved.bodyLeft;body.style.right=saved.bodyRight;body.style.width=saved.bodyWidth;body.style.overflow=saved.bodyOverflow;root.style.overflow=saved.rootOverflow;}
+ modalPageScrollLocked=false;modalPageSavedStyles=null;
+ window.scrollTo(0,y);
+}
+function releaseModalPageScrollIfClear(){
+ requestAnimationFrame(()=>{if(!document.querySelector(".modal.show"))unlockModalPageScroll();});
+}
+
 function openModal(id){
  const modal=document.getElementById(id);
  if(!modal)return;
+ lockModalPageScroll();
  modal.classList.add("show");
  modal.style.display="flex";
 }
@@ -3688,6 +3712,7 @@ function closeModal(id){
  modal.classList.remove("show");
  modal.style.display="";
  if(id==="detailModal")modal.style.zIndex="";
+ if(!document.querySelector(".modal.show"))releaseModalPageScrollIfClear();
 }
 
 document.querySelectorAll(".modal").forEach(modal=>{
@@ -3901,8 +3926,8 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
 .listing-layout-toggle{display:inline-flex!important;align-items:center;justify-content:center}
 .toolbar select,.toolbar select option{background-color:#09204b!important;color:#edf6ff!important}
 .toolbar select{border:1px solid #3979dc!important;box-shadow:0 0 12px #1454a522}
-.quickbar-back-btn{font-size:0!important;width:36px;min-width:36px;padding:5px!important}
-.quickbar-back-btn::first-letter{font-size:22px}
+.quickbar-back-btn{font-size:20px!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:34px!important;min-height:34px!important;box-sizing:border-box;padding:4px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.quickbar-back-btn .ic{display:block!important;width:20px!important;height:20px!important;flex:none!important;margin:0!important}
 @media(max-width:700px){#productGrid.category-one-up .product{grid-template-columns:minmax(105px,34%) minmax(0,1fr);min-height:140px}#productGrid.category-one-up .product-img{min-height:140px}#productGrid.category-one-up .product-info{padding:9px}}
 #moodefExtraEditor{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px solid #3979dc;border-radius:12px;background:#071b40}
 #moodefExtraEditor button,#moodefExtraEditor input{max-width:100%}
@@ -4452,7 +4477,7 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
 
 	 /* ---------- account ---------- */
 	 function myAds(acc){return products.filter(p=>p.ownerEmail&&String(p.ownerEmail).toLowerCase()===acc.email.toLowerCase()).sort((a,b)=>b.id-a.id);}
-	 let accountListingMode="mine";
+	 let accountListingMode="mine",accountTabTouched=false;
 	 function accountStoredObject(key){try{const v=JSON.parse(localStorage.getItem(key)||"{}");return v&&typeof v==="object"?v:{};}catch(e){return{};}}
 	 function accountAdMetrics(p){
 	  const views=accountStoredObject("moodef_ad_views"),likes=accountStoredObject("moodef_ad_likes"),saved=accountStoredObject("moodef_saved_ads");
@@ -4491,7 +4516,7 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
 	  const favCount=Array.isArray(favorites)?favorites.filter(id=>products.some(p=>String(p.id)===String(id))).length:0;
 	  const recentMap=accountStoredObject("moodef_recent_viewed_ads"),recentIds=Array.isArray(recentMap[String(acc.email).toLowerCase()])?recentMap[String(acc.email).toLowerCase()]:[];
 	  $("acctFavoritesNavCount").textContent=favCount;$("acctRecentNavCount").textContent=recentIds.filter(id=>products.some(p=>String(p.id)===String(id))).length;$("acctSoldNavCount").textContent=soldAds.length;
-	  $("acctDashboardNav").querySelectorAll("[data-account-view]").forEach(btn=>{const active=btn.dataset.accountView===accountListingMode;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",active?"true":"false");});
+	  $("acctDashboardNav").querySelectorAll("[data-account-view]").forEach(btn=>{const active=accountTabTouched&&btn.dataset.accountView===accountListingMode;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",active?"true":"false");});
 	  $("acctDashboardNav").querySelector('[data-account-label="mine"]').textContent=L("إعلاناتي","My ads");
 	  $("acctDashboardNav").querySelector('[data-account-label="favorites"]').textContent=L("المفضلة","Favorites");
 	  $("acctDashboardNav").querySelector('[data-account-label="recent"]').textContent=L("آخر مشاهدة","Recent views");
@@ -4516,7 +4541,7 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
  }
 	 window.openAccountModal=openAccount;
 	 $("accountOpen").addEventListener("click",openAccount);
-	 $("acctDashboardNav").addEventListener("click",e=>{const btn=e.target.closest("[data-account-view]");if(!btn)return;accountListingMode=btn.dataset.accountView;renderAccount();});
+	 $("acctDashboardNav").addEventListener("click",e=>{const btn=e.target.closest("[data-account-view]");if(!btn)return;accountTabTouched=true;accountListingMode=btn.dataset.accountView;renderAccount();});
 	 $("acctAdsList").addEventListener("click",e=>{const b=e.target.closest("[data-ad]");if(!b)return;closeModal("accountModal");window.__detailReturnPending=()=>openAccount();showDetails(Number(b.dataset.ad));});
 
 
@@ -5448,11 +5473,9 @@ function walk(root){
 #accountModal .acct-dashboard-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 auto 15px;width:100%}
 #accountModal .acct-dashboard-tab{position:relative;min-width:0;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 5px;border:1px solid rgba(89,148,240,.28);border-radius:15px;background:linear-gradient(145deg,rgba(10,28,63,.96),rgba(5,15,38,.98));color:#dceaff;font-family:inherit;font-size:12px;font-weight:700;line-height:1.35;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
 #accountModal .acct-dashboard-tab:hover{transform:translateY(-2px);border-color:rgba(76,173,255,.65)}
-#accountModal .acct-dashboard-tab.is-featured{border-color:rgba(67,165,255,.8);background:linear-gradient(145deg,#1765d6,#0b3c91 70%,#10245b);color:#fff;box-shadow:0 8px 22px rgba(0,91,220,.3),inset 0 1px 0 rgba(255,255,255,.2)}
-#accountModal .acct-dashboard-tab.active{outline:2px solid rgba(71,196,255,.72);outline-offset:1px;box-shadow:0 0 20px rgba(36,146,255,.2)}
+#accountModal .acct-dashboard-tab.active{border-color:rgba(80,166,255,.82);background:linear-gradient(145deg,#174b91,#10336b 70%,#0b244d);color:#fff;outline:2px solid rgba(57,148,255,.48);outline-offset:1px;box-shadow:0 7px 22px rgba(0,79,190,.28),inset 0 1px 0 rgba(255,255,255,.16),0 0 20px rgba(36,126,255,.17)}
 #accountModal .acct-dashboard-icon{font-size:20px;line-height:1}
 #accountModal .acct-dashboard-tab> b{position:absolute;top:6px;inset-inline-end:7px;min-width:19px;height:19px;padding:0 5px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(127,186,255,.35);border-radius:20px;background:rgba(3,15,39,.75);color:#c6e6ff;font-size:10px}
-#accountModal .acct-dashboard-tab.is-featured>b{background:rgba(1,20,58,.62);color:#fff}
 #accountModal .acct-who{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 #accountModal .acct-who #acctEdit{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:34px;margin:0;padding:5px 10px;font-size:11px}
 #accountModal .acct-stats{display:none!important}
@@ -5555,6 +5578,16 @@ function walk(root){
  #detailModal .detail-contact-actions>button{height:48px!important;min-height:48px!important}
 }
 #productGrid.category-one-up .product-actions{margin-bottom:0!important;transform:none!important}
+</style>
+<style id="moodef-detail-condition-badge-polish">
+#detailModal .detail-condition-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0!important;color:#dce8fa;font-size:14px;line-height:1.45;font-weight:600}
+#detailModal .detail-condition-label{color:#c8d7ed;font-size:14px;font-weight:700}
+#detailModal .detail-condition-line .cond-badge{display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:3px 9px;border-radius:8px;font-size:12px;line-height:1.15;font-weight:700;vertical-align:middle;text-shadow:none;box-shadow:none}
+#detailModal .detail-condition-line .cond-new{color:#bff3d7;background:rgba(13,120,75,.22);border:1px solid rgba(74,208,140,.45)}
+#detailModal .detail-condition-line .cond-used{color:#cfe4ff;background:rgba(27,77,145,.28);border:1px solid rgba(94,157,237,.48)}
+</style>
+<style id="moodef-ios-modal-background-scroll-lock">
+html.modal-page-scroll-locked,body.modal-page-scroll-locked{overflow:hidden!important;overscroll-behavior:none!important}
 </style>
 
 </body></html>
