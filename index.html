@@ -4799,7 +4799,7 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
    meta.append(role,nm);
    const go2=document.createElement("span");go2.className="seller-go";go2.setAttribute("aria-hidden","true");go2.textContent="\u2190";
    el.append(ring,meta,go2);
-   const go=()=>{closeModal("detailModal");openPublicProfile(p.ownerEmail,{type:"ad",id:p.id});};
+   const go=()=>{openPublicProfile(p.ownerEmail,{type:"ad",id:p.id});};
    el.addEventListener("click",go);
    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
    const card=document.createElement("div");card.className="detail-seller-card";card.appendChild(el);
@@ -5362,5 +5362,21 @@ function walk(root){
 #chatModal .chat-sheet-panel{background:linear-gradient(160deg,#10274e,#07152f)!important;border:1px solid rgba(82,153,255,.28);border-bottom:0}
 #chatModal .cs-item:active{background:rgba(66,140,255,.2)!important}
 #chatModal .cs-item.cancel{background:rgba(32,89,172,.28)!important;color:#8ecaff!important}
+</style>
+<style id="moodef-fullscreen-listing-details">
+/* Listing details open as a true edge-to-edge screen on desktop and phones. */
+#detailModal{padding:0!important;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden!important;background:rgba(2,7,20,.97)!important}
+#detailModal #detailContent{width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;flex:1 1 auto!important;margin:0!important;padding:calc(64px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;touch-action:pan-y!important;position:relative!important}
+#detailModal #detailContent>.close{position:fixed!important;top:calc(12px + env(safe-area-inset-top))!important;inset-inline-start:14px!important;left:auto!important;z-index:10001!important;width:42px!important;height:42px!important;border:1px solid rgba(110,177,255,.4)!important;border-radius:12px!important;background:rgba(7,24,55,.96)!important;color:#fff!important;box-shadow:0 4px 18px rgba(0,0,0,.32)!important}
+#detailModal #detailContent .gallery-main{max-height:42vh;}
+@media(max-width:700px){
+ #detailModal #detailContent{padding:calc(64px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))!important}
+ #detailModal #detailContent .gallery-main{height:min(38vh,300px);max-height:38vh}
+}
+@media(max-width:380px){#detailModal #detailContent{padding-inline:11px!important}}
+</style>
+<style id="moodef-public-seller-profile-navigation">
+/* Keep the listing underneath the seller profile; the profile close button returns to it. */
+#publicProfileModal #ppBack{display:none!important}
 </style>
 </body></html>
