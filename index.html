@@ -1475,7 +1475,7 @@ body.category-page-active #storiesSection{display:none!important}
     <label class="upload-area" for="productVideos">
      <span class="upload-icon">🎬</span>
      <strong>اضغط هنا لاختيار فيديو</strong>
-     <small>MP4 أو WEBM • فيديو واحد • الحد الأقصى 100 ميجابايت</small>
+     <small>MP4 أو WEBM • فيديو واحد • حتى 30 ثانية • الحد الأقصى 100 ميجابايت</small>
     </label>
     <input type="file" id="productVideos" accept="video/mp4,video/webm" style="display:none">
     <div class="image-preview" id="videoPreview"></div>
@@ -2042,6 +2042,7 @@ function renderImagePreview(){
 
 const videoInput=document.getElementById("productVideos");
 const videoPreview=document.getElementById("videoPreview");
+let videoValidationPending=false;
 function renderVideoPreview(){
  videoPreview.innerHTML="";
  const all=editingExistingVideos.concat(selectedVideos);
@@ -2058,7 +2059,17 @@ videoInput.addEventListener("change",function(){
  const file=this.files&&this.files[0];this.value="";if(!file)return;
  if(!["video/mp4","video/webm"].includes(file.type)){showToast("اختر فيديو بصيغة MP4 أو WEBM");return;}
  if(file.size>100*1024*1024){showToast("حجم الفيديو يجب ألا يتجاوز 100 ميجابايت");return;}
- selectedVideos=[file];renderVideoPreview();
+ videoValidationPending=true;
+ const objectUrl=URL.createObjectURL(file),probe=document.createElement("video");
+ probe.preload="metadata";
+ probe.onloadedmetadata=function(){
+  const duration=probe.duration;URL.revokeObjectURL(objectUrl);videoValidationPending=false;
+  if(!Number.isFinite(duration)||duration<=0){showToast("تعذر قراءة مدة الفيديو، جرّب ملفاً آخر");return;}
+  if(duration>30){showToast("مدة الفيديو يجب ألا تتجاوز 30 ثانية");return;}
+  selectedVideos=[file];renderVideoPreview();
+ };
+ probe.onerror=function(){URL.revokeObjectURL(objectUrl);videoValidationPending=false;showToast("تعذر قراءة الفيديو، تأكد من صيغته");};
+ probe.src=objectUrl;
 });
 
 /* =========================
@@ -3555,6 +3566,7 @@ async function publishListing(event){
  const form=event.target;
  const btn=document.getElementById("publishBtn");
  const f=new FormData(form);
+ if(videoValidationPending){showToast("انتظر حتى يتم التحقق من مدة الفيديو");return;}
 
  const price=Number(f.get("price"));
  if(!f.get("category")){
@@ -5451,6 +5463,7 @@ function walk(root){
 /* Listing details open as a true edge-to-edge screen on desktop and phones. */
 #detailModal{padding:0!important;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden!important;background:rgba(2,7,20,.97)!important}
 #detailModal #detailContent{width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;flex:1 1 auto!important;margin:0!important;padding:calc(64px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;touch-action:pan-y!important;position:relative!important}
+#detailModal #detailContent{background-color:#06143b!important;background-image:url("listing-detail-background.jpg")!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
 #detailModal #detailContent>.close{position:fixed!important;top:calc(12px + env(safe-area-inset-top))!important;inset-inline-start:14px!important;left:auto!important;z-index:10001!important;width:42px!important;height:42px!important;border:1px solid rgba(110,177,255,.4)!important;border-radius:12px!important;background:rgba(7,24,55,.96)!important;color:#fff!important;box-shadow:0 4px 18px rgba(0,0,0,.32)!important}
 #detailModal #detailContent .gallery-main{max-height:42vh;}
 @media(max-width:700px){
