@@ -1526,7 +1526,7 @@ body.category-page-active #storiesSection{display:none!important}
 <!-- PRODUCT DETAILS -->
 <div class="modal" id="detailModal">
  <div class="modal-box" id="detailContent">
-  <button class="close" onclick="closeModal('detailModal')">×</button>
+  <button class="close" onclick="closeDetailModalAndReturn()">×</button>
  </div>
 </div>
 
@@ -1592,14 +1592,14 @@ body.category-page-active #storiesSection{display:none!important}
   <button class="close" type="button" onclick="closeModal('accountModal')">×</button>
   <div class="acct-head">
    <div class="avatar-ring" id="acctRing"><div class="acct-avatar" id="acctAvatar">؟</div></div>
-   <div class="acct-who"><div class="acct-name-row"><h2 id="acctName"></h2></div><span id="acctEmail"></span></div>
+   <div class="acct-who"><div class="acct-name-row"><h2 id="acctName"></h2></div><button type="button" class="acct-edit-chip" id="acctEdit">✏️ تعديل الملف الشخصي</button><span id="acctEmail"></span></div>
   </div>
-  <button type="button" class="acct-edit-chip acct-edit-wide" id="acctEdit">✏️ تعديل الملف الشخصي</button>
-  <div class="acct-stats">
-   <div class="acct-stat"><strong id="acctAds">0</strong><span id="acctAdsLabel">إعلاناتي</span></div>
-   <div class="acct-stat"><strong id="acctSold">0</strong><span id="acctSoldLabel">تم بيعها</span></div>
-   <div class="acct-stat"><strong id="acctStories">0</strong><span id="acctStoriesLabel">ستوري نشط</span></div>
-  </div>
+  <nav class="acct-dashboard-nav" id="acctDashboardNav" aria-label="أقسام الحساب">
+   <button type="button" class="acct-dashboard-tab is-featured" data-account-view="mine" aria-pressed="true"><span class="acct-dashboard-icon">🎮</span><span data-account-label="mine">إعلاناتي</span><b id="acctMyAdsNavCount">0</b></button>
+   <button type="button" class="acct-dashboard-tab" data-account-view="favorites" aria-pressed="false"><span class="acct-dashboard-icon">♥</span><span data-account-label="favorites">المفضلة</span><b id="acctFavoritesNavCount">0</b></button>
+   <button type="button" class="acct-dashboard-tab" data-account-view="recent" aria-pressed="false"><span class="acct-dashboard-icon">◷</span><span data-account-label="recent">آخر مشاهدة</span><b id="acctRecentNavCount">0</b></button>
+   <button type="button" class="acct-dashboard-tab" data-account-view="sold" aria-pressed="false"><span class="acct-dashboard-icon">✓</span><span data-account-label="sold">تم بيعها</span><b id="acctSoldNavCount">0</b></button>
+  </nav>
   <h3 class="acct-list-title" id="acctListTitle">إعلاناتي</h3>
   <div class="acct-ads" id="acctAdsList"></div>
   <h3 class="acct-list-title" id="acctInboxTitle" style="margin-top:20px">المحادثات</h3>
@@ -1710,10 +1710,10 @@ body.category-page-active #storiesSection{display:none!important}
 
 <div class="lightbox" id="imageLightbox" onclick="if(event.target===this)closeLightbox()">
 <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
- <button class="lightbox-arrow lightbox-prev" onclick="lightboxMove(-1)" aria-label="Previous image">→</button>
+ <button type="button" class="lightbox-arrow lightbox-prev" onclick="lightboxMove(1)" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
  <img id="lightboxImage" src="" alt="" decoding="async">
  <video id="lightboxVideo" controls playsinline preload="metadata" hidden></video>
- <button class="lightbox-arrow lightbox-next" onclick="lightboxMove(1)" aria-label="Next image">←</button>
+ <button type="button" class="lightbox-arrow lightbox-next" onclick="lightboxMove(-1)" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
  <span class="lightbox-count" id="lightboxCounter"></span>
 </div>
 <div class="toast" id="toast"></div>
@@ -2667,8 +2667,8 @@ function renderProducts(){
     </div>
 
     <div class="product-actions">
-     <button class="small-btn whatsapp-btn" type="button" title="${lang==="ar"?"تواصل عبر واتساب":"Contact on WhatsApp"}" aria-label="${lang==="ar"?"تواصل عبر واتساب":"Contact on WhatsApp"}" onclick="event.stopPropagation();contactSeller(${p.id})"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.36L3.4 28.6l6.4-1.68A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.9 0-3.76-.5-5.4-1.47l-.39-.23-3.8 1 1.02-3.7-.25-.4a10.4 10.4 0 1 1 8.82 4.8Zm5.72-7.8c-.31-.16-1.84-.91-2.13-1.02-.29-.1-.5-.16-.71.16-.21.31-.82 1.02-1 1.23-.18.21-.37.23-.68.08-.31-.16-1.31-.49-2.5-1.55-.92-.82-1.55-1.83-1.73-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.32-.25-.6-.51-.52-.71-.53h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.6s1.13 3.02 1.29 3.23c.18.21 2.22 3.39 5.37 4.75.75.32 1.33.52 1.79.66.75.24 1.43.2 1.97.12.6-.09 1.84-.75 2.1-1.48.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37Z"/></svg><span>${lang==="ar"?"واتساب":"WhatsApp"}</span></button>
-     <button class="small-btn chat-btn" type="button" title="${lang==="ar"?"محادثة داخل الموقع":"Chat on site"}" aria-label="${lang==="ar"?"محادثة داخل الموقع":"Chat on site"}" onclick="event.stopPropagation();startChat(${p.id})"><span class="chat-bubble-icon" aria-hidden="true">▤</span><span>${lang==="ar"?"محادثة":"Chat"}</span></button>
+     <button class="small-btn whatsapp-btn" type="button" title="${lang==="ar"?"تواصل عبر واتساب":"Contact on WhatsApp"}" aria-label="${lang==="ar"?"تواصل عبر واتساب":"Contact on WhatsApp"}" onclick="event.stopPropagation();contactSeller(${p.id})"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.36L3.4 28.6l6.4-1.68A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.9 0-3.76-.5-5.4-1.47l-.39-.23-3.8 1 1.02-3.7-.25-.4a10.4 10.4 0 1 1 8.82 4.8Zm5.72-7.8c-.31-.16-1.84-.91-2.13-1.02-.29-.1-.5-.16-.71.16-.21.31-.82 1.02-1 1.23-.18.21-.37.23-.68.08-.31-.16-1.31-.49-2.5-1.55-.92-.82-1.55-1.83-1.73-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.32-.25-.6-.51-.52-.71-.53h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.6s1.13 3.02 1.29 3.23c.18.21 2.22 3.39 5.37 4.75.75.32 1.33.52 1.79.66.75.24 1.43.2 1.97.12.6-.09 1.84-.75 2.1-1.48.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37Z"/></svg></button>
+     <button class="small-btn chat-btn" type="button" title="${lang==="ar"?"محادثة داخل الموقع":"Chat on site"}" aria-label="${lang==="ar"?"محادثة داخل الموقع":"Chat on site"}" onclick="event.stopPropagation();startChat(${p.id})"><svg class="contact-chat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-8 8c-1.5 0-2.9-.4-4.1-1.1L4 20l1.4-4.3a8 8 0 1 1 15.1-4.2Z"/><circle cx="9" cy="11.5" r=".8"/><circle cx="12.5" cy="11.5" r=".8"/><circle cx="16" cy="11.5" r=".8"/></svg></button>
     </div>
    </div>
   </article>`;
@@ -2808,11 +2808,37 @@ function editListing(id){
  openModal("addModal");
 }
 
+function recordListingVisit(product){
+ if(!product)return;
+ try{
+  const account=typeof getSignedInAccount==="function"?getSignedInAccount():null;
+  const accountKey=account&&account.email?String(account.email).toLowerCase():"guest";
+  const ownerKey=String(product.ownerEmail||"").toLowerCase();
+  if(!account||!ownerKey||ownerKey!==accountKey){
+   const views=JSON.parse(localStorage.getItem("moodef_ad_views")||"{}");
+   views[product.id]=(Number(views[product.id])||0)+1;
+   localStorage.setItem("moodef_ad_views",JSON.stringify(views));
+  }
+  const history=JSON.parse(localStorage.getItem("moodef_recent_viewed_ads")||"{}");
+  const prior=Array.isArray(history[accountKey])?history[accountKey]:[];
+  history[accountKey]=[Number(product.id),...prior.filter(x=>String(x)!==String(product.id))].slice(0,40);
+  localStorage.setItem("moodef_recent_viewed_ads",JSON.stringify(history));
+ }catch(e){}
+}
+
+function closeDetailModalAndReturn(){
+ const returnTo=window.__detailReturn;
+ window.__detailReturn=null;window.__detailReturnPending=null;
+ closeModal("detailModal");
+ if(typeof returnTo==="function")returnTo();
+}
+
 function showDetails(id){
  const p=products.find(x=>x.id===id);
  if(!p)return;
 
  currentDetailId=id;
+ recordListingVisit(p);
  currentGalleryIndex=0;
 
  const media=getGalleryMedia(p);
@@ -2823,14 +2849,14 @@ function showDetails(id){
  if(media.length){
   const first=media[0],src=escapeHTML(first.src);
   gallery=`
-   <div class="gallery">
-    <img id="galleryMain" class="gallery-main" src="${first.type==="image"?src:""}" alt="Product image" ${first.type==="image"?"":"hidden"}
-      onclick="openLightbox(currentGalleryIndex)">
-    <video id="galleryMainVideo" class="gallery-main" controls playsinline preload="metadata" ${first.type==="video"?`src="${src}"`:""} ${first.type==="video"?"":"hidden"}></video>
-    ${media.length>1?`
-     <button class="gallery-arrow gallery-prev" aria-label="Previous image" onclick="changeGallery(-1)">←</button>
-     <button class="gallery-arrow gallery-next" aria-label="Next image" onclick="changeGallery(1)">→</button>
-     <span class="gallery-counter" id="galleryCounter">1 / ${media.length}</span>
+ <div class="gallery">
+  <img id="galleryMain" class="gallery-main" src="${first.type==="image"?src:""}" alt="Product image" ${first.type==="image"?"":"hidden"}
+    onclick="openLightbox(currentGalleryIndex)">
+  <video id="galleryMainVideo" class="gallery-main" controls playsinline preload="metadata" ${first.type==="video"?`src="${src}"`:""} ${first.type==="video"?"":"hidden"}></video>
+  ${media.length>1?`
+   <button type="button" class="gallery-arrow gallery-prev" aria-label="${lang==="ar"?"تحريك لليسار":"Move left"}" onclick="changeGallery(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+   <button type="button" class="gallery-arrow gallery-next" aria-label="${lang==="ar"?"تحريك لليمين":"Move right"}" onclick="changeGallery(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+   <span class="gallery-counter" id="galleryCounter">1 / ${media.length}</span>
     `:""}
    </div>
 
@@ -2852,7 +2878,7 @@ function showDetails(id){
  }
 
  content.innerHTML=`
-  <button class="close" onclick="closeModal('detailModal')">×</button>
+	  <button class="close" onclick="closeDetailModalAndReturn()">×</button>
   ${gallery}
 
   <div class="platform">${escapeHTML(platformLabel(p.platform))}</div>
@@ -2880,8 +2906,8 @@ function showDetails(id){
    <button class="primary-btn" style="width:100%;background:linear-gradient(145deg,#c83b4b,#8e1728)" onclick="deleteListing(${p.id})">🗑️ ${lang==="ar"?"حذف الإعلان":"Delete Listing"}</button>
    <button class="primary-btn" style="width:100%;background:linear-gradient(145deg,#159b55,#08733b)" onclick="markListingSold(${p.id})" ${p.sold?"disabled":""}>✓ ${lang==="ar"?"تم البيع":"Mark as Sold"}</button>
   </div>`:`<div class="detail-contact-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
-   <button class="primary-btn" style="width:100%;background:linear-gradient(145deg,#20c96b,#0b9850);border-color:rgba(88,232,153,.6)" onclick="contactSeller(${p.id})">✆ ${t("contactSeller")}</button>
-   <button class="primary-btn" style="width:100%;background:linear-gradient(145deg,#2458b9,#123b83);border-color:rgba(105,169,255,.55)" onclick="startChat(${p.id})">💬 ${lang==="ar"?"محادثة":"Chat"}</button>
+   <button type="button" class="primary-btn detail-whatsapp-btn" aria-label="${t("contactSeller")}" onclick="contactSeller(${p.id})"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.36L3.4 28.6l6.4-1.68A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.9 0-3.76-.5-5.4-1.47l-.39-.23-3.8 1 1.02-3.7-.25-.4a10.4 10.4 0 1 1 8.82 4.8Zm5.72-7.8c-.31-.16-1.84-.91-2.13-1.02-.29-.1-.5-.16-.71.16-.21.31-.82 1.02-1 1.23-.18.21-.37.23-.68.08-.31-.16-1.31-.49-2.5-1.55-.92-.82-1.55-1.83-1.73-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.32-.25-.6-.51-.52-.71-.53h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.6s1.13 3.02 1.29 3.23c.18.21 2.22 3.39 5.37 4.75.75.32 1.33.52 1.79.66.75.24 1.43.2 1.97.12.6-.09 1.84-.75 2.1-1.48.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37Z"/></svg></button>
+   <button type="button" class="primary-btn detail-chat-btn" aria-label="${lang==="ar"?"محادثة داخل الموقع":"Chat on site"}" title="${lang==="ar"?"محادثة داخل الموقع":"Chat on site"}" onclick="startChat(${p.id})"><svg class="contact-chat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-8 8c-1.5 0-2.9-.4-4.1-1.1L4 20l1.4-4.3a8 8 0 1 1 15.1-4.2Z"/><circle cx="9" cy="11.5" r=".8"/><circle cx="12.5" cy="11.5" r=".8"/><circle cx="16" cy="11.5" r=".8"/></svg></button>
   </div>`}
   ${p.sold?`<div class="sold-status" style="padding:10px;text-align:center;border-radius:10px;background:#159b5530;color:#48e28a;font-weight:800;margin:8px 0">✓ ${lang==="ar"?"تم بيع هذا المنتج":"This item has been sold"}</div>`:""}
  `;
@@ -3661,20 +3687,20 @@ function closeModal(id){
  if(!modal)return;
  modal.classList.remove("show");
  modal.style.display="";
+ if(id==="detailModal")modal.style.zIndex="";
 }
 
 document.querySelectorAll(".modal").forEach(modal=>{
  modal.addEventListener("click",e=>{
   if(e.target===modal){
-   modal.classList.remove("show");
-   modal.style.display="";
+   closeModal(modal.id);
     }
  });
 });
 
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){
-  document.querySelectorAll(".modal.show").forEach(m=>m.classList.remove("show"));
+  document.querySelectorAll(".modal.show").forEach(m=>closeModal(m.id));
   document.body.classList.remove("modal-open");
   closeLightbox();
  }
@@ -3886,7 +3912,7 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
 #moodefFinishImage{background:linear-gradient(110deg,#0877d8,#176b9d);color:white;border:1px solid #55caff;border-radius:9px;padding:10px;font-weight:800;cursor:pointer}
 .moodef-image-selected{outline:2px dashed #28d9ff!important;outline-offset:3px}
 #moodefImageResizeHandle{position:absolute;width:22px;height:22px;border-radius:50%;background:#16c7ff;border:3px solid white;z-index:10001;cursor:nwse-resize;touch-action:none;box-shadow:0 2px 10px #0009}
-#moodefImageMoveHint{position:fixed;z-index:10002;left:12px;bottom:76px;background:#061638;color:#fff;border:1px solid #28bfff;border-radius:10px;padding:8px 12px;font-size:12px;display:none
+#moodefImageMoveHint{position:fixed;z-index:10002;left:12px;bottom:76px;background:#061638;color:#fff;border:1px solid #28bfff;border-radius:10px;padding:8px 12px;font-size:12px;display:none}
 </style>
 
 
@@ -4424,30 +4450,62 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
   if(e.key==="ArrowLeft"&&e.target.tagName!=="INPUT")storyStep(1);
  });
 
- /* ---------- account ---------- */
- function myAds(acc){return products.filter(p=>p.ownerEmail&&String(p.ownerEmail).toLowerCase()===acc.email.toLowerCase()).sort((a,b)=>b.id-a.id);}
- function refreshAccount(){
-  if($("accountModal").classList.contains("show"))renderAccount();
- }
+	 /* ---------- account ---------- */
+	 function myAds(acc){return products.filter(p=>p.ownerEmail&&String(p.ownerEmail).toLowerCase()===acc.email.toLowerCase()).sort((a,b)=>b.id-a.id);}
+	 let accountListingMode="mine";
+	 function accountStoredObject(key){try{const v=JSON.parse(localStorage.getItem(key)||"{}");return v&&typeof v==="object"?v:{};}catch(e){return{};}}
+	 function accountAdMetrics(p){
+	  const views=accountStoredObject("moodef_ad_views"),likes=accountStoredObject("moodef_ad_likes"),saved=accountStoredObject("moodef_saved_ads");
+	  const likeList=likes[p.id]||likes[String(p.id)]||[];
+	  const saves=Object.values(saved).reduce((n,list)=>n+(Array.isArray(list)?list.filter(id=>String(id)===String(p.id)).length:0),0);
+	  return {views:Number(views[p.id]||views[String(p.id)]||0),likes:Array.isArray(likeList)?likeList.length:0,saves};
+	 }
+	 function accountAdCard(p,showMetrics){
+	  const imgs=getImages(p),src=imgs.length?imageSource(imgs[0]):null,m=showMetrics?accountAdMetrics(p):null;
+	  const metrics=m?`<div class="acct-ad-metrics"><span title="${L("المشاهدات","Views")}"><i aria-hidden="true">◉</i><b>${m.views}</b><small>${L("مشاهدة","views")}</small></span><span title="${L("الإعجابات","Likes")}"><i aria-hidden="true">♥</i><b>${m.likes}</b><small>${L("إعجاب","likes")}</small></span><span title="${L("مرات الحفظ","Saves")}"><i aria-hidden="true">▣</i><b>${m.saves}</b><small>${L("حفظ","saves")}</small></span></div>`:"";
+	  return `<button type="button" class="acct-ad ${showMetrics?"acct-ad-owned":""}" data-ad="${p.id}">${src?`<img src="${src}" alt="">`:`<span class="acct-ad-ph">${escapeHTML(p.emoji||"🎮")}</span>`}<div class="acct-ad-copy"><b>${escapeHTML(productName(p))}</b>${p.description?`<span class="acct-ad-description">${escapeHTML(p.description)}</span>`:""}<small>${money(p.price)}</small>${p.sold?`<span class="sold-tag">✓ ${L("تم بيعها","Sold")}</span>`:""}${metrics}</div></button>`;
+	 }
+	 function adsForAccountMode(acc,ownedAds){
+	  if(accountListingMode==="sold")return ownedAds.filter(p=>p.sold);
+	  if(accountListingMode==="favorites"){
+	   const ids=Array.isArray(favorites)?favorites.slice().reverse():[];
+	   return ids.map(id=>products.find(p=>String(p.id)===String(id))).filter(Boolean);
+	  }
+	  if(accountListingMode==="recent"){
+	   const history=accountStoredObject("moodef_recent_viewed_ads"),ids=Array.isArray(history[String(acc.email).toLowerCase()])?history[String(acc.email).toLowerCase()]:[];
+	   return ids.map(id=>products.find(p=>String(p.id)===String(id))).filter(Boolean);
+	  }
+	  return ownedAds;
+	 }
+	 function refreshAccount(){
+	  if($("accountModal").classList.contains("show"))renderAccount();
+	 }
  function renderAccount(){
   const acc=getSignedInAccount();if(!acc)return;
   const name=acc.name||acc.email.split("@")[0],ads=myAds(acc);
   setAvatar($("acctAvatar"),name,acc.avatar);
   $("acctRing").classList.toggle("on",hasStory(acc.email));$("acctRing").dataset.email=acc.email;$("acctName").textContent=name;$("acctEmail").textContent=acc.email;
-  $("acctAds").textContent=ads.length;$("acctSold").textContent=ads.filter(a=>a.sold).length;
-  $("acctStories").textContent=stories.filter(s=>String(s.ownerEmail).toLowerCase()===acc.email.toLowerCase()).length;
-  $("acctAdsLabel").textContent=L("إعلاناتي","My ads");$("acctSoldLabel").textContent=L("تم بيعها","Sold");$("acctStoriesLabel").textContent=L("ستوري نشط","Active stories");
-  $("acctListTitle").textContent=L("إعلاناتي","My listings");
-  $("acctEdit").textContent=L("✏️ تعديل الملف الشخصي","✏️ Edit profile");
+	  const soldAds=ads.filter(a=>a.sold);
+	  $("acctListTitle").textContent=accountListingMode==="favorites"?L("إعلاناتي المفضلة","Favorite listings"):accountListingMode==="recent"?L("آخر الإعلانات التي شاهدتها","Recently viewed listings"):accountListingMode==="sold"?L("الإعلانات التي تم بيعها","Sold listings"):L("إعلاناتي","My listings");
+	  $("acctMyAdsNavCount").textContent=ads.length;
+	  const favCount=Array.isArray(favorites)?favorites.filter(id=>products.some(p=>String(p.id)===String(id))).length:0;
+	  const recentMap=accountStoredObject("moodef_recent_viewed_ads"),recentIds=Array.isArray(recentMap[String(acc.email).toLowerCase()])?recentMap[String(acc.email).toLowerCase()]:[];
+	  $("acctFavoritesNavCount").textContent=favCount;$("acctRecentNavCount").textContent=recentIds.filter(id=>products.some(p=>String(p.id)===String(id))).length;$("acctSoldNavCount").textContent=soldAds.length;
+	  $("acctDashboardNav").querySelectorAll("[data-account-view]").forEach(btn=>{const active=btn.dataset.accountView===accountListingMode;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",active?"true":"false");});
+	  $("acctDashboardNav").querySelector('[data-account-label="mine"]').textContent=L("إعلاناتي","My ads");
+	  $("acctDashboardNav").querySelector('[data-account-label="favorites"]').textContent=L("المفضلة","Favorites");
+	  $("acctDashboardNav").querySelector('[data-account-label="recent"]').textContent=L("آخر مشاهدة","Recent views");
+	  $("acctDashboardNav").querySelector('[data-account-label="sold"]').textContent=L("تم بيعها","Sold");
+	  $("acctEdit").textContent=L("✏️ تعديل الملف الشخصي","✏️ Edit profile");
   $("acctDelete").textContent=L("🗑️ حذف الحساب","🗑️ Delete account");
   $("acctInboxTitle").textContent=L("المحادثات","Conversations");
   renderInbox(acc);
-  const list=$("acctAdsList");
-  if(!ads.length){list.innerHTML=`<div class="acct-empty">${L("ما عندك إعلانات للحين.","You have no listings yet.")}</div>`;return;}
-  list.innerHTML=ads.map(p=>{
-   const imgs=getImages(p),src=imgs.length?imageSource(imgs[0]):null;
-   return `<button type="button" class="acct-ad" data-ad="${p.id}">${src?`<img src="${src}" alt="">`:`<span class="acct-ad-ph">${escapeHTML(p.emoji||"🎮")}</span>`}<div class="acct-ad-copy"><b>${escapeHTML(productName(p))}</b>${p.description?`<span class="acct-ad-description">${escapeHTML(p.description)}</span>`:""}<small>${money(p.price)}</small>${p.sold?`<span class="sold-tag">✓ ${L("تم البيع","Sold")}</span>`:""}</div></button>`;
-  }).join("");
+	  const list=$("acctAdsList"),visibleAds=adsForAccountMode(acc,ads);
+	  if(!visibleAds.length){
+	   const empty=accountListingMode==="favorites"?L("ما عندك إعلانات مفضلة للحين.","No favorite listings yet."):accountListingMode==="recent"?L("ما شاهدت أي إعلان للحين.","You have not viewed any listings yet."):accountListingMode==="sold"?L("ما عندك إعلانات تم بيعها للحين.","You have no sold listings yet."):L("ما عندك إعلانات للحين.","You have no listings yet.");
+	   list.innerHTML=`<div class="acct-empty">${empty}</div>`;return;
+	  }
+	  list.innerHTML=visibleAds.map(p=>accountAdCard(p,accountListingMode==="mine")).join("");
  }
  function openAccount(){
   if(!getSignedInAccount()){
@@ -4456,9 +4514,10 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
   }
   renderAccount();openModal("accountModal");
  }
- window.openAccountModal=openAccount;
- $("accountOpen").addEventListener("click",openAccount);
- $("acctAdsList").addEventListener("click",e=>{const b=e.target.closest("[data-ad]");if(!b)return;closeModal("accountModal");window.__detailReturnPending=()=>openAccount();showDetails(Number(b.dataset.ad));});
+	 window.openAccountModal=openAccount;
+	 $("accountOpen").addEventListener("click",openAccount);
+	 $("acctDashboardNav").addEventListener("click",e=>{const btn=e.target.closest("[data-account-view]");if(!btn)return;accountListingMode=btn.dataset.accountView;renderAccount();});
+	 $("acctAdsList").addEventListener("click",e=>{const b=e.target.closest("[data-ad]");if(!b)return;closeModal("accountModal");window.__detailReturnPending=()=>openAccount();showDetails(Number(b.dataset.ad));});
 
 
  /* ---------- avatar helper ---------- */
@@ -4591,7 +4650,7 @@ try{window.history.replaceState({moodefPage:getPageSnapshot()},"",window.locatio
   setAvatar($("profileAvatar"),acc.name||acc.email,tmpAvatar);
   openModal("profileModal");
  }
- $("acctEdit").addEventListener("click",()=>{closeModal("accountModal");openProfile();});
+ $("acctEdit").addEventListener("click",()=>{openProfile();});
  $("profilePick").addEventListener("click",()=>$("profileFile").click());
  $("profileRemove").addEventListener("click",()=>{tmpAvatar=null;setAvatar($("profileAvatar"),$("profileName").value||"?",null);});
  $("profileName").addEventListener("input",()=>{if(!tmpAvatar)setAvatar($("profileAvatar"),$("profileName").value||"?",null);});
@@ -5379,4 +5438,122 @@ function walk(root){
 /* Keep the listing underneath the seller profile; the profile close button returns to it. */
 #publicProfileModal #ppBack{display:none!important}
 </style>
+<style id="moodef-fullscreen-account-dashboard">
+/* Full-screen arcade-blue account dashboard, including phone safe areas. */
+#accountModal{padding:0!important;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden!important;background:rgba(2,7,20,.98)!important}
+#accountModal>.modal-box{width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;flex:1 1 auto!important;margin:0!important;padding:calc(70px + env(safe-area-inset-top)) clamp(14px,3vw,34px) calc(28px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;background:radial-gradient(ellipse at 12% 0%,rgba(35,104,222,.2),transparent 42%),linear-gradient(155deg,#07152f,#030918 70%)!important}
+#accountModal>.modal-box>*:not(.close){max-width:980px;margin-inline:auto}
+#accountModal>.modal-box>.close{position:fixed!important;top:calc(12px + env(safe-area-inset-top))!important;inset-inline-start:14px!important;left:auto!important;z-index:10011!important;width:42px!important;height:42px!important;border:1px solid rgba(110,177,255,.42)!important;border-radius:12px!important;background:rgba(7,24,55,.96)!important;color:#fff!important;box-shadow:0 4px 18px rgba(0,0,0,.32)!important}
+#accountModal .acct-head{padding:14px 16px;border:1px solid rgba(74,142,255,.28);border-radius:18px;background:linear-gradient(125deg,rgba(13,42,91,.8),rgba(5,17,43,.86));box-shadow:0 10px 26px rgba(0,0,0,.18)}
+#accountModal .acct-dashboard-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 auto 15px;width:100%}
+#accountModal .acct-dashboard-tab{position:relative;min-width:0;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 5px;border:1px solid rgba(89,148,240,.28);border-radius:15px;background:linear-gradient(145deg,rgba(10,28,63,.96),rgba(5,15,38,.98));color:#dceaff;font-family:inherit;font-size:12px;font-weight:700;line-height:1.35;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+#accountModal .acct-dashboard-tab:hover{transform:translateY(-2px);border-color:rgba(76,173,255,.65)}
+#accountModal .acct-dashboard-tab.is-featured{border-color:rgba(67,165,255,.8);background:linear-gradient(145deg,#1765d6,#0b3c91 70%,#10245b);color:#fff;box-shadow:0 8px 22px rgba(0,91,220,.3),inset 0 1px 0 rgba(255,255,255,.2)}
+#accountModal .acct-dashboard-tab.active{outline:2px solid rgba(71,196,255,.72);outline-offset:1px;box-shadow:0 0 20px rgba(36,146,255,.2)}
+#accountModal .acct-dashboard-icon{font-size:20px;line-height:1}
+#accountModal .acct-dashboard-tab> b{position:absolute;top:6px;inset-inline-end:7px;min-width:19px;height:19px;padding:0 5px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(127,186,255,.35);border-radius:20px;background:rgba(3,15,39,.75);color:#c6e6ff;font-size:10px}
+#accountModal .acct-dashboard-tab.is-featured>b{background:rgba(1,20,58,.62);color:#fff}
+#accountModal .acct-who{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#accountModal .acct-who #acctEdit{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:34px;margin:0;padding:5px 10px;font-size:11px}
+#accountModal .acct-stats{display:none!important}
+#accountModal #acctDelete{display:block!important;width:100%!important;max-width:980px!important;margin:24px auto 0!important;box-sizing:border-box!important}
+#accountModal .acct-ad-owned{border-color:rgba(58,142,255,.38);background:linear-gradient(110deg,rgba(8,25,59,.96),rgba(5,15,37,.98));box-shadow:0 5px 16px rgba(0,0,0,.14)}
+#accountModal .acct-ad-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;margin-top:6px}
+#accountModal .acct-ad-metrics>span{min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 4px;border:1px solid rgba(82,145,231,.22);border-radius:9px;background:rgba(28,70,132,.28);color:#d9eaff;white-space:nowrap}
+#accountModal .acct-ad-metrics i{font-size:12px;font-style:normal;color:#70c9ff}
+#accountModal .acct-ad-metrics>span:nth-child(2) i{color:#ff78b6}
+#accountModal .acct-ad-metrics b{display:inline!important;width:auto!important;font-size:11px!important;line-height:1.2!important;color:#fff}
+#accountModal .acct-ad-metrics small{font-family:inherit!important;font-size:9px!important;color:#a9c7ed!important}
+#accountModal .acct-list-title{margin-top:8px;color:#a9ceff}
+#accountModal .acct-empty{border:1px dashed rgba(92,157,255,.3);border-radius:14px;background:rgba(7,22,51,.55)}
+@media(max-width:700px){
+ #accountModal>.modal-box{padding:calc(64px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom))!important}
+ #accountModal .acct-dashboard-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #accountModal .acct-dashboard-tab{min-height:74px;border-radius:12px;font-size:11px}
+ #accountModal .acct-dashboard-icon{font-size:18px}
+ #accountModal .acct-ad-metrics{gap:4px}
+ #accountModal .acct-ad-metrics>span{gap:3px;padding:5px 2px}
+ #accountModal .acct-ad-metrics small{font-size:8px!important}
+}
+@media(max-width:360px){#accountModal .acct-dashboard-nav{gap:5px}#accountModal .acct-dashboard-tab{font-size:10px;padding-inline:3px}}
+</style>
+<style id="moodef-profile-edit-return-to-account">
+/* Keep the account behind edit-profile so its X closes only the edit dialog. */
+#profileModal #profileBack{display:none!important}
+</style>
+<style id="moodef-detail-whatsapp-button">
+#detailModal .detail-contact-actions .detail-whatsapp-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;padding:10px 12px;border:1px solid rgba(166,255,202,.62);border-radius:12px;background:linear-gradient(135deg,#25d366,#128c7e)!important;color:#fff!important;box-shadow:0 5px 18px rgba(18,190,105,.23),inset 0 1px 0 rgba(255,255,255,.2);font-weight:800}
+#detailModal .detail-contact-actions .detail-whatsapp-btn:hover{filter:brightness(1.08);box-shadow:0 7px 22px rgba(18,190,105,.32)}
+#detailModal .detail-contact-actions .detail-whatsapp-btn svg{display:block;width:25px;height:25px;flex:0 0 25px}
+#detailModal .detail-contact-actions .detail-whatsapp-btn span{line-height:1.35}
+</style>
+<style id="moodef-physical-gallery-arrows-and-account-stack">
+#detailModal .gallery-arrow svg,#imageLightbox .lightbox-arrow svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#imageLightbox .lightbox-prev,#imageLightbox .lightbox-next{transform:translateY(-50%)!important}
+#detailModal #detailBack{display:none!important}
+</style>
+
+<style id="moodef-polished-gallery-and-icon-contact-actions">
+/* Large, tactile glass buttons; arrow shape and placement always match movement. */
+#detailModal .gallery-arrow,#imageLightbox .lightbox-arrow{
+ display:flex!important;align-items:center;justify-content:center;
+ width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+ padding:0!important;border:1px solid rgba(156,205,255,.72)!important;border-radius:50%!important;
+ color:#f7fbff!important;background:linear-gradient(145deg,rgba(36,111,207,.92),rgba(6,25,59,.96))!important;
+ box-shadow:0 8px 24px rgba(0,8,25,.48),0 0 0 4px rgba(55,145,255,.12),inset 0 1px 0 rgba(255,255,255,.24)!important;
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;
+ transition:filter .16s ease,box-shadow .16s ease,transform .16s ease!important;
+ -webkit-tap-highlight-color:transparent;
+}
+#detailModal .gallery-arrow{top:50%;transform:translateY(-50%)}
+#detailModal .gallery-prev{left:14px!important;right:auto!important}
+#detailModal .gallery-next{right:14px!important;left:auto!important}
+#detailModal .gallery-arrow svg,#imageLightbox .lightbox-arrow svg{width:25px!important;height:25px!important;stroke-width:2.6!important}
+#detailModal .gallery-arrow:hover{transform:translateY(-50%) scale(1.07);filter:brightness(1.12)}
+#detailModal .gallery-arrow:active{transform:translateY(-50%) scale(.94)}
+#imageLightbox .lightbox-prev,#imageLightbox .lightbox-next{top:50%;}
+#imageLightbox .lightbox-prev{left:max(16px,env(safe-area-inset-left))!important;right:auto!important;transform:translateY(-50%)!important}
+#imageLightbox .lightbox-next{right:max(16px,env(safe-area-inset-right))!important;left:auto!important;transform:translateY(-50%)!important}
+#imageLightbox .lightbox-prev:hover{transform:translateY(-50%) scale(1.07)!important;filter:brightness(1.12)}
+#imageLightbox .lightbox-next:hover{transform:translateY(-50%) scale(1.07)!important;filter:brightness(1.12)}
+#imageLightbox .lightbox-prev:active{transform:translateY(-50%) scale(.94)!important}
+#imageLightbox .lightbox-next:active{transform:translateY(-50%) scale(.94)!important}
+@media(max-width:700px){
+ #detailModal .gallery-arrow,#imageLightbox .lightbox-arrow{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important}
+}
+
+/* Icon-only actions. Flex cards distribute available row height evenly so both buttons align. */
+#productGrid:not(.category-one-up) .product{display:flex!important;flex-direction:column!important;align-self:stretch!important}
+#productGrid:not(.category-one-up) .product-info{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0}
+#productGrid:not(.category-one-up) .product-actions{margin-top:auto!important;padding-top:13px!important;transform:none!important}
+#productGrid .product-actions{align-items:stretch!important;gap:10px!important}
+#productGrid .product-actions>button{
+ flex:1 1 0!important;width:auto!important;height:48px!important;min-height:48px!important;
+ padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:0!important;border-radius:14px!important;line-height:1!important;
+ box-shadow:0 5px 15px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18)!important;
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important;
+}
+#productGrid .product-actions>button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+#productGrid .product-actions>button:active{transform:translateY(0) scale(.97)}
+#productGrid .product-actions .whatsapp-btn{background:linear-gradient(145deg,#28dc78,#087b49)!important;border:1px solid rgba(145,255,197,.72)!important;color:#fff!important}
+#productGrid .product-actions .chat-btn{background:linear-gradient(145deg,#3187ff,#1649b3)!important;border:1px solid rgba(166,207,255,.72)!important;color:#fff!important}
+#productGrid .product-actions .whatsapp-btn svg,#productGrid .product-actions .chat-btn svg{display:block!important;width:26px!important;height:26px!important;flex:none!important;margin:0!important}
+#productGrid .product-actions .chat-btn svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#detailModal .detail-contact-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:12px!important;margin-top:16px!important}
+#detailModal .detail-contact-actions>button{width:100%!important;height:58px!important;min-height:58px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;border-radius:16px!important;box-shadow:0 7px 20px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.2)!important;transition:transform .16s ease,filter .16s ease!important}
+#detailModal .detail-contact-actions>button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#detailModal .detail-contact-actions>button:active{transform:scale(.97)}
+#detailModal .detail-contact-actions .detail-whatsapp-btn{background:linear-gradient(145deg,#27d977,#087b49)!important;border:1px solid rgba(145,255,197,.72)!important;color:#fff!important}
+#detailModal .detail-contact-actions .detail-chat-btn{background:linear-gradient(145deg,#3187ff,#1649b3)!important;border:1px solid rgba(166,207,255,.72)!important;color:#fff!important}
+#detailModal .detail-contact-actions svg{display:block;width:29px!important;height:29px!important;flex:none;margin:0!important}
+#detailModal .detail-contact-actions .contact-chat-icon{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){
+ #productGrid .product-actions{gap:8px!important}
+ #productGrid .product-actions>button{height:46px!important;min-height:46px!important}
+ #detailModal .detail-contact-actions{gap:9px!important}
+ #detailModal .detail-contact-actions>button{height:54px!important;min-height:54px!important}
+}
+</style>
+
 </body></html>
